@@ -169,7 +169,7 @@ test("one click dismisses a completed reply and leaves the next question usable"
   const close = get("close-reply");
   assert.equal(close.hidden, false);
   assert.equal(close.getAttribute("aria-label"), "Close");
-  assert.equal(get("stop").hidden, true);
+  assert.equal(get("stop").hidden, false);
   close.onclick();
   assert.equal(get("sheet").hidden, true);
   assert.equal(text("sheet"), "");
@@ -273,7 +273,7 @@ test("workflow review stays editable until the user submits or discards", async 
   await ui("lesson", null);
   assert.equal(prompt.value, "");
   assert.equal(get("sheet").hidden, true);
-  assert.equal(get("stop").hidden, true);
+  assert.equal(get("stop").hidden, false);
   assert.equal(get("go").title, "Start listening");
   assert.equal(processors.length, 0);
 });

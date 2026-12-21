@@ -1624,7 +1624,15 @@ function arm() {
         // A local lookup can still be waiting before a client exists.
         if (live) live.interrupt();
         else cancel();
-        finish(tr("Paused. You took over."), "paused");
+        // The reason helps when a pause looks wrong. It is only a label.
+        const why = failed
+          ? "focus"
+          : movedAway
+            ? "mouse"
+            : typing
+              ? "keys"
+              : "bar";
+        finish(tr("Paused. You took over.") + " (" + why + ")", "paused");
       }
     },
     driver.hypr ? 140 : 45,

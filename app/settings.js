@@ -842,6 +842,7 @@ function draw1(title, back, ...nodes) {
   );
 }
 const positions = new Map();
+let turned;
 function go(next) {
   navigation++;
   checkError = false;
@@ -852,6 +853,13 @@ function go(next) {
   if (back === from) positions.set(from, settings.scrollTop);
   page = next;
   draw1(title, back, pages[next]());
+  // Going deeper slides in from the right, going back from the left.
+  settings.style.setProperty("--dx", back === from ? "28px" : "-28px");
+  settings.classList.remove("turn");
+  void settings.offsetWidth;
+  settings.classList.add("turn");
+  clearTimeout(turned);
+  turned = setTimeout(() => settings.classList.remove("turn"), 1000);
   // Fit the page with or without the command bar before scrollTop is clamped.
   refresh();
   const opener = settings.querySelector(`[data-page="${from}"]`);

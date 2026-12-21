@@ -184,15 +184,19 @@ async function shortcutPage(platform = "win32", save) {
     replaceChildren() {},
     focus() {},
     scrollTop: 0,
+    offsetWidth: 0,
+    style: { setProperty() {} },
     getBoundingClientRect: () => ({ top: 0, bottom: 42 }),
     querySelector: () => node,
-    classList: { toggle() {}, remove() {} },
+    classList: { toggle() {}, remove() {}, add() {} },
   };
   const page = {
     window: {
       addEventListener: (name, fn) => listeners.set(name, fn),
       removeEventListener: (name) => listeners.delete(name),
     },
+    setTimeout,
+    clearTimeout,
     prefs: { platform, shortcutKeys: labels(hotkey.current, platform) },
     panel: node,
     input: node,
