@@ -1560,6 +1560,7 @@ const pointer = new Pointer({
 const tookMouse = (from, to) =>
   !ownPointer && movedDuringAction(config.pointerMode, from, to);
 let monitor, voiceStrokes;
+let barUnseen = false;
 // A whole keystroke can fit between two timer ticks. Only compare counts
 // while the model is working, never across our own keys or an approval.
 const typedDuringVoice = () =>
@@ -2473,7 +2474,7 @@ function connect() {
   // Only when a request is on its way. While somebody is still talking, the
   // bar stays, with Stop in reach.
   function prepare() {
-    if (!reviewing() && visibility.park()) {
+    if (!barUnseen && !reviewing() && visibility.park()) {
       presence?.setToolTip(voice ? listeningTip() : tr("Opensky · Working"));
       settled = delay(55);
     }
@@ -3429,6 +3430,13 @@ else
       unseen = new Unseen({ win: overlay, needed, showing: () => pointing });
     }
     bar = windowFor("bar", compact);
+    // Where Windows agrees to leave the bar out of every picture of the
+    // screen, the bar never has to hide for one. Anywhere else it still does.
+    if (process.platform === "win32") {
+      bar.setContentProtection(true);
+      barUnseen = !!driver.leftOut(bar.getNativeWindowHandle());
+      if (!barUnseen) bar.setContentProtection(false);
+    }
     toBar = mail(bar.webContents);
     visibility = new Visibility(bar, driver);
     if (waylandOnly)
