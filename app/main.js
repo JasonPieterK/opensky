@@ -947,7 +947,10 @@ handle("connect", async (choice) => {
   // Setup chooses from the signed-in catalog. A ChatGPT shortcut in
   // Settings can name a model this account doesn't offer.
   const checkModel = same && connection === "chatgpt";
-  if (connection === "claude" && !(await claudeAccount(false).catch(() => false)))
+  if (
+    connection === "claude" &&
+    !(await claudeAccount(false).catch(() => false))
+  )
     throw Error(tr("Sign in to Claude Code first."));
   // Setup tests the selection before sending the address. More models in
   // Settings reuses the saved address and has only fetched the catalogue.
