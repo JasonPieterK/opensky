@@ -1,44 +1,44 @@
 [← Sprachen](README.md) · Deutsch · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Glint"></a>
 </p>
 
-# Opensky — Die beste Open-Source-Alternative zu OpenAI Skydive
+# Glint — Die beste Open-Source-Alternative zu OpenAI Skydive
 
-**Opensky ist ein kostenloser KI-Agent für macOS, Windows und Linux.** Sag oder schreib ihm, welche Apps er öffnen, wo er klicken und was er in einzelne Fenster eingeben soll. Nutze [ChatGPT](#models) über Codex oder [Gemini Live](#models). Mit [Ollama](#local) und [Whisper](#local) kannst du offline arbeiten.
+**Glint ist ein kostenloser KI-Agent für macOS, Windows und Linux.** Sag oder schreib ihm, welche Apps er öffnen, wo er klicken und was er in einzelne Fenster eingeben soll. Nutze [ChatGPT](#models) über Codex oder [Gemini Live](#models). Mit [Ollama](#local) und [Whisper](#local) kannst du offline arbeiten.
 
-**[Download](#install)** · [Einkaufen per Sprache · 33 s](https://saadkamal.github.io/opensky/#demo) · [Erste Schritte](#start) · [Opensky und OpenAI Skydive im Vergleich](#compare)
+**[Download](#install)** · [Einkaufen per Sprache · 33 s](https://saadkamal.github.io/opensky/#demo) · [Erste Schritte](#start) · [Glint und OpenAI Skydive im Vergleich](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Einkaufen per Sprache · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/glint.gif" width="640" alt="Einkaufen per Sprache · 33 s"></a>
 </p>
 
-**„Kannst du mir die Bewertungen zeigen?“** Opensky findet auf der Seite der rosa Kamera eine einzige Bewertung und weist darauf hin, dass sie sich auf das weiße Modell bezieht.
+**„Kannst du mir die Bewertungen zeigen?“** Glint findet auf der Seite der rosa Kamera eine einzige Bewertung und weist darauf hin, dass sie sich auf das weiße Modell bezieht.
 
-[Lokale Befehle](#commands) · [Anbieter und Modelle](#models) · [Offline arbeiten](#local) · [Wie schnell reagiert Opensky?](#latency) · [Kosten](#cost) · [Aus dem Quellcode starten](#build-from-source)
+[Lokale Befehle](#commands) · [Anbieter und Modelle](#models) · [Offline arbeiten](#local) · [Wie schnell reagiert Glint?](#latency) · [Kosten](#cost) · [Aus dem Quellcode starten](#build-from-source)
 
 <a id="install"></a>
 
 ## Download
 
-[Opensky 0.9.10](https://github.com/saadkamal/opensky/releases/tag/v0.9.10) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.10/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Glint 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | System | Download | Installation |
 | --- | --- | --- |
-| macOS · Apple Silicon | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.zip) | Ziehe Opensky auf dem Mac aus der DMG-Datei nach **Applications**. |
-| Windows · x64 | [**Setup.exe**](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64.zip) | Starte unter Windows `Setup.exe`. Beim ZIP zuerst den ganzen Ordner entpacken und dann `Opensky.exe` öffnen. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.tar.gz) | **AppImage** · `chmod +x Opensky-0.9.10-linux-x64.AppImage` → `./Opensky-0.9.10-linux-x64.AppImage` · **tar.gz** · Unter Linux installierst du die Werkzeuge, entpackst das Archiv und startest `./opensky`. |
+| macOS · Apple Silicon | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.zip) | Ziehe Glint auf dem Mac aus der DMG-Datei nach **Applications**. |
+| Windows · x64 | [**Setup.exe**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64.zip) | Starte unter Windows `Setup.exe`. Beim ZIP zuerst den ganzen Ordner entpacken und dann `Glint.exe` öffnen. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.tar.gz) | **AppImage** · `chmod +x Glint-0.9.11-linux-x64.AppImage` → `./Glint-0.9.11-linux-x64.AppImage` · **tar.gz** · Unter Linux installierst du die Werkzeuge, entpackst das Archiv und startest `./glint`. |
 
 Wir haben die Downloads für Mac und Windows signiert. Apple hat die Mac-App und das Festplattenimage notarisiert. Für X11 brauchst du `xdotool`. Für Hyprland darf nur ein Monitor aktiv sein. [Omarchy / Hyprland](../linux.md)
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-Updates findest du im Infobereich oder unter **Settings → More → Updates**. Opensky lädt neue Versionen einmal am Tag von GitHub und installiert sie, wenn du es beendest. Das `tar.gz`-Archiv aktualisierst du selbst.
+Updates findest du im Infobereich oder unter **Settings → More → Updates**. Glint lädt neue Versionen einmal am Tag von GitHub und installiert sie, wenn du es beendest. Das `tar.gz`-Archiv aktualisierst du selbst.
 
 ## Einkaufen per Sprache
 
-In der Demo findet Opensky eine rosa Instax Mini 13 bei JB Hi-Fi, öffnet eine Rezension und legt die Kamera auf Nachfrage in den Warenkorb. Die Aufnahme entstand unter Linux mit ChatGPT und GPT-6.3 Astra im Modus Fast. Der Durchlauf dauerte 73 Sekunden. Im 33-Sekunden-Clip wurden Pausen herausgeschnitten und eine synthetische Sprecherstimme sowie Musik ergänzt.
+In der Demo findet Glint eine rosa Instax Mini 13 bei JB Hi-Fi, öffnet eine Rezension und legt die Kamera auf Nachfrage in den Warenkorb. Die Aufnahme entstand unter Linux mit ChatGPT und GPT-6.3 Astra im Modus Fast. Der Durchlauf dauerte 73 Sekunden. Im 33-Sekunden-Clip wurden Pausen herausgeschnitten und eine synthetische Sprecherstimme sowie Musik ergänzt.
 
 [![Mit Untertiteln ansehen](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
@@ -52,28 +52,28 @@ In der Demo findet Opensky eine rosa Instax Mini 13 bei JB Hi-Fi, öffnet eine R
 
 ## Erste Schritte
 
-1. Öffne Opensky und folge der Einrichtung. Sie testet dein Mikrofon, hilft dir bei der Wahl einer KI und bittet um die nötigen Zugriffe.
+1. Öffne Glint und folge der Einrichtung. Sie testet dein Mikrofon, hilft dir bei der Wahl einer KI und bittet um die nötigen Zugriffe.
 2. Kein Konto? Wähle **Decide later** und schließe die Einrichtung ab. Tippe dann `label Hallo` in die Leiste und drücke <kbd>Enter</kbd>. Kurz erscheint eine Beschriftung. [`open downloads`](../commands.md) öffnet deinen Download-Ordner.
-3. Opensky fragt, bevor es etwas sendet, kauft, löscht, verschiebt oder aufnimmt. Drücke oder sage **Allow**. Zum Bezahlen oder Löschen musst du klicken oder die Tasten drücken.
+3. Glint fragt, bevor es etwas sendet, kauft, löscht, verschiebt oder aufnimmt. Drücke oder sage **Allow**. Zum Bezahlen oder Löschen musst du klicken oder die Tasten drücken.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Glint**
 
 Sprache ist auf Mac und Windows schon dabei. Dort wird standardmäßig auf deinem Rechner in Text umgewandelt, was du sagst. Bei einem Live-Gespräch geht deine Stimme an die jeweilige KI. Auch ChatGPT hört dich direkt, wenn **Turn speech into text on this computer** aus ist. Unter Linux ist das am Anfang so. Sieh unter **Settings → Voice** nach, bevor du sprichst. Ist das Mikrofon aus, öffne **Settings → Access**.
 
 > [!IMPORTANT]
 > **Stop** beendet die Sitzung. Wenn globale Tastenkürzel funktionieren, drücke innerhalb einer Sekunde zweimal <kbd>Esc</kbd>, um auch die Leiste auszublenden.
 >
-> Gemini Live und MiniCPM Live erhalten Ton und Hauptbildschirm auch in Sprechpausen. MiniCPM verarbeitet beides lokal. Bei **Start listening when Opensky opens** beginnt die Freigabe beim Start. Schließe vorher private Fenster. [SECURITY.md](../../SECURITY.md)
+> Gemini Live und MiniCPM Live erhalten Ton und Hauptbildschirm auch in Sprechpausen. MiniCPM verarbeitet beides lokal. Bei **Start listening when Glint opens** beginnt die Freigabe beim Start. Schließe vorher private Fenster. [SECURITY.md](../../SECURITY.md)
 
-### Opensky auf Deutsch nutzen
+### Glint auf Deutsch nutzen
 
 Wähle unter **Settings → Voice → Language** Deutsch und probiere `Scroll nach unten`. Die Spracherkennung hängt vom Modell ab. Mit **Automatic** kannst du zwischen Sprachen wechseln. Für Offline-Spracherkennung brauchst du die mehrsprachige Version von Whisper. [Whisper](../benchmarks/whisper.md)
 
 `Scrolle nach unten` · `Scrolle nach oben` · `Öffne den Taschenrechner` · `Öffne den Browser`
 
-| **Ask Opensky** | **Settings** |
+| **Ask Glint** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Glint](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -99,9 +99,9 @@ Du kannst auch diese englischen Kurzbefehle nutzen. [`open downloads` · `next t
 
 <a id="compare"></a>
 
-## Opensky und OpenAI Skydive im Vergleich
+## Glint und OpenAI Skydive im Vergleich
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Glint | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Download | [macOS · Windows · Linux](#install) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Anbieter und Modelle | [ChatGPT · Gemini Live · OpenRouter](#models) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -111,9 +111,9 @@ Du kannst auch diese englischen Kurzbefehle nutzen. [`open downloads` · `next t
 
 **Funktioniert die Sprachsteuerung offline?** Ja. **Keep it on this Mac** / **this PC** — Privat und kostenlos nach einem Download von 1.9 GB. [Offline arbeiten](#local)
 
-**Was kann ich Opensky sagen?** „Zeig mir die Taste zum Stummschalten.“
+**Was kann ich Glint sagen?** „Zeig mir die Taste zum Stummschalten.“
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Glint vs. OpenAI Skydive (English)](../../README.md#glint-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="models"></a>
 
@@ -149,15 +149,15 @@ Du kannst auch diese englischen Kurzbefehle nutzen. [`open downloads` · `next t
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:opensky -- whisper
-npm run opensky -- whisper
+npm run setup:glint -- whisper
+npm run glint -- whisper
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper)
 
 <a id="latency"></a>
 
-## Wie schnell reagiert Opensky?
+## Wie schnell reagiert Glint?
 
 Während einer synthetischen Sprachaufnahme wechselte ich den Hintergrund von Blau zu Rot. Alle acht echten API-Aufrufe erkannten Rot, vier pro Modell. Die zweite Zeit misst den Median vom Ende der Aufnahme bis zur ersten angeforderten Aktion, vor dem Klick.
 
@@ -180,13 +180,13 @@ Mit geladenem Whisper dauerte „Scroll down“ auf meinem M3 Max mit 48 GB ab S
 
 **MiniCPM Live**. Alle sechs Farbwechsel erkannt. Die Textantwort brauchte im Median 1,31 s. In einer anderen Sitzung senkte Memory Saver den Spitzenverbrauch von 11,47 auf 9,89 GiB.
 
-[Architektur](https://saadkamal.github.io/opensky/inside-opensky/) · [Messmethode](../latency.md) · [Rohdaten](../benchmarks/)
+[Architektur](https://saadkamal.github.io/opensky/inside-glint/) · [Messmethode](../latency.md) · [Rohdaten](../benchmarks/)
 
 <a id="cost"></a>
 
 ## Kosten
 
-Opensky ist kostenlos. Lokale Befehle und Modelle verursachen keine API-Kosten. Ich rechne mit 30 Sprachbefehlen zu je sechs Sekunden pro Stunde, einer Aktion und einer Rückfrage pro Befehl und einer neuen Sitzung nach jeweils drei Befehlen.
+Glint ist kostenlos. Lokale Befehle und Modelle verursachen keine API-Kosten. Ich rechne mit 30 Sprachbefehlen zu je sechs Sekunden pro Stunde, einer Aktion und einer Rückfrage pro Befehl und einer neuen Sitzung nach jeweils drei Befehlen.
 
 | API · USD | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -201,7 +201,7 @@ Bei Gemini Live unterscheidet sich nur die Dauer der Bildschirm- und Mikrofonfre
 
 ## Fehler beheben
 
-- Fehlt die Leiste, nutze **Ask Opensky** und prüfe das Kürzel. Unter Hyprland richte auch `opensky --stop` ein.
+- Fehlt die Leiste, nutze **Ask Glint** und prüfe das Kürzel. Unter Hyprland richte auch `glint --stop` ein.
 - Wenn Klicks fehlschlagen, teste ein normales Fenster und prüfe **Settings → Access**. Starte die Mac-App nach der Freigabe neu.
 
 <a id="build-from-source"></a>
@@ -214,7 +214,7 @@ Nutze Node.js 24 und npm. Installiere unter Linux zuerst die Desktop-Werkzeuge.
 
 ```sh
 git clone https://github.com/saadkamal/opensky.git
-cd opensky
+cd glint
 npm ci
 npm start
 ```
@@ -231,4 +231,4 @@ npm start
 
 Nenne bei Fehlern Betriebssystem, Befehl und Ergebnis. Entferne Schlüssel und persönliche Daten. [Fehler melden](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [CONTRIBUTING.md](../../CONTRIBUTING.md)
 
-Die MIT-Lizenz erlaubt dir, Opensky zu nutzen, anzupassen und als eigene Version weiterzugeben. Du brauchst kein Opensky-Konto. Für externe Dienste und Modelle gelten eigene Bedingungen. [MIT](../../LICENSE) · [Bildnachweise](../../demo/README.md#credits)
+Die MIT-Lizenz erlaubt dir, Glint zu nutzen, anzupassen und als eigene Version weiterzugeben. Du brauchst kein Glint-Konto. Für externe Dienste und Modelle gelten eigene Bedingungen. [MIT](../../LICENSE) · [Bildnachweise](../../demo/README.md#credits)

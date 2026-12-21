@@ -17,7 +17,7 @@ display = os.environ.get("DISPLAY", "")
 auth = os.environ.get("XAUTHORITY", "")
 if not (
     sys.platform == "linux"
-    and os.environ.get("OPENSKY_TEST_GTK") == "1"
+    and os.environ.get("GLINT_TEST_GTK") == "1"
     and re.fullmatch(r":\d+", display)
     and re.fullmatch(r"/tmp/xvfb-run\.[^/]+/Xauthority", auth)
 ):
@@ -36,7 +36,7 @@ os.environ.update(
     GDK_BACKEND="x11",
     GSETTINGS_BACKEND="memory",
     NO_AT_BRIDGE="1",
-    DBUS_SESSION_BUS_ADDRESS="unix:path=/nonexistent/opensky-test",
+    DBUS_SESSION_BUS_ADDRESS="unix:path=/nonexistent/glint-test",
 )
 import gi
 

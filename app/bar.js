@@ -113,7 +113,7 @@ function refresh() {
       : tr("Learning · {count}/8", { count: lesson.count })
     : hasReply
       ? tr("Ask a follow-up…")
-      : hint || (prefs?.oneWindow ? tr("One window only") : tr("Ask Opensky…"));
+      : hint || (prefs?.oneWindow ? tr("One window only") : tr("Ask Glint…"));
   closeReply.hidden = !!lesson || !hasReply || !idle || running;
   closeReply.title = tr("Close");
   closeReply.setAttribute("aria-label", closeReply.title);
@@ -576,8 +576,8 @@ function capture() {
         // The source can fail even when Windows already allows sharing.
         throw Error(
           prefs?.platform === "win32" && cause?.name === "NotReadableError"
-            ? "Opensky couldn’t see the screen. Check screen capture in Windows Settings."
-            : "Opensky couldn’t see the screen.",
+            ? "Glint couldn’t see the screen. Check screen capture in Windows Settings."
+            : "Glint couldn’t see the screen.",
           { cause },
         );
       });

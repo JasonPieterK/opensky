@@ -37,7 +37,7 @@ A separate run sends a free-form request through the local vision client. A simu
 To start the workflow by voice, pass a reviewed Whisper build folder. For example, on an Apple Silicon Mac after packaging, run
 
 ```sh
-npm run bench:desktop:window -- dist/mac-arm64/Opensky.app/Contents/Resources/whisper
+npm run bench:desktop:window -- dist/mac-arm64/Glint.app/Contents/Resources/whisper
 ```
 
 The [voice runner](../scripts/spoken-workflow.js) plays synthetic speech in 20 ms blocks through the local voice client. It must recognize “Run workflow daily report” and dispatch the saved workflow once without contacting an AI. The [speech server check](../scripts/check-whisper.js) also tests whether “Stop listening” is recognized as a stop command after a restart. Both fixtures use eSpeak NG 1.52.0, English at 165 words per minute, resampled to 16 kHz mono PCM16. No microphone or speech synthesizer is needed to run them.

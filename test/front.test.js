@@ -2,7 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { keepFront } = require("../app/controls/front");
 
-// A Mac with one app in front at a time. `later` runs while Opensky waits.
+// A Mac with one app in front at a time. `later` runs while Glint waits.
 function desk(front, later = () => {}) {
   const state = { front, raised: [], waits: 0 };
   state.keeper = keepFront({
@@ -19,7 +19,7 @@ function desk(front, later = () => {}) {
 const { signal } = new AbortController();
 
 test("after a click on Allow, the keyboard goes back to the app in front", async () => {
-  // macOS may bring Opensky forward before the answer arrives, or after it.
+  // macOS may bring Glint forward before the answer arrives, or after it.
   const before = desk(50);
   before.front = 1;
   await before.keeper.restore(signal);

@@ -1,20 +1,20 @@
 [← Езици](README.md) · български · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Glint"></a>
 </p>
 
-# Opensky — Най-добрата алтернатива на OpenAI Skydive с отворен код
+# Glint — Най-добрата алтернатива на OpenAI Skydive с отворен код
 
-**Opensky е безплатен AI агент за macOS, Windows и Linux.** Кажете му или напишете кои приложения да отвори, къде да щракне и какво да въведе в различните прозорци. Изберете [ChatGPT](#connections) чрез Codex или [Gemini Live](#connections). За работа без интернет използвайте [Ollama](#local) и [Whisper](#local).
+**Glint е безплатен AI агент за macOS, Windows и Linux.** Кажете му или напишете кои приложения да отвори, къде да щракне и какво да въведе в различните прозорци. Изберете [ChatGPT](#connections) чрез Codex или [Gemini Live](#connections). За работа без интернет използвайте [Ollama](#local) и [Whisper](#local).
 
-**[Изтегляне и инсталиране](#download)** · [Демонстрация · 33 s](https://saadkamal.github.io/opensky/#demo) · [Първо стартиране](#quick-start) · [Сравнение на Opensky и OpenAI Skydive](#compare)
+**[Изтегляне и инсталиране](#download)** · [Демонстрация · 33 s](https://saadkamal.github.io/opensky/#demo) · [Първо стартиране](#quick-start) · [Сравнение на Glint и OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Демонстрация · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/glint.gif" width="640" alt="Демонстрация · 33 s"></a>
 </p>
 
-**„Можеш ли да ми покажеш отзивите?“** Opensky открива, че единственият отзив на страницата на розовия фотоапарат е за белия модел.
+**„Можеш ли да ми покажеш отзивите?“** Glint открива, че единственият отзив на страницата на розовия фотоапарат е за белия модел.
 
 [Избор на връзка](#connections) · [Локални модели](#local) · [Латентност и архитектура](#latency) · [Разходи](#costs) · [Компилиране от изходния код](#build-from-source)
 
@@ -22,15 +22,15 @@
 
 ## Изтегляне и инсталиране
 
-[Opensky 0.9.10](https://github.com/saadkamal/opensky/releases/tag/v0.9.10) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.10/SHA256SUMS) · [Компилиране от изходния код](#build-from-source)
+[Glint 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Компилиране от изходния код](#build-from-source)
 
 | Платформа | Изтегляне | Инсталация |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.zip) | На Mac отворете DMG файла и плъзнете Opensky в **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64.zip) | В Windows стартирайте `Setup.exe`. За портативния ZIP, извадете цялата папка и стартирайте `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.9.10-linux-x64.AppImage` → `./Opensky-0.9.10-linux-x64.AppImage`. **tar.gz** — Под Linux инсталирайте нужните инструменти, разархивирайте файла и изпълнете `./opensky`. [Линукс ръководство](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.zip) | На Mac отворете DMG файла и плъзнете Glint в **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64.zip) | В Windows стартирайте `Setup.exe`. За портативния ZIP, извадете цялата папка и стартирайте `Glint.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.tar.gz) | **AppImage** — `chmod +x Glint-0.9.11-linux-x64.AppImage` → `./Glint-0.9.11-linux-x64.AppImage`. **tar.gz** — Под Linux инсталирайте нужните инструменти, разархивирайте файла и изпълнете `./glint`. [Линукс ръководство](../linux.md) |
 
-Потърсете актуализации от иконата в системната област или в **Settings → More → Updates**. Opensky изтегля новите версии от GitHub веднъж на ден и ги инсталира, когато го затворите. Архива `tar.gz` обновявате сами.
+Потърсете актуализации от иконата в системната област или в **Settings → More → Updates**. Glint изтегля новите версии от GitHub веднъж на ден и ги инсталира, когато го затворите. Архива `tar.gz` обновявате сами.
 
 Инсталационните файлове за macOS и Windows са подписани. Apple извърши нотариална проверка на приложението за Mac и на образа на диска. За X11 инсталирайте `xdotool`. За Omarchy с Hyprland оставете само един активен дисплей. [Omarchy / Hyprland](../linux.md)
 
@@ -38,9 +38,9 @@
 
 ## Демонстрация
 
-[![Opensky пазаруване по глас на Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Glint пазаруване по глас на Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-В демонстрацията Opensky намира розов Instax Mini 13 в JB Hi-Fi, отваря отзив и добавя фотоапарата в количката при поискване. Записът е от Linux с ChatGPT и GPT-6.3 Astra в режим Fast. Изпълнението отне 73 секунди. В 33-секундния клип паузите са изрязани и са добавени синтезиран глас и музика. [Гледайте със субтитри](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+В демонстрацията Glint намира розов Instax Mini 13 в JB Hi-Fi, отваря отзив и добавя фотоапарата в количката при поискване. Записът е от Linux с ChatGPT и GPT-6.3 Astra в режим Fast. Изпълнението отне 73 секунди. В 33-секундния клип паузите са изрязани и са добавени синтезиран глас и музика. [Гледайте със субтитри](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
 [![Втора демонстрация · 3:40 · 2048 → LibreOffice → Excalidraw → тапет](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
@@ -50,18 +50,18 @@
 
 ## Първо стартиране
 
-1. Отворете Opensky и следвайте настройката. Тя изпробва микрофона, помага ви да изберете AI и иска нужния достъп.
+1. Отворете Glint и следвайте настройката. Тя изпробва микрофона, помага ви да изберете AI и иска нужния достъп.
 2. Нямате акаунт? Изберете **Decide later** и завършете настройката. После въведете `label Здравей` в лентата и натиснете <kbd>Enter</kbd>. За кратко се появява надпис. [`open downloads`](../commands.md) отваря папката „Изтегляния“.
-3. Opensky пита, преди да изпрати, купи, изтрие, премести или запише нещо. Натиснете или кажете **Allow**. За плащане или изтриване трябва да щракнете или да натиснете клавишите.
+3. Glint пита, преди да изпрати, купи, изтрие, премести или запише нещо. Натиснете или кажете **Allow**. За плащане или изтриване трябва да щракнете или да натиснете клавишите.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Glint**
 
 Гласът е включен за Mac и Windows. Там речта по подразбиране се превръща в текст на вашия компютър. При разговор на живо гласът ви отива при съответния AI. ChatGPT също ви чува директно, ако **Turn speech into text on this computer** е изключено, както е в началото на Linux. Проверете **Settings → Voice**, преди да говорите. Ако микрофонът е изключен, отворете **Settings → Access**.
 
 > [!IMPORTANT]
-> **Stop** — Прекратете сесията от лентата или менюто в системната област. Gemini Live и MiniCPM Live споделят звука от микрофона и основния екран дори в тишина. MiniCPM обработва потока локално. **Start listening when Opensky opens** — Ако включите тази настройка, споделянето започва при отваряне на Opensky. Затворете личните прозорци и наблюдавайте действията. [Конфиденциалност и потоци от данни](../../SECURITY.md)
+> **Stop** — Прекратете сесията от лентата или менюто в системната област. Gemini Live и MiniCPM Live споделят звука от микрофона и основния екран дори в тишина. MiniCPM обработва потока локално. **Start listening when Glint opens** — Ако включите тази настройка, споделянето започва при отваряне на Glint. Затворете личните прозорци и наблюдавайте действията. [Конфиденциалност и потоци от данни](../../SECURITY.md)
 
-<kbd>Esc</kbd> — По време на задача натиснете веднъж, за да спрете. Натиснете отново до една секунда, за да скриете лентата. За Omarchy добавете плаващия прозорец и комбинациите от ръководството. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opensky --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
+<kbd>Esc</kbd> — По време на задача натиснете веднъж, за да спрете. Натиснете отново до една секунда, за да скриете лентата. За Omarchy добавете плаващия прозорец и комбинациите от ръководството. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `glint --stop` · [Hyprland](../../packaging/omarchy/glint.lua)
 
 ### Език и локални команди
 
@@ -86,9 +86,9 @@
 
 По-дългите искания зависят от модела. За офлайн говор използвайте многоезичен Whisper, когато той поддържа езика. Whisper може да чуе погрешно речта и признатата команда може да действа незабавно, така че останете на клавиатурата. [Whisper](../benchmarks/whisper.md)
 
-| **Ask Opensky** | **Settings** |
+| **Ask Glint** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Glint](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -96,9 +96,9 @@
 
 <a id="compare"></a>
 
-## Сравнение на Opensky и OpenAI Skydive
+## Сравнение на Glint и OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Glint | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Изтегляне и инсталиране | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Избор на връзка | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -108,9 +108,9 @@
 
 **Мога ли да подавам гласови команди офлайн?** Да. **Keep it on this Mac** / **this PC** — Поверително и безплатно след едно изтегляне от 1.9 GB. [Локални модели](#local)
 
-**Какво мога да поискам от Opensky?** „Покажи ми бутона за изключване на микрофона.“
+**Какво мога да поискам от Glint?** „Покажи ми бутона за изключване на микрофона.“
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Glint vs. OpenAI Skydive (English)](../../README.md#glint-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -146,8 +146,8 @@
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:opensky -- whisper
-npm run opensky -- whisper
+npm run setup:glint -- whisper
+npm run glint -- whisper
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper)
@@ -156,7 +156,7 @@ npm run opensky -- whisper
 
 ## Латентност и архитектура
 
-Opensky се занимава директно с местните команди. За други заявки той заснема екрана, когато избраната връзка се нуждае от изображение. Инженерната статия обяснява решението за екранно изображение, защо няколко модели изглежда са пропуснали една и съща кутия за проверка и как са били провеждани живите аудио и видео тестове. [Вътре на Opensky.](https://saadkamal.github.io/opensky/inside-opensky/)
+Glint се занимава директно с местните команди. За други заявки той заснема екрана, когато избраната връзка се нуждае от изображение. Инженерната статия обяснява решението за екранно изображение, защо няколко модели изглежда са пропуснали една и съща кутия за проверка и как са били провеждани живите аудио и видео тестове. [Вътре на Glint.](https://saadkamal.github.io/opensky/inside-glint/)
 
 В симулираната среда фонът се смени от син на червен по средата на гласовия запис. И в осемте опита двата модела Gemini Live отговориха „червено“, по четири опита на модел. Таблицата показва медиани от реални API заявки със синтезирана реч. Времето за свързване се измерва веднъж на сесия. Второто измерване завършва при заявката за действие, преди натискането на клавиш или щракването.
 
@@ -169,7 +169,7 @@ Opensky се занимава директно с местните команд�
 
 При вече зареден Whisper на M3 Max с 48 GB памет командата за превъртане отне 369 ms от края на речта до заявката за действие и 309 ms при повторението. Нямаше екранна снимка. За `label` на Apple Silicon при отворена лента 20 опита дадоха медиана 7,7 ms и 95-и персентил 10,1 ms до обновяване на слоя, преди опресняване на дисплея.
 
-Тестите по-долу изискват от моделите на зрението да насочват към седем контролни точки. Времето започва с изображението в паметта и завършва след като Opensky провери предложените знаци. В резултатите се включват и неточните попадения.
+Тестите по-долу изискват от моделите на зрението да насочват към седем контролни точки. Времето започва с изображението в паметта и завършва след като Glint провери предложените знаци. В резултатите се включват и неточните попадения.
 
 | Модел на видение | Медиан в секунди | Знаци вътре в целта |
 | --- | ---: | ---: |
@@ -185,7 +185,7 @@ Opensky се занимава директно с местните команд�
 
 ## Разходи
 
-Opensky е безплатен. Локалните команди и модели нямат такса за API. ChatGPT използва квотата ви в Codex. Сметките в щатски долари приемат 30 шестсекундни гласови команди на час, едно действие и една последваща заявка на команда и нова сесия след всяка трета команда.
+Glint е безплатен. Локалните команди и модели нямат такса за API. ChatGPT използва квотата ви в Codex. Сметките в щатски долари приемат 30 шестсекундни гласови команди на час, едно действие и една последваща заявка на команда и нова сесия след всяка трета команда.
 
 | Свързаност | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -201,7 +201,7 @@ Opensky е безплатен. Локалните команди и модели
 ## Отстраняване на проблеми и поверителност
 
 - Ако лентата не се отваря, използвайте менюто на плочката за проверка на клавиатурата. Hyprland може да задържи основните ключове. Следвайте ръководството Omarchy и изпробвайте прекратяването на спиране преди да делегирате действия на работното място. [Линукс ръководство](../linux.md)
-- Ако кликване, вписване или улавяне се провалят, проверете разрешенията на macOS и необходимите настолни инструменти на Linux. Изпробвайте срещу празен документ и проверете подравняването на показателя, ако използвате скалиране на дисплея. На Linux, Opensky може да забележи движение на указателя по време на задачата, но не може да открие надеждно, когато започнете да пишете.
+- Ако кликване, вписване или улавяне се провалят, проверете разрешенията на macOS и необходимите настолни инструменти на Linux. Изпробвайте срещу празен документ и проверете подравняването на показателя, ако използвате скалиране на дисплея. На Linux, Glint може да забележи движение на указателя по време на задачата, но не може да открие надеждно, когато започнете да пишете.
 - Облачните доставчици могат да получават екранни снимки, аудио или транскрипти в зависимост от връзката. Местните служби използват адреси с обратна връзка. Другия софтуер на компютъра може да се преструва на локален сървър, а спряният процес MiniCPM може да остави временни медийни файлове зад себе си. [Безопасност и поверителност](../../SECURITY.md)
 
 <a name="build-from-source"></a>
@@ -216,7 +216,7 @@ Opensky е безплатен. Локалните команди и модели
 
 ```sh
 git clone https://github.com/saadkamal/opensky.git
-cd opensky
+cd glint
 npm ci
 npm start
 ```
@@ -234,6 +234,6 @@ npm start
 
 ## Лиценз
 
-MIT разрешава използване, промени и създаване на собствени версии на Opensky. За приложението не е нужна регистрация в Opensky или частен сървър. Услугите и моделите на трети страни имат собствени условия. [MIT](../../LICENSE) · [Сравнителни кредити](../../demo/README.md#credits)
+MIT разрешава използване, промени и създаване на собствени версии на Glint. За приложението не е нужна регистрация в Glint или частен сървър. Услугите и моделите на трети страни имат собствени условия. [MIT](../../LICENSE) · [Сравнителни кредити](../../demo/README.md#credits)
 
-Copyright 2026 Saad Kamal and Opensky contributors.
+Copyright 2026 Saad Kamal and Glint contributors.

@@ -5,7 +5,7 @@ const { marked } = require("marked");
 const { vision, pointing } = require("./results");
 const { controls, fixture } = require("./pointing");
 const figures = require("./figures");
-const folder = path.join(__dirname, "../docs/inside-opensky");
+const folder = path.join(__dirname, "../docs/inside-glint");
 const save = (name, data) => fs.writeFileSync(path.join(folder, name), data);
 for (const [name, render] of Object.entries(figures))
   save(name + ".svg", render());
@@ -16,7 +16,7 @@ if (!title) throw Error("Use the article title as the cover alt text.");
 const date = byline.replaceAll("*", "");
 const repo = "https://github.com/saadkamal/opensky";
 const base = "https://saadkamal.github.io/opensky/";
-const url = base + "inside-opensky/";
+const url = base + "inside-glint/";
 const { Resvg } = require("@resvg/resvg-js");
 // GitHub renders Markdown with its own styles. Reuse the site's illustration
 // for a linked cover there and as the article's social preview.
@@ -41,7 +41,7 @@ save(
   new Resvg(cover, { font: { defaultFontFamily: "Arial" } }).render().asPng(),
 );
 const description =
-  "How Opensky handles desktop commands, streams audio and screen updates, and measures latency with Gemini Live, Whisper, MiniCPM, Ollama and MonstarX Studio.";
+  "How Glint handles desktop commands, streams audio and screen updates, and measures latency with Gemini Live, Whisper, MiniCPM, Ollama and MonstarX Studio.";
 const names = [
   "Command routing",
   "Timing a scroll",
@@ -99,7 +99,7 @@ const article = marked
   .replace("<!-- explorer -->", explore);
 if (position !== names.length || !article.includes("observations"))
   throw Error("Update post navigation or interactive figure");
-const brand = `<a class="brand" href="../"><img src="../icon.svg" width="32" height="32" alt="">Opensky</a>`;
+const brand = `<a class="brand" href="../"><img src="../icon.svg" width="32" height="32" alt="">Glint</a>`;
 save(
   "index.html",
   `<!doctype html>
@@ -127,7 +127,7 @@ save(
 </head>
 <body>
 <header>
-<nav aria-label="Site">${brand}<a href="${repo}/tree/main/docs/inside-opensky">View source ↗</a></nav>
+<nav aria-label="Site">${brand}<a href="${repo}/tree/main/docs/inside-glint">View source ↗</a></nav>
 <div class="mast"><div class="kicker">Engineering &nbsp; / &nbsp; Desktop AI</div><h1>${title}</h1><div class="byline">${date}</div></div>
 </header>
 <main>
@@ -139,7 +139,7 @@ ${names.map((n, i) => `<a href="#${slugs[i]}">${n}</a>`).join("\n")}
 ${article}
 </article>
 </main>
-<footer>${brand}<a href="${repo}/releases/latest">Download Opensky ↓</a><a href="#top">Back to top ↑</a></footer>
+<footer>${brand}<a href="${repo}/releases/latest">Download Glint ↓</a><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
 `,

@@ -494,7 +494,7 @@ test("keep the reason when GNOME declines and disconnects at once", async () => 
 });
 
 // Use a fresh Xvfb server without the keyboard test's windows or focus changes.
-if (process.env.OPENSKY_TEST_GTK === "1")
+if (process.env.GLINT_TEST_GTK === "1")
   test("GNOME wheel packets scroll the GTK pane under the pointer via X11", async (t) => {
     assert.equal(process.platform, "linux");
     const fake = helper({});
@@ -530,7 +530,7 @@ test("setup explains the GNOME permission", () => {
   assert.equal(state(false).input, "help");
 });
 
-// These rules decide when Opensky hands control back.
+// These rules decide when Glint hands control back.
 test("tell the person's input apart from our own", (t) => {
   const code = `
 import importlib.util, sys
@@ -577,7 +577,7 @@ assert "A" not in portal.layout_keys("ir") and "س" in portal.layout_keys("ir")
     "-c",
     'import gi; gi.require_version("Gst", "1.0"); gi.require_version("GstVideo", "1.0"); from gi.repository import GstVideo; import ctypes; ctypes.CDLL("libxkbcommon.so.0")',
   ]);
-  if (process.env.OPENSKY_TEST_XVFB === "1")
+  if (process.env.GLINT_TEST_XVFB === "1")
     assert.equal(
       ready.status,
       0,
@@ -590,7 +590,7 @@ assert "A" not in portal.layout_keys("ir") and "س" in portal.layout_keys("ir")
 
 // Real desktop schemas and XKB maps with a private, process-only input source.
 // No GNOME portal or host settings are touched.
-if (process.env.OPENSKY_TEST_XVFB === "1")
+if (process.env.GLINT_TEST_XVFB === "1")
   test("GNOME reads active and ambiguous layouts from an in-memory settings store", () => {
     assert.equal(process.platform, "linux");
     const code = `

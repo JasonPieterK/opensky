@@ -1,16 +1,16 @@
 # Command line
 
-`opensky-cli` runs Opensky requests from a terminal or a script, without the bar, overlay or Electron. It uses the same model clients, tool contract and batch validation as the app. It controls the desktop it runs on, so run it in a graphical session.
+`glint-cli` runs Glint requests from a terminal or a script, without the bar, overlay or Electron. It uses the same model clients, tool contract and batch validation as the app. It controls the desktop it runs on, so run it in a graphical session.
 
 ```sh
 npm run cli -- "open the downloads folder"
-node bin/opensky-cli.js --provider ollama "what is on screen?"
+node bin/glint-cli.js --provider ollama "what is on screen?"
 ```
 
 Pass a request to run it once and exit. Without a request, the CLI reads one request per line from stdin and runs them in order:
 
 ```sh
-printf 'scroll down\nwhat changed?\n' | node bin/opensky-cli.js
+printf 'scroll down\nwhat changed?\n' | node bin/glint-cli.js
 ```
 
 | Option            | Meaning                                                   |
@@ -33,13 +33,13 @@ The CLI reads keys from the environment only. It never reads the keys saved in t
 | ------------ | --------------------------------------------------------------------------------- | ------------------------------ |
 | `openrouter` | `OPENROUTER_API_KEY`                                                              | `openai/gpt-6.1-terra`         |
 | `vercel`     | `AI_GATEWAY_API_KEY`                                                              | `openai/gpt-6.1-terra`         |
-| `custom`     | `OPENSKY_CUSTOM_BASE_URL` and, if the gateway needs one, `OPENSKY_CUSTOM_API_KEY` | none, pass `--model`           |
-| `ollama`     | none. Set `OPENSKY_OLLAMA_PORT` for a port other than 11434                       | `qwen3-vl:2b-instruct`         |
+| `custom`     | `GLINT_CUSTOM_BASE_URL` and, if the gateway needs one, `GLINT_CUSTOM_API_KEY` | none, pass `--model`           |
+| `ollama`     | none. Set `GLINT_OLLAMA_PORT` for a port other than 11434                       | `qwen3-vl:2b-instruct`         |
 | `chatgpt`    | none. Run `codex login` first                                                     | picked from your Codex account |
 
 Without `--provider`, the CLI uses the first provider in the table whose variable is set. Ollama and ChatGPT run only when you choose them.
 
-Built-in commands such as `scroll down` or `open the downloads folder` run on this computer and need no provider. If the CLI finds no provider, or detects a custom gateway from `OPENSKY_CUSTOM_BASE_URL` without a model, only requests that need a model fail with exit code 2. If you explicitly choose `--provider custom`, supply `--model` too. A missing model in that case or an empty `--model` for a custom gateway stops the CLI before any command runs.
+Built-in commands such as `scroll down` or `open the downloads folder` run on this computer and need no provider. If the CLI finds no provider, or detects a custom gateway from `GLINT_CUSTOM_BASE_URL` without a model, only requests that need a model fail with exit code 2. If you explicitly choose `--provider custom`, supply `--model` too. A missing model in that case or an empty `--model` for a custom gateway stops the CLI before any command runs.
 
 ## What leaves your computer
 
@@ -49,7 +49,7 @@ Each model turn sends a screenshot to the provider you chose, along with your re
 | ------------ | ----------------------------------------------------- |
 | `openrouter` | OpenRouter and the model provider it routes to        |
 | `vercel`     | Vercel AI Gateway and the model provider it routes to |
-| `custom`     | The server at `OPENSKY_CUSTOM_BASE_URL`               |
+| `custom`     | The server at `GLINT_CUSTOM_BASE_URL`               |
 | `ollama`     | The Ollama server on this computer only               |
 | `chatgpt`    | OpenAI, through the Codex CLI                         |
 
@@ -61,7 +61,7 @@ On Windows, the CLI reports “Windows security software blocked screen capture.
 
 ## Approve clicks and typing
 
-The app asks before a model-proposed click, typing, or a key that can change something, as described in [How Opensky checks a target](commands.md#how-opensky-checks-a-target). The CLI applies the same rule to each batch before any step runs. Built-in commands such as `scroll down` and marks such as labels don't ask.
+The app asks before a model-proposed click, typing, or a key that can change something, as described in [How Glint checks a target](commands.md#how-glint-checks-a-target). The CLI applies the same rule to each batch before any step runs. Built-in commands such as `scroll down` and marks such as labels don't ask.
 
 The CLI asks on its controlling terminal, `/dev/tty`, and never reads the answer from stdin. It lists every step in the batch, including any text to type, and shows a four-digit code. Quoted text shows hidden characters as escapes. For example, a line separator appears as `\u2028` and a literal backslash before those letters appears as `\\u2028`. This changes only the preview.
 
@@ -76,7 +76,7 @@ Before it asks, the CLI records what the batch applies to:
 - a small screenshot around each click or scroll target,
 - the focused window, when the batch types or presses keys.
 
-Answering in the terminal moves focus there, and the terminal may cover the target. After you allow a batch, switch back to the window you were working in. The CLI waits up to 15 seconds for the focused window and the target screenshots to match what it recorded, then runs the batch. If they don't match by then, or the display changes, nothing is sent. The CLI checks the display and focused window before each key. In a reviewed batch, it compares the screenshot again after moving to each click or scroll target. If you take over during a check, Opensky pauses before moving the pointer again. A positioned scroll requires the pointer to be exactly on target.
+Answering in the terminal moves focus there, and the terminal may cover the target. After you allow a batch, switch back to the window you were working in. The CLI waits up to 15 seconds for the focused window and the target screenshots to match what it recorded, then runs the batch. If they don't match by then, or the display changes, nothing is sent. The CLI checks the display and focused window before each key. In a reviewed batch, it compares the screenshot again after moving to each click or scroll target. If you take over during a check, Glint pauses before moving the pointer again. A positioned scroll requires the pointer to be exactly on target.
 
 A click or an opened app can move focus or change the screen. If a later key, click or scroll no longer matches what was recorded, the batch stops before that step, and the CLI records the new target and asks about the remaining steps. Answering that prompt works the same way. Before any click or open, a mismatch stops the batch with nothing more sent.
 
@@ -90,7 +90,7 @@ The focused window can be read on X11 (`xdotool getactivewindow`) and Hyprland (
 
 ## Output
 
-The final answer goes to stdout. Progress, actions and errors go to stderr, so `answer=$(opensky-cli "…")` captures only the answer.
+The final answer goes to stdout. Progress, actions and errors go to stderr, so `answer=$(glint-cli "…")` captures only the answer.
 
 With `--json`, every event is one JSON object per line on stdout:
 
@@ -107,7 +107,7 @@ Each request ends with exactly one `done` or `error` event (`{"type":"error","me
 
 ## Stop a request
 
-Ctrl+C cancels the current request. Opensky stops sending input after the step in progress and the model turn is interrupted. In stdin mode, the next line runs once the cancelled step has finished. Press Ctrl+C again within two seconds, or while no request is running, to exit.
+Ctrl+C cancels the current request. Glint stops sending input after the step in progress and the model turn is interrupted. In stdin mode, the next line runs once the cancelled step has finished. Press Ctrl+C again within two seconds, or while no request is running, to exit.
 
 Moving the pointer or typing while the model is working also pauses the request, as in the app.
 
@@ -123,6 +123,6 @@ Moving the pointer or typing while the model is working also pauses the request,
 - Voice input.
 - `copy_region` and `record`. A batch that contains them is rejected before any input.
 - Workflows and numbered controls. Requests such as `run workflow …`, `show numbers` or `click 2`, including malformed ones, are answered with an error and never sent to the provider.
-- Commands for [Opensky’s browser](browser.md). Type them in the bar. The CLI rejects even incomplete browser commands locally. The plain `open browser` shortcut still opens your default browser.
+- Commands for [Glint’s browser](browser.md). Type them in the bar. The CLI rejects even incomplete browser commands locally. The plain `open browser` shortcut still opens your default browser.
 - Labels, boxes and lines aren’t drawn. They’re reported as `mark` events instead.
 - Gemini Live, OpenAI Realtime, MonstarX Studio and MiniCPM.

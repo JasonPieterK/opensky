@@ -1,20 +1,20 @@
 [← Mitauro](README.md) · chiShona · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Glint"></a>
 </p>
 
-# Opensky — Chirongwa chakanakisisa chine kodhi yakavhurika chinotsiva OpenAI Skydive
+# Glint — Chirongwa chakanakisisa chine kodhi yakavhurika chinotsiva OpenAI Skydive
 
-**Opensky mubatsiri weAI wepachena pa macOS, Windows neLinux.** Muudze nezwi kana kunyora kuti avhure mapurogiramu, adzvanye mabhatani uye anyore mumahwindo akasiyana. Shandisa [ChatGPT](#connections) kuburikidza neCodex kana sarudza [Gemini Live](#connections). Kana usina indaneti, shandisa [Ollama](#local) ne[Whisper](#local).
+**Glint mubatsiri weAI wepachena pa macOS, Windows neLinux.** Muudze nezwi kana kunyora kuti avhure mapurogiramu, adzvanye mabhatani uye anyore mumahwindo akasiyana. Shandisa [ChatGPT](#connections) kuburikidza neCodex kana sarudza [Gemini Live](#connections). Kana usina indaneti, shandisa [Ollama](#local) ne[Whisper](#local).
 
-**[Dhaunirodha](#download)** · [Kutenga nezwi · 33 s](https://saadkamal.github.io/opensky/#demo) · [Kutanga kushandisa](#quick-start) · [Kuenzanisa Opensky neOpenAI Skydive](#compare)
+**[Dhaunirodha](#download)** · [Kutenga nezwi · 33 s](https://saadkamal.github.io/opensky/#demo) · [Kutanga kushandisa](#quick-start) · [Kuenzanisa Glint neOpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Kutenga nezwi · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/glint.gif" width="640" alt="Kutenga nezwi · 33 s"></a>
 </p>
 
-**“Ungandiratidza zvakataurwa nevatengi here?”** Opensky inoona kuti mashoko emutengi mumwe chete ari papeji yekamera yepingi anotaura nezvekamera chena.
+**“Ungandiratidza zvakataurwa nevatengi here?”** Glint inoona kuti mashoko emutengi mumwe chete ari papeji yekamera yepingi anotaura nezvekamera chena.
 
 [Mirayiro yemukombiyuta](#commands) · [Sarudza chinobatanidza](#connections) · [Modhi dzemukombiyuta](#local) · [Kukurumidza kupindura](#latency) · [Mari](#costs) · [Kuvaka nekodhi](#build-from-source)
 
@@ -22,29 +22,29 @@
 
 ## Dhaunirodha
 
-[Opensky 0.9.10](https://github.com/saadkamal/opensky/releases/tag/v0.9.10) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.10/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Glint 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 | Sisitimu | Dhaunirodha | Kuisa |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.10 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.zip) | Vhura DMG wokwevera Opensky mu **Applications**. |
-| Windows · x64 · 0.9.10 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64.zip) | Mhanyisa `Setup.exe`. PaZIP buritsa forodha yose wovhura `Opensky.exe`. |
-| Linux · x64 · 0.9.10 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.tar.gz) | Isa [maturusi edesktop](../linux.md), buritsa mafaira womhanyisa `./opensky`. Kumhanyisa AppImage (`chmod +x Opensky-0.9.10-linux-x64.AppImage && ./Opensky-0.9.10-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.9.11 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.zip) | Vhura DMG wokwevera Glint mu **Applications**. |
+| Windows · x64 · 0.9.11 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64.zip) | Mhanyisa `Setup.exe`. PaZIP buritsa forodha yose wovhura `Glint.exe`. |
+| Linux · x64 · 0.9.11 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.tar.gz) | Isa [maturusi edesktop](../linux.md), buritsa mafaira womhanyisa `./glint`. Kumhanyisa AppImage (`chmod +x Glint-0.9.11-linux-x64.AppImage && ./Glint-0.9.11-linux-x64.AppImage`). |
 
 Mapakeji eMac neWindows ane siginicha yedhijitari. Apple yakasimbisa app yeMac nemufananidzo wedhisiki. X11 inoshandisa `xdotool`. PaOmarchy tevera gwara reHyprland kuti bha riyangarare uye uise mapfupiso. Hyprland inoda chidzitiro chimwe chinoshanda.
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-Tsvaga zvitsva mutray kana pa **Settings → More → Updates**. Opensky inotora mavhezheni matsva kuGitHub kamwe pazuva, uye inoaisa paunoivhara. Vandudza `tar.gz` iwe pachako.
+Tsvaga zvitsva mutray kana pa **Settings → More → Updates**. Glint inotora mavhezheni matsva kuGitHub kamwe pazuva, uye inoaisa paunoivhara. Vandudza `tar.gz` iwe pachako.
 
 <a id="quick-start"></a>
 
 ## Kutanga kushandisa
 
-1. Vhura Opensky wotevera kugadzirisa. Inoyedza maikorofoni yako, inokubatsira kusarudza AI, uye inokumbira mvumo yainoda.
+1. Vhura Glint wotevera kugadzirisa. Inoyedza maikorofoni yako, inokubatsira kusarudza AI, uye inokumbira mvumo yainoda.
 2. Hauna account? Sarudza **Decide later** wopedza kugadzirisa. Wobva wanyora `label Mhoro` mubhaa wodzvanya <kbd>Enter</kbd>. Chiratidzo chinoonekwa kwenguva pfupi. [`open downloads`](../commands.md) inovhura folda yeDownloads.
-3. Opensky inobvunza isati yatumira, yatenga, yadzima, yafambisa kana kurekodha chinhu. Dzvanya kana kuti taura **Allow**. Kuti ubhadhare kana kudzima, unofanira kudzvanya nembeva kana makiyi.
+3. Glint inobvunza isati yatumira, yatenga, yadzima, yafambisa kana kurekodha chinhu. Dzvanya kana kuti taura **Allow**. Kuti ubhadhare kana kudzima, unofanira kudzvanya nembeva kana makiyi.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Glint**
 
 Inzwi rinosanganisirwa paMac neWindows. Ipapo, zvaunotaura zvinowanzoshandurwa kuita mavara pakombiyuta yako. Muhurukuro yepanguva iyoyo, inzwi rako rinoenda kuAI iyoyo. ChatGPT inokunzwawo zvakananga kana **Turn speech into text on this computer** yakadzimwa, sezvazviri pakutanga paLinux. Tarisa **Settings → Voice** usati wataura. Kana maikorofoni yakadzimwa, vhura **Settings → Access**.
 
@@ -71,11 +71,11 @@ Vhura **Settings → Voice → Language**. Shandisa **Automatic** kuchinja mitau
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Dzvanya **Stop** mubha kana mutireyi kuti upedze kugovera usati wanyora murayiro. <kbd>Esc</kbd> inomisa basa kana chidimburiso chichishanda. Kudzvanya kechipiri musekondi imwe kunovanza bha. PaHyprland ronga [Super + Alt + Esc](../../packaging/omarchy/opensky.lua) kana mhanyisa `opensky --stop`. Zvakatotumirwa zvinoramba zviripo.
+Dzvanya **Stop** mubha kana mutireyi kuti upedze kugovera usati wanyora murayiro. <kbd>Esc</kbd> inomisa basa kana chidimburiso chichishanda. Kudzvanya kechipiri musekondi imwe kunovanza bha. PaHyprland ronga [Super + Alt + Esc](../../packaging/omarchy/glint.lua) kana mhanyisa `glint --stop`. Zvakatotumirwa zvinoramba zviripo.
 
 ## Kutenga nezwi
 
-Muvhidhiyo Opensky yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongororo, ikawedzera kamera mudengu payakakumbirwa. Muedzo weLinux neGPT-6.3 Astra mu **Fast** wakatora masekonzi 73. Kumirira kwakapfupiswa uye kwakawedzerwa rondedzero nemimhanzi.
+Muvhidhiyo Glint yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongororo, ikawedzera kamera mudengu payakakumbirwa. Muedzo weLinux neGPT-6.3 Astra mu **Fast** wakatora masekonzi 73. Kumirira kwakapfupiswa uye kwakawedzerwa rondedzero nemimhanzi.
 
 [![Kutenga nezwi · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
@@ -85,11 +85,11 @@ Muvhidhiyo Opensky yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongoro
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → mufananidzo mutsva wedesktop**](https://saadkamal.github.io/opensky/#stargazing)
 
-### Mahwindo eOpensky
+### Mahwindo eGlint
 
-| **Ask Opensky** | **Settings** |
+| **Ask Glint** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Glint](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -97,9 +97,9 @@ Muvhidhiyo Opensky yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongoro
 
 <a id="compare"></a>
 
-## Kuenzanisa Opensky neOpenAI Skydive
+## Kuenzanisa Glint neOpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Glint | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Dhaunirodha | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Sarudza chinobatanidza | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -109,9 +109,9 @@ Muvhidhiyo Opensky yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongoro
 
 **Ndingapa mirayiro nezwi pasina indaneti here?** Hongu. **Keep it on this Mac** / **this PC** — Zvakavanzika uye zvemahara mushure mekudhaunirodha 1.9 GB kamwe chete. [Modhi dzemukombiyuta](#local)
 
-**Chii chandingakumbira Opensky kuti iite?** “Ndiratidze bhatani rekudzima maikorofoni.”
+**Chii chandingakumbira Glint kuti iite?** “Ndiratidze bhatani rekudzima maikorofoni.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Glint vs. OpenAI Skydive (English)](../../README.md#glint-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -147,15 +147,15 @@ Muvhidhiyo Opensky yakatsvaga Instax Mini 13 yepingi paJB Hi-Fi, ikavhura ongoro
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:opensky -- whisper
-npm run opensky -- whisper
+npm run setup:glint -- whisper
+npm run glint -- whisper
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper)
 
 ## Zvakavanzika
 
-Gemini Live neMiniCPM Live zvinogovera maikorofoni nechidzitiro chikuru kunyange wakanyarara. MiniCPM inoshanda mukombiyuta uye inogona kusiya mafaira enguva pfupi kana yakundikana. **Start listening when Opensky opens** inotanga kugovera paunovhura. Vhara mahwindo ane zvakavanzika uye tarisa zviito. Modhi inogona kusarudza bhatani risiri iro kana kufunga kuti zvinyorwa zvepeji mirayiro.
+Gemini Live neMiniCPM Live zvinogovera maikorofoni nechidzitiro chikuru kunyange wakanyarara. MiniCPM inoshanda mukombiyuta uye inogona kusiya mafaira enguva pfupi kana yakundikana. **Start listening when Glint opens** inotanga kugovera paunovhura. Vhara mahwindo ane zvakavanzika uye tarisa zviito. Modhi inogona kusarudza bhatani risiri iro kana kufunga kuti zvinyorwa zvepeji mirayiro.
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
@@ -175,13 +175,13 @@ PaM3 Max ine 48 GB, Whisper yakagadzirira yakakumbira kufambisa peji pa369 ms ku
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Glint](https://saadkamal.github.io/opensky/inside-glint/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Mari
 
-Opensky ndeyemahara. Mirayiro nemodhi dzemukombiyuta hazvina muripo weAPI. ChatGPT inoshandisa mugove weCodex. Fungidziro yeUSD inoti mirayiro 30 ine masekonzi matanhatu paawa, chiito nekutevera pamurayiro, nechikamu chitsva pamirayiro mitatu. Mitsara miviri yeGemini Live inosiyana nenguva yokugovera.
+Glint ndeyemahara. Mirayiro nemodhi dzemukombiyuta hazvina muripo weAPI. ChatGPT inoshandisa mugove weCodex. Fungidziro yeUSD inoti mirayiro 30 ine masekonzi matanhatu paawa, chiito nekutevera pamurayiro, nechikamu chitsva pamirayiro mitatu. Mitsara miviri yeGemini Live inosiyana nenguva yokugovera.
 
 | Chinobatanidza | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ Shandisa Node.js 24 nenpm. PaLinux tanga ne [maturusi edesktop](../linux.md).
 
 ```sh
 git clone https://github.com/saadkamal/opensky.git
-cd opensky
+cd glint
 npm ci
 npm start
 ```
@@ -219,4 +219,4 @@ Shandisa `npm run check` kuongorora fomati nemiedzo isina indaneti, `npm run smo
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-Opensky ipurojekiti yakazvimirira ine rezinesi reMIT. Unogona kuishandisa, kuichinja kana kuita kopi yako. Hapadiwi akaundi yeOpensky kana sevha yakavanzika. Mamwe mamodhi nemasevhisi ane mitemo yawo. Kodzero dzekutsikisa 2026 Saad Kamal nevabatsiri veOpensky.
+Glint ipurojekiti yakazvimirira ine rezinesi reMIT. Unogona kuishandisa, kuichinja kana kuita kopi yako. Hapadiwi akaundi yeGlint kana sevha yakavanzika. Mamwe mamodhi nemasevhisi ane mitemo yawo. Kodzero dzekutsikisa 2026 Saad Kamal nevabatsiri veGlint.

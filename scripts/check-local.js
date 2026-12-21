@@ -24,7 +24,7 @@ const log = (entry) => console.log(JSON.stringify(entry));
 
 const { controls, score, fixture } = require("./pointing");
 const electron = process.versions.electron ? require("electron") : null;
-const limit = Number(process.env.OPENSKY_TEST_EDGE || 0);
+const limit = Number(process.env.GLINT_TEST_EDGE || 0);
 function sample(png) {
   if (!electron || !limit) return picture(png, "png");
   let img = electron.nativeImage.createFromBuffer(png);
@@ -97,7 +97,7 @@ async function play(client, clip, ms, start, onTick) {
 }
 // Optional server RSS sampling on macOS. No process list or other app data.
 function memory() {
-  const pid = process.env.OPENSKY_TEST_PID;
+  const pid = process.env.GLINT_TEST_PID;
   if (!pid) return () => {};
   if (!/^[1-9]\d*$/.test(pid)) throw Error("Pass the local server process ID.");
   const read = () =>

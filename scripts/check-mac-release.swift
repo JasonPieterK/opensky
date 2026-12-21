@@ -1,4 +1,4 @@
-// Pass the exact Opensky.app checked by verify-mac.sh after signature and ticket validation.
+// Pass the exact Glint.app checked by verify-mac.sh after signature and ticket validation.
 import Foundation
 import CoreGraphics
 
@@ -62,16 +62,16 @@ func verify() throws {
         throw Failure(message: "Use the official hosted macOS release job.")
     }
     let app = URL(fileURLWithPath: CommandLine.arguments[1]).standardizedFileURL.resolvingSymlinksInPath()
-    let executable = app.appendingPathComponent("Contents/MacOS/Opensky")
+    let executable = app.appendingPathComponent("Contents/MacOS/Glint")
     let roots = [temp, env["TMPDIR"]].compactMap { $0 }.filter { $0.count > 1 && $0.hasPrefix("/") }
     guard roots.contains(where: { app.path.hasPrefix(URL(fileURLWithPath: $0).resolvingSymlinksInPath().path + "/") }),
-          app.lastPathComponent == "Opensky.app", let bundle = Bundle(url: app),
-          bundle.bundleIdentifier == "app.opensky.desktop", bundle.executableURL?.path == executable.path,
+          app.lastPathComponent == "Glint.app", let bundle = Bundle(url: app),
+          bundle.bundleIdentifier == "app.glint.desktop", bundle.executableURL?.path == executable.path,
           executable.resolvingSymlinksInPath().path == executable.path,
           let version = bundle.infoDictionary?["CFBundleShortVersionString"] as? String,
           tag == "v" + version else { throw Failure(message: "Expected the verified release bundle for this tag.") }
 
-    let dir = URL(fileURLWithPath: temp).appendingPathComponent("Opensky launch " + UUID().uuidString)
+    let dir = URL(fileURLWithPath: temp).appendingPathComponent("Glint launch " + UUID().uuidString)
     let files = FileManager.default
     try files.createDirectory(at: dir, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
     let child = Process()

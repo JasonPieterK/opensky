@@ -1,6 +1,6 @@
 """GNOME Wayland screen and input through xdg-desktop-portal.
 
-Opensky starts this helper and talks to it over stdin and stdout. Each line is
+Glint starts this helper and talks to it over stdin and stdout. Each line is
 one JSON message. A reply with "bytes" is followed by that many raw bytes.
 GNOME asks the person before a session starts and shows an indicator while it is
 open. Nothing here needs root, a uinput device or a shell extension.
@@ -143,7 +143,7 @@ class Keyboard:
             elif char in keys:
                 codes.append(keys[char][0])
             elif ord(char) < 0x20 or ord(char) == 0x7F:
-                raise ValueError("Opensky can't type control characters.")
+                raise ValueError("Glint can't type control characters.")
             else:
                 return None
         return codes
@@ -162,7 +162,7 @@ class Activity:
 
     GNOME reports how long ago any input arrived, including input we sent. If
     the newest input is later than our own, the person did it. Pointer movement
-    is left to Opensky's distance check, so a bumped mouse doesn't count as a
+    is left to Glint's distance check, so a bumped mouse doesn't count as a
     key press. The pointer position arrives with the next screen frame, so wait
     for it before deciding.
     """
@@ -242,7 +242,7 @@ class Desktop:
     def request(self, interface, method, signature, args, options, done, fail):
         """Send a portal request. The reply arrives later as a signal."""
         self.count += 1
-        token = "opensky%d_%d" % (os.getpid(), self.count)
+        token = "glint%d_%d" % (os.getpid(), self.count)
         sender = self.bus.get_unique_name()[1:].replace(".", "_")
         path = "%s/request/%s/%s" % (PATH, sender, token)
 
@@ -394,7 +394,7 @@ class Desktop:
             "CreateSession",
             "(a{sv})",
             (),
-            {"session_handle_token": V("s", "opensky%d" % os.getpid())},
+            {"session_handle_token": V("s", "glint%d" % os.getpid())},
             created,
             fail,
         )
@@ -666,7 +666,7 @@ class Desktop:
             self.key(code, 0)
 
     def paste(self, _message):
-        # The source may have disappeared while Opensky saved the clipboard.
+        # The source may have disappeared while Glint saved the clipboard.
         self.keyboard.active()
         # Terminals don't paste with Ctrl + V. This works in both.
         self.chord([(SHIFT, False), (INSERT, False)])

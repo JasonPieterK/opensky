@@ -118,7 +118,7 @@ test("a disconnected display resets the bar to the primary only when fully offsc
 });
 
 test("a Dock or taskbar that makes room isn't a changed display", () => {
-  // Opening an app can do this, also when Opensky opens it.
+  // Opening an app can do this, also when Glint opens it.
   assert.equal(onlyRoom(["workArea"]), true);
   for (const metrics of [
     ["bounds", "workArea"],

@@ -19,7 +19,7 @@ process.on("uncaughtException", fail);
 process.on("unhandledRejection", fail);
 if (!isGnomeWayland(process.env))
   fail(Error("Run this in a GNOME session on Wayland."));
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-gnome-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "glint-gnome-"));
 app.setPath("userData", dir);
 process.on("exit", () => fs.rmSync(dir, { recursive: true, force: true }));
 setTimeout(() => fail(Error("GNOME check timed out.")), 120000).unref();

@@ -1,20 +1,20 @@
 [← Idiomes](README.md) · català · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Glint"></a>
 </p>
 
-# Opensky — La millor alternativa de codi obert a OpenAI Skydive
+# Glint — La millor alternativa de codi obert a OpenAI Skydive
 
-**Opensky és un agent d’IA gratuït per a macOS, Windows i Linux.** Demana-li per veu o per escrit que obri aplicacions, faci clic o escrigui en finestres diferents. Tria [ChatGPT](#connections) a través de Codex o [Gemini Live](#connections), o treballa sense connexió amb [Ollama](#local) i [Whisper](#local).
+**Glint és un agent d’IA gratuït per a macOS, Windows i Linux.** Demana-li per veu o per escrit que obri aplicacions, faci clic o escrigui en finestres diferents. Tria [ChatGPT](#connections) a través de Codex o [Gemini Live](#connections), o treballa sense connexió amb [Ollama](#local) i [Whisper](#local).
 
-**[Baixada i instal·lació](#download)** · [Demostració · 33 s](https://saadkamal.github.io/opensky/#demo) · [Primera execució](#quick-start) · [Comparativa entre Opensky i OpenAI Skydive](#compare)
+**[Baixada i instal·lació](#download)** · [Demostració · 33 s](https://saadkamal.github.io/opensky/#demo) · [Primera execució](#quick-start) · [Comparativa entre Glint i OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Demostració · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/glint.gif" width="640" alt="Demostració · 33 s"></a>
 </p>
 
-**“Em pots ensenyar les ressenyes?”** Opensky troba una sola ressenya a la pàgina de la càmera rosa i t’avisa que és del model blanc.
+**“Em pots ensenyar les ressenyes?”** Glint troba una sola ressenya a la pàgina de la càmera rosa i t’avisa que és del model blanc.
 
 [Tria de la connexió](#connections) · [Models locals](#local) · [Latència i arquitectura](#latency) · [Costos](#costs) · [Compilació des del codi font](#build-from-source)
 
@@ -22,15 +22,15 @@
 
 ## Baixada i instal·lació
 
-[Opensky 0.9.10](https://github.com/saadkamal/opensky/releases/tag/v0.9.10) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.10/SHA256SUMS) · [Compilació des del codi font](#build-from-source)
+[Glint 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Compilació des del codi font](#build-from-source)
 
 | Plataforma | Descargar | Installació |
 | --- | --- | --- |
-| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.zip) | Al Mac, arrossega l’Opensky del DMG a **Applications**. |
-| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64.zip) | Al Windows, executa `Setup.exe`. Per a la ZIP portàtil, extraure tota la carpeta i iniciar `Opensky.exe`. |
-| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.tar.gz) | **AppImage** — `chmod +x Opensky-0.9.10-linux-x64.AppImage` → `./Opensky-0.9.10-linux-x64.AppImage`. **tar.gz** — Al Linux, instal·la les eines, descomprimeix l’arxiu i executa `./opensky`. [Guia Linux](../linux.md) |
+| macOS · Apple Silicon | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.zip) | Al Mac, arrossega l’Glint del DMG a **Applications**. |
+| Windows · x64 | [Setup.exe](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64.zip) | Al Windows, executa `Setup.exe`. Per a la ZIP portàtil, extraure tota la carpeta i iniciar `Glint.exe`. |
+| Linux · x64 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.tar.gz) | **AppImage** — `chmod +x Glint-0.9.11-linux-x64.AppImage` → `./Glint-0.9.11-linux-x64.AppImage`. **tar.gz** — Al Linux, instal·la les eines, descomprimeix l’arxiu i executa `./glint`. [Guia Linux](../linux.md) |
 
-Busca actualitzacions des de la safata o a **Settings → More → Updates**. Opensky baixa les versions noves de GitHub un cop al dia i les instal·la quan el tanques. L’arxiu `tar.gz` l’actualitzes tu.
+Busca actualitzacions des de la safata o a **Settings → More → Updates**. Glint baixa les versions noves de GitHub un cop al dia i les instal·la quan el tanques. L’arxiu `tar.gz` l’actualitzes tu.
 
 Els fitxers per a macOS i Windows estan signats. Apple ha validat l’aplicació per a Mac i la imatge de disc mitjançant el seu servei de notarització. A Linux, instal·la l’eina per a X11 o segueix la guia d’Omarchy per fer servir Hyprland amb una sola pantalla activa. `xdotool` (X11) · [Omarchy / Hyprland](../linux.md)
 
@@ -38,9 +38,9 @@ Els fitxers per a macOS i Windows estan signats. Apple ha validat l’aplicació
 
 ## Demostració
 
-[![Opensky compra per veu en Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
+[![Glint compra per veu en Linux](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
-A la demostració, l’Opensky troba una Instax Mini 13 rosa a JB Hi-Fi, obre una ressenya i afegeix la càmera al carretó quan li ho demanen. La gravació es va fer a Linux amb ChatGPT i GPT-6.3 Astra en mode Fast. L’execució va durar 73 segons. El vídeo de 33 segons retalla les pauses i hi afegeix veu generada i música. [Mira el vídeo amb subtítols](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
+A la demostració, l’Glint troba una Instax Mini 13 rosa a JB Hi-Fi, obre una ressenya i afegeix la càmera al carretó quan li ho demanen. La gravació es va fer a Linux amb ChatGPT i GPT-6.3 Astra en mode Fast. L’execució va durar 73 segons. El vídeo de 33 segons retalla les pauses i hi afegeix veu generada i música. [Mira el vídeo amb subtítols](https://saadkamal.github.io/opensky/#demo) · [MP4](https://saadkamal.github.io/opensky/demo/shopping.mp4)
 
 [![Segona demostració · 3:40 · 2048 → LibreOffice → Excalidraw → fons d’escriptori](../demo/stargazing-preview.jpg)](https://saadkamal.github.io/opensky/#stargazing)
 
@@ -50,18 +50,18 @@ A la demostració, l’Opensky troba una Instax Mini 13 rosa a JB Hi-Fi, obre un
 
 ## Primera execució
 
-1. Obre Opensky i segueix la configuració. Prova el micròfon, t’ajuda a triar una IA i demana l’accés que necessita.
+1. Obre Glint i segueix la configuració. Prova el micròfon, t’ajuda a triar una IA i demana l’accés que necessita.
 2. No tens compte? Tria **Decide later** i acaba la configuració. Després escriu `label Hola` a la barra i prem <kbd>Enter</kbd>. Apareix una etiqueta un moment. [`open downloads`](../commands.md) obre la carpeta de baixades.
-3. Opensky pregunta abans d’enviar, comprar, esborrar, moure o gravar res. Prem o digues **Allow**. Per pagar o esborrar, cal fer clic o prémer les tecles.
+3. Glint pregunta abans d’enviar, comprar, esborrar, moure o gravar res. Prem o digues **Allow**. Per pagar o esborrar, cal fer clic o prémer les tecles.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Glint**
 
 La veu ve inclosa a Mac i Windows. Allà, per defecte, el que dius es converteix en text al teu ordinador. En una conversa en directe, la teva veu va a aquella IA. ChatGPT també et sent directament si **Turn speech into text on this computer** està desactivat, com passa al principi a Linux. Mira **Settings → Voice** abans de parlar. Si el micròfon està desactivat, obre **Settings → Access**.
 
 > [!IMPORTANT]
-> **Stop** — Acaba la sessió des de la barra o la safata del sistema. Gemini Live i MiniCPM Live comparteixen l’àudio del micròfon i la pantalla principal fins i tot quan calles. MiniCPM processa el flux localment. **Start listening when Opensky opens** — Si actives aquesta opció, la compartició comença tan bon punt obres l’Opensky. Tanca les finestres privades i vigila les accions. [Privacitat i fluxos de dades](../../SECURITY.md)
+> **Stop** — Acaba la sessió des de la barra o la safata del sistema. Gemini Live i MiniCPM Live comparteixen l’àudio del micròfon i la pantalla principal fins i tot quan calles. MiniCPM processa el flux localment. **Start listening when Glint opens** — Si actives aquesta opció, la compartició comença tan bon punt obres l’Glint. Tanca les finestres privades i vigila les accions. [Privacitat i fluxos de dades](../../SECURITY.md)
 
-<kbd>Esc</kbd> — Durant una tasca, prem una vegada per aturar-la i torna a prémer abans que passi un segon per amagar la barra. A Omarchy, afegeix les regles i dreceres flotants de la guia. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `opensky --stop` · [Hyprland](../../packaging/omarchy/opensky.lua)
+<kbd>Esc</kbd> — Durant una tasca, prem una vegada per aturar-la i torna a prémer abans que passi un segon per amagar la barra. A Omarchy, afegeix les regles i dreceres flotants de la guia. <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>O</kbd> / <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> · `glint --stop` · [Hyprland](../../packaging/omarchy/glint.lua)
 
 ### Idioma i ordres locals
 
@@ -86,9 +86,9 @@ Escriure un comandament directament a la barra per saltar el model. Determina qu
 
 Les sol·licituds més llargues depenen del model. Per al discurs offline utilitzeu Whisper multilingüe quan supporta el llenguatge. El murmur pot entendre mal el discurs i un comandament reconegut pot actuar immediatament, així que mantingueu-vos al teclat. [Whisper](../benchmarks/whisper.md)
 
-| **Ask Opensky** | **Settings** |
+| **Ask Glint** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Glint](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -96,9 +96,9 @@ Les sol·licituds més llargues depenen del model. Per al discurs offline utilit
 
 <a id="compare"></a>
 
-## Comparativa entre Opensky i OpenAI Skydive
+## Comparativa entre Glint i OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Glint | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | Baixada i instal·lació | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Tria de la connexió | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -110,7 +110,7 @@ Les sol·licituds més llargues depenen del model. Per al discurs offline utilit
 
 **Què li puc demanar?** “Assenyala’m el botó per silenciar el micròfon.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Glint vs. OpenAI Skydive (English)](../../README.md#glint-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -146,8 +146,8 @@ Les sol·licituds més llargues depenen del model. Per al discurs offline utilit
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:opensky -- whisper
-npm run opensky -- whisper
+npm run setup:glint -- whisper
+npm run glint -- whisper
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper)
@@ -156,7 +156,7 @@ npm run opensky -- whisper
 
 ## Latència i arquitectura
 
-Opensky gestiona els comandos locals reconeguts directament. Per a altres sol·licituds captura l'ecran quan la connexió escollida necessita una imatge. L'article d'enginyeria explica la decisió de captura de pantalla, per què diversos models semblen no tenir la mateixa caixa de verificació i com es van executar les proves d'àudio i vídeo en directe. [Dins d'Opensky](https://saadkamal.github.io/opensky/inside-opensky/)
+Glint gestiona els comandos locals reconeguts directament. Per a altres sol·licituds captura l'ecran quan la connexió escollida necessita una imatge. L'article d'enginyeria explica la decisió de captura de pantalla, per què diversos models semblen no tenir la mateixa caixa de verificació i com es van executar les proves d'àudio i vídeo en directe. [Dins d'Glint](https://saadkamal.github.io/opensky/inside-glint/)
 
 En un escriptori simulat, el fons va passar de blau a vermell a mitja gravació de veu. Gemini Live va respondre «vermell» en els vuit intents, quatre per model. La taula mostra les medianes de crides reals a l’API amb veu sintètica. La connexió s’estableix una vegada per sessió. El segon temps va del final de la veu fins a la primera petició d’acció, abans del clic o de la pulsació.
 
@@ -169,7 +169,7 @@ Google limita el vídeo de Gemini Live a un fotograma per segon. En aquestes pro
 
 Amb Whisper ja carregat en un M3 Max amb 48 GB de memòria, una ordre de desplaçament va trigar 369 ms des del final de la veu fins a la petició d’acció, i 309 ms en repetir-la. Cap dels dos intents va necessitar una captura. A Apple Silicon, amb la barra oberta, 20 execucions de `label` van donar una mediana de 7,7 ms i un percentil 95 de 10,1 ms fins a actualitzar la superposició, abans que es refresqués la pantalla.
 
-Les proves següents van demanar que els models de visió apunten a set controls. El timing comença amb l'imatge en memòria i acaba després que Opensky verifiqui la marca proposada. El recompte també inclou els intents fallits.
+Les proves següents van demanar que els models de visió apunten a set controls. El timing comença amb l'imatge en memòria i acaba després que Glint verifiqui la marca proposada. El recompte també inclou els intents fallits.
 
 | Modèl de visió | Mediana en segons | Marques dins de l'objectiu |
 | --- | ---: | ---: |
@@ -185,7 +185,7 @@ En una altra prova, MiniCPM Live va identificar el color nou en sis intents amb 
 
 ## Costos
 
-L’Opensky és gratuït. Les ordres integrades i els models locals no tenen tarifes d’API. El ChatGPT consumeix la quota del Codex. Les estimacions en dòlars dels EUA parteixen de 30 ordres de veu de sis segons cada hora, una acció i una petició de seguiment per ordre, i una sessió nova cada tres ordres.
+L’Glint és gratuït. Les ordres integrades i els models locals no tenen tarifes d’API. El ChatGPT consumeix la quota del Codex. Les estimacions en dòlars dels EUA parteixen de 30 ordres de veu de sis segons cada hora, una acció i una petició de seguiment per ordre, i una sessió nova cada tres ordres.
 
 | Conexió | 1 h | 5 h | 8 h |
 | --- | ---: | ---: | ---: |
@@ -201,7 +201,7 @@ Les dues files de Gemini Live compten les mateixes 30 ordres. El cost depèn del
 ## Resolució de problemes i privadesa
 
 - Si la barra no s'obre, utilitzeu el menú de la bandeja per comprovar el curtmetratge del teclat. Hyprland pot interceptar les claus predeterminades. Seguir la guia Omarchy i provar el atalcament d'arribada abans de delegar les accions de l'ordinador. [Guia Linux](../linux.md)
-- Si els clics, la mecanografia o la captura fallen, verifiqui els permisos en macOS i les eines de escritori necessàries en Linux. Testeu contra un document en blanc i comproveu l'allineament del puntador si utilitzeu l'escalada de la pantalla. En Linux, Opensky pot notar el moviment del puntador durant una tasca, però no pot detectar de forma fiable quan comença a escriure.
+- Si els clics, la mecanografia o la captura fallen, verifiqui els permisos en macOS i les eines de escritori necessàries en Linux. Testeu contra un document en blanc i comproveu l'allineament del puntador si utilitzeu l'escalada de la pantalla. En Linux, Glint pot notar el moviment del puntador durant una tasca, però no pot detectar de forma fiable quan comença a escriure.
 - Els proveïdors de nube poden rebre captures d'ecran, audio o transcripcions, depenent de la connexió. Els serveis locals utilitzen adreces loopback. Un altre programari de l'ordinador podria imitar un servidor local, i un procés de MiniCPM aturat pot deixar dossiers mediàtics temporals. [Seguretat i privacitat](../../SECURITY.md)
 
 <a name="build-from-source"></a>
@@ -216,7 +216,7 @@ Utilitza Node.js 24 i npm. En Linux, instal·lar les eines de escritori primer. 
 
 ```sh
 git clone https://github.com/saadkamal/opensky.git
-cd opensky
+cd glint
 npm ci
 npm start
 ```
@@ -234,6 +234,6 @@ Quan informeu un error, inclure el vostre sistema operatiu, la entrada que heu i
 
 ## Llicència
 
-La llicència MIT et permet utilitzar l’Opensky, modificar-lo i crear-ne variants. L’aplicació funciona sense un compte d’Opensky ni un servidor privat. Els serveis i models de tercers tenen condicions pròpies. [MIT](../../LICENSE) · [Crédits de referència](../../demo/README.md#credits)
+La llicència MIT et permet utilitzar l’Glint, modificar-lo i crear-ne variants. L’aplicació funciona sense un compte d’Glint ni un servidor privat. Els serveis i models de tercers tenen condicions pròpies. [MIT](../../LICENSE) · [Crédits de referència](../../demo/README.md#credits)
 
-Copyright 2026 Saad Kamal and Opensky contributors.
+Copyright 2026 Saad Kamal and Glint contributors.

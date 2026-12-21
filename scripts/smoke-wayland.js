@@ -18,7 +18,7 @@ fs.writeFileSync(prefs, saved);
 
 // Simulate the session after Electron chooses the test display.
 Object.assign(process.env, {
-  OPENSKY_WAYLAND_LOCAL: "1",
+  GLINT_WAYLAND_LOCAL: "1",
   XDG_CURRENT_DESKTOP: "niri",
   NIRI_SOCKET: "synthetic",
 });

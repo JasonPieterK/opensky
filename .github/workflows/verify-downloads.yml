@@ -63,7 +63,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/downloads"
           cd "$RUNNER_TEMP/downloads"
           base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
-          prefix="Opensky-${TAG#v}-mac-arm64"
+          prefix="Glint-${TAG#v}-mac-arm64"
           if [[ -z "$DRAFT_ID" ]]; then
             for asset in SHA256SUMS "$prefix.zip" "$prefix.dmg"; do
               curl --fail --silent --show-error --location --retry 3 "$base/$asset" -o "$asset"
@@ -101,7 +101,7 @@ jobs:
           gh api "$api/$DRAFT_ID" > draft.json
           jq -e --arg tag "$TAG" '.draft and .tag_name == $tag' draft.json
           mkdir staged
-          prefix="Opensky-${TAG#v}"
+          prefix="Glint-${TAG#v}"
           case "$PLATFORM" in
             mac) files=("$prefix-mac-arm64.zip" "$prefix-mac-arm64.dmg") ;;
             windows) files=("$prefix-win-x64-Setup.exe" "$prefix-win-x64.zip") ;;
@@ -156,7 +156,7 @@ jobs:
           $ErrorActionPreference = "Stop"
           if ($env:TAG -notmatch '^v[0-9]+\.[0-9]+\.[0-9]+$') { throw "Expected vMAJOR.MINOR.PATCH" }
           $base = "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:TAG"
-          $prefix = "Opensky-$($env:TAG.Substring(1))-win-x64"
+          $prefix = "Glint-$($env:TAG.Substring(1))-win-x64"
           Set-Location $env:RUNNER_TEMP
           if (!$env:DRAFT_ID) {
             foreach ($name in @("SHA256SUMS", "$prefix-Setup.exe", "$prefix.zip")) {
@@ -176,7 +176,7 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $dest = $env:RUNNER_TEMP
-          $prefix = "Opensky-$($env:TAG.Substring(1))-win-x64"
+          $prefix = "Glint-$($env:TAG.Substring(1))-win-x64"
           function Invoke-Installer([string]$path) {
             & .\scripts\verify-windows.ps1 -Path $path
             $proc = Start-Process -FilePath $path -ArgumentList "/S" -Wait -PassThru
@@ -189,7 +189,7 @@ jobs:
           & .\scripts\verify-windows.ps1 -Path $portable
           & .\scripts\test-windows-launch.ps1 -Root $portable
           Invoke-Installer $setup
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Opensky.exe -File
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter Glint.exe -File
           if (@($exe).Count -ne 1) { throw "Expected one per-user installation" }
           $root = $exe.DirectoryName
           & .\scripts\verify-windows.ps1 -Path $root
@@ -200,8 +200,8 @@ jobs:
             }
           }
           & .\scripts\test-windows-launch.ps1 -Root $root
-          Invoke-Installer "$root\Uninstall Opensky.exe"
-          if (Test-Path $exe.FullName) { throw "Uninstall left Opensky.exe behind" }
+          Invoke-Installer "$root\Uninstall Glint.exe"
+          if (Test-Path $exe.FullName) { throw "Uninstall left Glint.exe behind" }
 
       - name: Compare the Windows app with the checkout and test packaged voice
         if: env.CHECK_RELEASE == 'true' && runner.environment == 'github-hosted'
@@ -246,7 +246,7 @@ jobs:
           base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
           mkdir -p "$RUNNER_TEMP/downloads"
           cd "$RUNNER_TEMP/downloads"
-          prefix="Opensky-${TAG#v}-linux-x64"
+          prefix="Glint-${TAG#v}-linux-x64"
           if [[ -z "$DRAFT_ID" ]]; then
             for name in SHA256SUMS "$prefix.AppImage" "$prefix.tar.gz"; do
               curl -fsSL --retry 3 "$base/$name" -o "$name"
@@ -260,23 +260,23 @@ jobs:
           tar -xzf "$prefix.tar.gz"
           cmp squashfs-root/resources/app.asar "$prefix/resources/app.asar"
           for bundle in squashfs-root "$prefix"; do
-            test -s "$bundle/resources/packaging/omarchy/opensky.lua"
+            test -s "$bundle/resources/packaging/omarchy/glint.lua"
             test -s "$bundle/resources/app.asar.unpacked/app/gnome-portal.py"
             xvfb-run -a bash -euo pipefail -s -- "$PWD/$bundle" <<'LAUNCH'
-              "$1/opensky" --user-data-dir="$(mktemp -d)" &
+              "$1/glint" --user-data-dir="$(mktemp -d)" &
               pid=$!
               trap "kill $pid 2>/dev/null || true" EXIT
               for attempt in {1..20}; do
                 sleep 1
                 kill -0 "$pid"
-                if xdotool search --all --onlyvisible --pid "$pid" --name '^Opensky$'; then
+                if xdotool search --all --onlyvisible --pid "$pid" --name '^Glint$'; then
                   sleep 2
                   kill -0 "$pid"
-                  echo "Opensky window opened from $1"
+                  echo "Glint window opened from $1"
                   exit 0
                 fi
               done
-              echo "No Opensky window found" >&2
+              echo "No Glint window found" >&2
               exit 1
           LAUNCH
           done
@@ -296,4 +296,4 @@ jobs:
           TAG: ${{ inputs.tag || github.event.release.tag_name }}
         run: |
           bash scripts/test-release.sh "$RUNNER_TEMP/downloads/squashfs-root/resources" \
-            "$RUNNER_TEMP/downloads/Opensky-${TAG#v}-linux-x64/resources"
+            "$RUNNER_TEMP/downloads/Glint-${TAG#v}-linux-x64/resources"

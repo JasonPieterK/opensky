@@ -489,7 +489,7 @@ test("macOS never guesses which control gets the keys", (t) => {
   assert.equal(ax.focus(), null);
 });
 
-test("Mac hit tests skip Opensky windows for both a button and a background anchor", (t) => {
+test("Mac hit tests skip Glint windows for both a button and a background anchor", (t) => {
   const ax = fixture(t);
   const request = target(ax);
   const ownWindows = [{ x: -730, y: 75, width: 40, height: 30 }];

@@ -10,7 +10,7 @@ const {
 } = require("../scripts/verify-sources");
 
 async function fixture(t, extra) {
-  const dir = fs.mkdtempSync(join(tmpdir(), "opensky-package-"));
+  const dir = fs.mkdtempSync(join(tmpdir(), "glint-package-"));
   const project = join(dir, "source");
   const archive = join(dir, "app.asar");
   t.after(() => {
@@ -24,7 +24,7 @@ async function fixture(t, extra) {
   fs.writeFileSync(join(project, "assets", "icon.png"), Buffer.from([0, 255]));
   fs.writeFileSync(
     join(project, "package.json"),
-    JSON.stringify({ name: "opensky", main: "app/main.js", version: "1.2.3" }),
+    JSON.stringify({ name: "glint", main: "app/main.js", version: "1.2.3" }),
   );
   if (extra) fs.writeFileSync(join(project, extra), "fixture");
   await asar.createPackageWithOptions(project, archive, { unpack: "**/*.py" });
@@ -63,9 +63,9 @@ test("packaging rejects private files even when present in the source", async (t
 
 test("packaging verifies external resources against the build inputs", async (t) => {
   const { archive, project } = await fixture(t);
-  const output = join(dirname(archive), "opensky.lua");
-  const source = join(project, "opensky.lua");
-  const check = () => verifySources(archive, project, ["opensky.lua"]);
+  const output = join(dirname(archive), "glint.lua");
+  const source = join(project, "glint.lua");
+  const check = () => verifySources(archive, project, ["glint.lua"]);
   fs.writeFileSync(source, "original");
   fs.copyFileSync(source, output);
   check();
@@ -75,7 +75,7 @@ test("packaging verifies external resources against the build inputs", async (t)
 
 test("the downloaded app must match the release tag and reviewed entry point", async (t) => {
   const { archive } = await fixture(t);
-  const manifest = { name: "opensky", main: "app/main.js", version: "1.2.3" };
+  const manifest = { name: "glint", main: "app/main.js", version: "1.2.3" };
   const check = (tag, source = manifest) =>
     verifyReleaseIdentity(archive, source, tag);
   check("v1.2.3");

@@ -11,7 +11,7 @@ const { endpoint } = require("../app/local-services");
 const { isLoud } = require("../app/speech");
 const speech = require("./synthetic-speech");
 
-const profile = mkdtempSync(join(tmpdir(), "opensky-scroll-"));
+const profile = mkdtempSync(join(tmpdir(), "glint-scroll-"));
 app.setPath("userData", profile);
 app.dock?.hide();
 app.commandLine.appendSwitch("force-device-scale-factor", "1");
@@ -24,11 +24,9 @@ const block = 640;
 const rounds = 10;
 
 function clip(direction) {
-  const path = process.env.OPENSKY_TEST_CLIPS;
+  const path = process.env.GLINT_TEST_CLIPS;
   if (!path && process.platform !== "darwin")
-    throw Error(
-      "Set OPENSKY_TEST_CLIPS to the folder with down.pcm and up.pcm.",
-    );
+    throw Error("Set GLINT_TEST_CLIPS to the folder with down.pcm and up.pcm.");
   const pcm = path
     ? readFileSync(join(path, direction + ".pcm"))
     : speech(rate, "Scroll " + direction + ".", "Samantha");
@@ -122,7 +120,7 @@ async function run(web) {
       platform: process.platform,
       arch: process.arch,
       electron: process.versions.electron,
-      audio: process.env.OPENSKY_TEST_CLIPS ? "PCM16" : "Samantha",
+      audio: process.env.GLINT_TEST_CLIPS ? "PCM16" : "Samantha",
       rate,
       rounds,
     });

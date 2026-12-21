@@ -9,9 +9,9 @@ const smooth = (from, to, x) => {
 };
 // Sky at the top, middle and horizon, and the color of the nearest peaks.
 const light = [
-  ["#050a1c", "#0e2554", "#3a72b4", "#040819"],
-  ["#08205a", "#1d5dc0", "#8fcbf6", "#051233"],
-  ["#0f5bd6", "#49a5f8", "#d9f2ff", "#123c86"],
+  ["#120b00", "#4a3200", "#d9a521", "#0e0800"],
+  ["#3a2600", "#c98a00", "#ffe08a", "#1a1000"],
+  ["#e0a400", "#ffd24d", "#fff3c4", "#8a5a00"],
 ].map((row) => row.map(hex));
 const rows = [
   [292, 150, 0.011, 3],

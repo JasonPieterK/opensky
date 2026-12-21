@@ -73,7 +73,7 @@ const errors = {
   ambiguous: "Keep one matching control in view and check its name.",
   changed: "The page changed. Check the control and try again.",
   unconfirmed:
-    "Opensky couldn’t confirm the change. Check the page before continuing.",
+    "Glint couldn’t confirm the change. Check the page before continuing.",
   refused: "Check the browser command. Use one site and one visible control.",
   load: "Couldn’t open this page. Check the site’s final https:// address.",
   cancelled: "Cancelled",

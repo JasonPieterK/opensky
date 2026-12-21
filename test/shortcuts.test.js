@@ -13,15 +13,15 @@ const { endpoint } = require("../app/local-services");
 
 test("allow only named folders and apps, including polite spoken requests", () => {
   for (const [input, name] of [
-    ["Hey Opensky, can you open Chrome?", "chrome"],
+    ["Hey Glint, can you open Chrome?", "chrome"],
     ["Hey, Open Sky, can you open Chrome?", "chrome"],
-    ["Opensky, please open my Downloads folder.", "downloads"],
+    ["Glint, please open my Downloads folder.", "downloads"],
     ["Open the desktop", "desktop"],
     ["Open my documents", "documents"],
     ["Could you open pictures, please?", "pictures"],
     ["Please can you open Chrome?", "chrome"],
     [
-      "Hey Opensky, please could you please open my Downloads folder",
+      "Hey Glint, please could you please open my Downloads folder",
       "downloads",
     ],
     ["open videos", "videos"],
@@ -214,7 +214,7 @@ test("press commands accept key aliases and stay strict about non-chords", () =>
   for (const [input, text] of [
     ["press control+enter", "ctrl+enter"],
     ["press Option + Arrow Right", "alt+right"],
-    ["Hey Opensky, press cmd+tab.", "primary+tab"],
+    ["Hey Glint, press cmd+tab.", "primary+tab"],
     ["press del", "delete"],
   ]) {
     const step = local(input);
@@ -317,7 +317,7 @@ test("navigation, selection and formatting send chords supported by each platfor
     ["press the right arrow key", "right"],
     ["press primary+.", "primary+."],
     ["Please press primary+.", "primary+."],
-    ["Hey Opensky, could you press ctrl+.", "ctrl+."],
+    ["Hey Glint, could you press ctrl+.", "ctrl+."],
     ["press  .", "."],
     ["Please press enter.", "enter"],
   ]) {
@@ -454,7 +454,7 @@ for (const Client of [LocalVision, Vercel])
         "A little more.",
         "Next tab.",
         "Please press primary+.",
-        "Hey Opensky, could you press ctrl+.",
+        "Hey Glint, could you press ctrl+.",
         "Press Command .",
         "Press  .",
         "Press Enter.",

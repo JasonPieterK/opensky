@@ -23,7 +23,7 @@ const steps = [
 ];
 
 test("only a real terminal can approve", () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-tty-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "glint-tty-"));
   assert.equal(openTerminal(path.join(dir, "missing")), null);
   // A file or a pipe is not a terminal.
   assert.equal(openTerminal(os.devNull), null);

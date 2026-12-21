@@ -16,7 +16,7 @@ function focused(node) {
 }
 
 function waylandCommands(env, exec) {
-  if (env.OPENSKY_WAYLAND_LOCAL !== "1" || !env.WAYLAND_DISPLAY) return;
+  if (env.GLINT_WAYLAND_LOCAL !== "1" || !env.WAYLAND_DISPLAY) return;
   const desktops = (env.XDG_CURRENT_DESKTOP || "").toLowerCase().split(":");
   const niri = desktops.includes("niri");
   const sway = desktops.includes("sway");
@@ -55,7 +55,7 @@ function waylandCommands(env, exec) {
       pid <= 0 ||
       (niri && window.is_focused !== true)
     )
-      throw Error("Focus a window before opening Opensky.");
+      throw Error("Focus a window before opening Glint.");
     return { id, pid };
   }
 
@@ -68,7 +68,7 @@ function waylandCommands(env, exec) {
       throw Error("Use one active display on niri or Sway.");
     const { id, pid } = await active(signal);
     if (pid === process.pid)
-      throw Error("Focus a window before opening Opensky.");
+      throw Error("Focus a window before opening Glint.");
     return { output, id, pid };
   }
 

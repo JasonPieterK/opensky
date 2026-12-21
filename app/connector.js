@@ -1,5 +1,5 @@
 // ChatGPT sign-in goes through Codex, a program from OpenAI. People without it
-// shouldn't need a terminal, so Opensky can fetch the pinned release itself.
+// shouldn't need a terminal, so Glint can fetch the pinned release itself.
 // Codex uses a second executable from the same package to call desktop tools.
 const fs = require("node:fs");
 const path = require("node:path");

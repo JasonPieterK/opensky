@@ -78,15 +78,15 @@ test("a provider comes from the environment in table order", () => {
 });
 
 test("a custom gateway needs a base URL and a model, and the key is optional", () => {
-  const env = { OPENSKY_CUSTOM_BASE_URL: "http://127.0.0.1:8080/v1" };
+  const env = { GLINT_CUSTOM_BASE_URL: "http://127.0.0.1:8080/v1" };
   assert.throws(() => selectProvider({}, env), /Pass --model/);
   const custom = selectProvider({ model: "vision" }, env);
   assert.equal(custom.id, "custom");
   assert.equal(custom.key, "");
-  assert.deepEqual(custom.options, { baseUrl: env.OPENSKY_CUSTOM_BASE_URL });
+  assert.deepEqual(custom.options, { baseUrl: env.GLINT_CUSTOM_BASE_URL });
   const keyed = selectProvider(
     { model: "vision" },
-    { ...env, OPENSKY_CUSTOM_API_KEY: "secret" },
+    { ...env, GLINT_CUSTOM_API_KEY: "secret" },
   );
   assert.equal(keyed.key, "secret");
 });
@@ -113,8 +113,8 @@ test("without a key the error lists every variable and exits 2", async () => {
   for (const name of [
     "OPENROUTER_API_KEY",
     "AI_GATEWAY_API_KEY",
-    "OPENSKY_CUSTOM_BASE_URL",
-    "OPENSKY_CUSTOM_API_KEY",
+    "GLINT_CUSTOM_BASE_URL",
+    "GLINT_CUSTOM_API_KEY",
     "--provider ollama|chatgpt",
   ])
     assert.match(run.stderr(), new RegExp(name.replace("|", "\\|")));
@@ -125,7 +125,7 @@ for (const [provider, env, reason] of [
   ["openrouter", {}, /Set OPENROUTER_API_KEY/],
   [
     "custom",
-    { OPENSKY_CUSTOM_BASE_URL: "http://localhost:1/v1" },
+    { GLINT_CUSTOM_BASE_URL: "http://localhost:1/v1" },
     /Pass --model/,
   ],
 ]) {
@@ -212,7 +212,7 @@ test("only the local type command keeps trailing spaces", async () => {
 function detectedGateway(options) {
   return harness({
     table: providers,
-    env: { OPENSKY_CUSTOM_BASE_URL: "http://localhost:1/v1" },
+    env: { GLINT_CUSTOM_BASE_URL: "http://localhost:1/v1" },
     ...options,
   });
 }
@@ -257,7 +257,7 @@ test("explicit custom gateway options still fail before any CLI action", async (
 test("help goes to stdout and exits 0", async () => {
   const run = harness({ argv: ["--help"] });
   assert.equal(await run.code, 0);
-  assert.match(run.stdout(), /^Usage: opensky-cli/);
+  assert.match(run.stdout(), /^Usage: glint-cli/);
   assert.match(run.stdout(), /--provider <id>  fake/);
 });
 
@@ -436,7 +436,7 @@ test("workflow, number and browser requests never reach the model", async () => 
     "browser select Sort = Most recent",
     "close browser",
     "browser type Password = private sample",
-    "OpenSky, please open browser http://example.org/private",
+    "Glint, please open browser http://example.org/private",
     "browser click",
   ];
   const computer = [
@@ -558,7 +558,7 @@ test("Ctrl+C cancels a one-shot request, stops input and exits 130", async () =>
   assert.deepEqual(events.at(-1), { type: "error", message: "Cancelled" });
 });
 
-// Runs one request and exits the way bin/opensky-cli.js does, on a fake macOS
+// Runs one request and exits the way bin/glint-cli.js does, on a fake macOS
 // screen whose capture helper writes its file and then runs until stopped.
 // Once cancelled, the helper keeps running until the parent sends "finish",
 // so the parent can interrupt again during cleanup. Windows has no SIGINT
@@ -628,9 +628,7 @@ test(
     for (const mode of ["frame", "crop"])
       for (const presses of [1, 2]) {
         const label = mode + " × " + presses;
-        const dir = fs.mkdtempSync(
-          path.join(os.tmpdir(), "opensky-interrupt-"),
-        );
+        const dir = fs.mkdtempSync(path.join(os.tmpdir(), "glint-interrupt-"));
         let child;
         try {
           child = spawn(process.execPath, ["-e", script, mode], {
@@ -875,7 +873,7 @@ test("provider keys are taken from the environment at startup", async () => {
     OPENROUTER_API_KEY: "fake-key",
     OpenAI_Api_Key: "dummy-openai",
     deepseek_api_key: "dummy-deepseek",
-    OPENSKY_CUSTOM_API_KEY: "dummy-custom",
+    GLINT_CUSTOM_API_KEY: "dummy-custom",
     PATH: "/usr/bin",
   };
   const run = harness({
@@ -1110,7 +1108,7 @@ test("typing aimed at the terminal that approves it sends nothing", async () => 
   });
   assert.equal(await run.code, 1);
   assert.deepEqual(d.log, []);
-  assert.match(run.stderr(), /type into the terminal running Opensky/);
+  assert.match(run.stderr(), /type into the terminal running Glint/);
 });
 
 test("focus moving away mid-batch stops the remaining typing", async () => {
@@ -1175,7 +1173,7 @@ test("a launcher that leaves the terminal focused gets no typing", async () => {
   assert.deepEqual(launched, ["notes"]);
   assert.deepEqual(typedInto(d), []);
   assert.deepEqual(review.shown[1], [{ action: "type", text: "hunter2" }]);
-  assert.match(run.stderr(), /type into the terminal running Opensky/);
+  assert.match(run.stderr(), /type into the terminal running Glint/);
 });
 
 test("an unreadable focus after approval sends no typing", async () => {

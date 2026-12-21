@@ -10,7 +10,7 @@ if (name === "windows-arrows" || name === "windows-readback")
   require("./windows-arrow-fixture").checkRunner(process);
 else if (!["desktop-bench-window", "browser-smoke"].includes(name))
   throw Error("Unknown window test.");
-const profile = mkdtempSync(join(tmpdir(), "opensky-window-test-"));
+const profile = mkdtempSync(join(tmpdir(), "glint-window-test-"));
 try {
   const env = { ...process.env };
   delete env.ELECTRON_RUN_AS_NODE;

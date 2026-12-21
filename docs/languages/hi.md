@@ -1,20 +1,20 @@
 [← भाषाएँ](README.md) · हिन्दी · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Glint"></a>
 </p>
 
-# Opensky — OpenAI Skydive का सबसे अच्छा ओपन सोर्स विकल्प
+# Glint — OpenAI Skydive का सबसे अच्छा ओपन सोर्स विकल्प
 
-**Opensky, macOS, Windows और Linux के लिए एक मुफ़्त AI डेस्कटॉप एजेंट है।** इसे बोलकर या लिखकर ऐप खोलने, अलग-अलग विंडो में क्लिक करने और टाइप करने को कहें। Codex के ज़रिए [ChatGPT](#connections) इस्तेमाल करें या [Gemini Live](#connections) चुनें। ऑफ़लाइन काम करने के लिए [Ollama](#local) और [Whisper](#local) चुनें।
+**Glint, macOS, Windows और Linux के लिए एक मुफ़्त AI डेस्कटॉप एजेंट है।** इसे बोलकर या लिखकर ऐप खोलने, अलग-अलग विंडो में क्लिक करने और टाइप करने को कहें। Codex के ज़रिए [ChatGPT](#connections) इस्तेमाल करें या [Gemini Live](#connections) चुनें। ऑफ़लाइन काम करने के लिए [Ollama](#local) और [Whisper](#local) चुनें।
 
-**[डाउनलोड](#download)** · [बोलकर खरीदारी · 33 सेकंड](https://saadkamal.github.io/opensky/#demo) · [पहली बार इस्तेमाल](#quick-start) · [Opensky और OpenAI Skydive की तुलना](#compare)
+**[डाउनलोड](#download)** · [बोलकर खरीदारी · 33 सेकंड](https://saadkamal.github.io/opensky/#demo) · [पहली बार इस्तेमाल](#quick-start) · [Glint और OpenAI Skydive की तुलना](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="बोलकर खरीदारी · 33 सेकंड"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/glint.gif" width="640" alt="बोलकर खरीदारी · 33 सेकंड"></a>
 </p>
 
-**“क्या तुम मुझे रिव्यू दिखा सकते हो?”** गुलाबी कैमरे के पेज पर एक ही रिव्यू है। Opensky बताता है कि यह सफ़ेद मॉडल का है।
+**“क्या तुम मुझे रिव्यू दिखा सकते हो?”** गुलाबी कैमरे के पेज पर एक ही रिव्यू है। Glint बताता है कि यह सफ़ेद मॉडल का है।
 
 [कनेक्शन और मॉडल](#connections) · [अपने कंप्यूटर पर चलाएँ](#local) · [जवाब मिलने की गति](#latency) · [खर्च](#costs) · [सोर्स कोड से बनाएँ](#build-from-source)
 
@@ -22,15 +22,15 @@
 
 ## डाउनलोड
 
-[Opensky 0.9.10](https://github.com/saadkamal/opensky/releases/tag/v0.9.10) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.10/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Glint 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
-अपडेट ट्रे से या **Settings → More → Updates** में देखें। Opensky दिन में एक बार GitHub से नए संस्करण लाता है और बंद करने पर उन्हें इंस्टॉल करता है। `tar.gz` आपको खुद अपडेट करना होगा।
+अपडेट ट्रे से या **Settings → More → Updates** में देखें। Glint दिन में एक बार GitHub से नए संस्करण लाता है और बंद करने पर उन्हें इंस्टॉल करता है। `tar.gz` आपको खुद अपडेट करना होगा।
 
 | OS | डाउनलोड | इंस्टॉल करें |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.10 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-mac-arm64.zip) | DMG खोलें और Opensky को **Applications** फ़ोल्डर में खींचें। |
-| Windows · x64 · 0.9.10 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-win-x64.zip) | इंस्टॉलर चलाएँ। ZIP के लिए पूरा फ़ोल्डर निकालकर `Opensky.exe` चलाएँ। |
-| Linux · x64 · 0.9.10 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.10/Opensky-0.9.10-linux-x64.tar.gz) | AppImage के लिए `chmod +x Opensky-0.9.10-linux-x64.AppImage && ./Opensky-0.9.10-linux-x64.AppImage`. **tar.gz** · [डेस्कटॉप टूल](../linux.md) इंस्टॉल करें। आर्काइव निकालकर `./opensky` चलाएँ। |
+| macOS · Apple Silicon · 0.9.11 | [DMG](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.zip) | DMG खोलें और Glint को **Applications** फ़ोल्डर में खींचें। |
+| Windows · x64 · 0.9.11 | [Setup EXE](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64.zip) | इंस्टॉलर चलाएँ। ZIP के लिए पूरा फ़ोल्डर निकालकर `Glint.exe` चलाएँ। |
+| Linux · x64 · 0.9.11 | [AppImage](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.AppImage) · [tar.gz](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.tar.gz) | AppImage के लिए `chmod +x Glint-0.9.11-linux-x64.AppImage && ./Glint-0.9.11-linux-x64.AppImage`. **tar.gz** · [डेस्कटॉप टूल](../linux.md) इंस्टॉल करें। आर्काइव निकालकर `./glint` चलाएँ। |
 
 Mac और Windows डाउनलोड डिजिटल रूप से हस्ताक्षरित हैं। Apple ने Mac ऐप और डिस्क इमेज का नोटरीकरण किया है। Omarchy / Hyprland में सिर्फ़ एक डिस्प्ले चालू रखें। X11 में `xdotool` इस्तेमाल होता है।
 
@@ -50,18 +50,18 @@ Mac और Windows डाउनलोड डिजिटल रूप से ह
 
 ## पहली बार इस्तेमाल
 
-1. Opensky खोलें और सेटअप पूरा करें। यह माइक्रोफ़ोन आज़माता है, AI चुनने में मदद करता है और ज़रूरी अनुमति माँगता है।
+1. Glint खोलें और सेटअप पूरा करें। यह माइक्रोफ़ोन आज़माता है, AI चुनने में मदद करता है और ज़रूरी अनुमति माँगता है।
 2. खाता नहीं है? **Decide later** चुनें और सेटअप पूरा करें। फिर बार में `label नमस्ते` लिखें और <kbd>Enter</kbd> दबाएँ। थोड़ी देर के लिए एक लेबल दिखेगा। [`open downloads`](../commands.md) आपका डाउनलोड फ़ोल्डर खोलता है।
-3. कुछ भेजने, खरीदने, मिटाने, हटाकर कहीं और रखने या रिकॉर्ड करने से पहले Opensky पूछता है। **Allow** दबाएँ या बोलें। भुगतान करने या मिटाने के लिए क्लिक करना या कुंजियाँ दबाना ज़रूरी है।
+3. कुछ भेजने, खरीदने, मिटाने, हटाकर कहीं और रखने या रिकॉर्ड करने से पहले Glint पूछता है। **Allow** दबाएँ या बोलें। भुगतान करने या मिटाने के लिए क्लिक करना या कुंजियाँ दबाना ज़रूरी है।
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Glint**
 
 Mac और Windows पर आवाज़ साथ आती है। वहाँ आपकी बात डिफ़ॉल्ट रूप से आपके कंप्यूटर पर ही टेक्स्ट बनती है। लाइव बातचीत में आपकी आवाज़ उस AI तक जाती है। **Turn speech into text on this computer** बंद हो तो ChatGPT भी आपको सीधे सुनता है। Linux पर शुरू में यह बंद रहता है। बोलने से पहले **Settings → Voice** देखें। माइक्रोफ़ोन बंद हो तो **Settings → Access** खोलें।
 
 > [!IMPORTANT]
-> बार या ट्रे में **Stop** से सत्र समाप्त करें। वैश्विक शॉर्टकट चलने पर <kbd>Esc</kbd> से काम रोकें और एक सेकंड में फिर दबाकर बार छिपाएँ। Hyprland में `opensky --stop` को <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> से बाँध सकते हैं। **Gemini Live और MiniCPM Live चुप रहने पर भी माइक और मुख्य स्क्रीन साझा करते हैं।** MiniCPM इसी कंप्यूटर पर काम करता है। **Start listening when Opensky opens** चालू होने पर ऐप खोलते ही साझाकरण शुरू होता है। निजी विंडो बंद रखें और हर क्रिया देखें। पहले से हुए क्लिक या टाइप **Stop** से वापस नहीं होते।
+> बार या ट्रे में **Stop** से सत्र समाप्त करें। वैश्विक शॉर्टकट चलने पर <kbd>Esc</kbd> से काम रोकें और एक सेकंड में फिर दबाकर बार छिपाएँ। Hyprland में `glint --stop` को <kbd>Super</kbd> + <kbd>Alt</kbd> + <kbd>Esc</kbd> से बाँध सकते हैं। **Gemini Live और MiniCPM Live चुप रहने पर भी माइक और मुख्य स्क्रीन साझा करते हैं।** MiniCPM इसी कंप्यूटर पर काम करता है। **Start listening when Glint opens** चालू होने पर ऐप खोलते ही साझाकरण शुरू होता है। निजी विंडो बंद रखें और हर क्रिया देखें। पहले से हुए क्लिक या टाइप **Stop** से वापस नहीं होते।
 
-[Opensky · Security](../../SECURITY.md)
+[Glint · Security](../../SECURITY.md)
 
 ### हिन्दी में इस्तेमाल
 
@@ -71,9 +71,9 @@ Mac और Windows पर आवाज़ साथ आती है। वह�
 
 ## स्क्रीनशॉट
 
-| **Ask Opensky** | **Settings** |
+| **Ask Glint** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Glint](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -81,9 +81,9 @@ Mac और Windows पर आवाज़ साथ आती है। वह�
 
 <a id="compare"></a>
 
-## Opensky और OpenAI Skydive की तुलना
+## Glint और OpenAI Skydive की तुलना
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Glint | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
 | डाउनलोड | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | कनेक्शन और मॉडल | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
@@ -93,9 +93,9 @@ Mac और Windows पर आवाज़ साथ आती है। वह�
 
 **क्या बिना इंटरनेट के बोलकर काम कर सकता हूँ?** हाँ। **Keep it on this Mac** / **this PC** — एक बार 1.9 GB डाउनलोड के बाद निजी और मुफ़्त। [अपने कंप्यूटर पर चलाएँ](#local)
 
-**मैं Opensky से क्या कह सकता हूँ?** “माइक म्यूट करने वाला बटन दिखाओ।”
+**मैं Glint से क्या कह सकता हूँ?** “माइक म्यूट करने वाला बटन दिखाओ।”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Glint vs. OpenAI Skydive (English)](../../README.md#glint-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -131,8 +131,8 @@ Mac और Windows पर आवाज़ साथ आती है। वह�
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:opensky -- whisper
-npm run opensky -- whisper
+npm run setup:glint -- whisper
+npm run glint -- whisper
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper)
@@ -141,9 +141,9 @@ npm run opensky -- whisper
 
 ## जवाब मिलने की गति
 
-मैंने लिखा है कि ऐप स्क्रीनशॉट कब लेता है, कई मॉडल एक ही चेकबॉक्स क्यों चूके और लाइव ऑडियो व वीडियो की जाँच में क्या पता चला। [तकनीकी लेख](https://saadkamal.github.io/opensky/inside-opensky/)
+मैंने लिखा है कि ऐप स्क्रीनशॉट कब लेता है, कई मॉडल एक ही चेकबॉक्स क्यों चूके और लाइव ऑडियो व वीडियो की जाँच में क्या पता चला। [तकनीकी लेख](https://saadkamal.github.io/opensky/inside-glint/)
 
-Skydive काम करते समय भी स्क्रीन और आवाज़ देखता-सुनता है। मुझे पूरे डेस्कटॉप सत्र के लिए OpenAI का सार्वजनिक API नहीं मिला। Gemini Live काम के दौरान अपडेट लेता है, लेकिन वीडियो एक फ़्रेम प्रति सेकंड तक है। Opensky पहले अंतर्निर्मित कमांड पहचानता है और ज़रूरत पर तस्वीर लेता है।
+Skydive काम करते समय भी स्क्रीन और आवाज़ देखता-सुनता है। मुझे पूरे डेस्कटॉप सत्र के लिए OpenAI का सार्वजनिक API नहीं मिला। Gemini Live काम के दौरान अपडेट लेता है, लेकिन वीडियो एक फ़्रेम प्रति सेकंड तक है। Glint पहले अंतर्निर्मित कमांड पहचानता है और ज़रूरत पर तस्वीर लेता है।
 
 परीक्षण में बोलते समय नकली स्क्रीन नीली से लाल हुई। आठों कोशिश में मॉडल ने लाल बताया। Gemini 4 Live और Gemini 3.8 Live का कनेक्शन माध्यक 0.83 और 3.47 सेकंड था। आवाज़ खत्म होने से क्रिया अनुरोध तक 1.31 और 1.16 सेकंड लगे। कृत्रिम आवाज़ और असली API इस्तेमाल हुए, समय क्लिक या टाइप होने से पहले तक का है।
 
@@ -165,7 +165,7 @@ MiniCPM Live ने तैयार मॉडल के साथ छहों �
 
 ## खर्च
 
-Opensky मुफ़्त है। अंतर्निर्मित कमांड और स्थानीय मॉडलों का API शुल्क नहीं है। ChatGPT में Codex का कोटा लगता है। अमेरिकी डॉलर के अनुमान में हर घंटे 6 सेकंड के 30 वॉइस कमांड, हर कमांड पर एक क्रिया और अगला उत्तर, और हर तीन कमांड पर नया सत्र माना गया है। Gemini Live की दोनों पंक्तियों में कमांड उतने ही हैं और साझाकरण का समय अलग है।
+Glint मुफ़्त है। अंतर्निर्मित कमांड और स्थानीय मॉडलों का API शुल्क नहीं है। ChatGPT में Codex का कोटा लगता है। अमेरिकी डॉलर के अनुमान में हर घंटे 6 सेकंड के 30 वॉइस कमांड, हर कमांड पर एक क्रिया और अगला उत्तर, और हर तीन कमांड पर नया सत्र माना गया है। Gemini Live की दोनों पंक्तियों में कमांड उतने ही हैं और साझाकरण का समय अलग है।
 
 | API | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -192,7 +192,7 @@ Opensky मुफ़्त है। अंतर्निर्मित कम
 
 Mac और Windows पर आवाज़ साथ आती है। वहाँ आपकी बात डिफ़ॉल्ट रूप से आपके कंप्यूटर पर ही टेक्स्ट बनती है। लाइव बातचीत में आपकी आवाज़ उस AI तक जाती है। **Turn speech into text on this computer** बंद हो तो ChatGPT भी आपको सीधे सुनता है। Linux पर शुरू में यह बंद रहता है। बोलने से पहले **Settings → Voice** देखें। माइक्रोफ़ोन बंद हो तो **Settings → Access** खोलें। [GitHub Issues](https://github.com/saadkamal/opensky/issues)
 
-[Linux / Omarchy](../linux.md) · [`opensky.lua`](../../packaging/omarchy/opensky.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
+[Linux / Omarchy](../linux.md) · [`glint.lua`](../../packaging/omarchy/glint.lua) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml)
 
 <a id="build-from-source"></a>
 
@@ -204,7 +204,7 @@ Node.js 24 और npm लें। Linux में पहले [डेस्क
 
 ```sh
 git clone https://github.com/saadkamal/opensky.git
-cd opensky
+cd glint
 npm ci
 npm start
 ```
@@ -213,6 +213,6 @@ npm start
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/`](../../app/) · [MIT](../../LICENSE)
 
-Opensky स्वतंत्र प्रोजेक्ट है। [MIT लाइसेंस](../../LICENSE) के तहत इस्तेमाल, बदलाव और फ़ोर्क कर सकते हैं। Opensky खाता या निजी बैकएंड नहीं चाहिए। बाहरी मॉडल और सेवाओं की अपनी शर्तें हैं। [परीक्षण का श्रेय](../../demo/README.md#credits)।
+Glint स्वतंत्र प्रोजेक्ट है। [MIT लाइसेंस](../../LICENSE) के तहत इस्तेमाल, बदलाव और फ़ोर्क कर सकते हैं। Glint खाता या निजी बैकएंड नहीं चाहिए। बाहरी मॉडल और सेवाओं की अपनी शर्तें हैं। [परीक्षण का श्रेय](../../demo/README.md#credits)।
 
 © 2026 Saad Kamal

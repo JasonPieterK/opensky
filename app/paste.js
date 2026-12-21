@@ -3,7 +3,7 @@ const { randomUUID } = require("node:crypto");
 const { setTimeout: delay } = require("node:timers/promises");
 
 const raw = (name) => `electron application/osclipboard;format="${name}"`;
-const MARK = raw("application/x-opensky-paste");
+const MARK = raw("application/x-glint-paste");
 // The desktop adds these to every copy. They aren't part of the contents.
 const bookkeeping = new Set(
   ["TARGETS", "TIMESTAMP", "MULTIPLE", "SAVE_TARGETS"].map(raw),

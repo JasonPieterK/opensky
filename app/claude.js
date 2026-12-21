@@ -1,5 +1,5 @@
 // "Use Claude" runs Anthropic's own `claude` program (Claude Code) in print
-// mode, so your Claude plan signs in there. Opensky never reads its login.
+// mode, so your Claude plan signs in there. Glint never reads its login.
 // The program gets no tools, only the screen and your request, and answers
 // with JSON that the normal desktop checks then validate.
 const { spawn } = require("node:child_process");
@@ -236,7 +236,7 @@ class ClaudeCode extends WhisperGateway {
       schema(this),
       "--system-prompt",
       (system || instructions) +
-        " You are not a coding agent and have no tools. Opensky carries out the steps you return, so never say you can't act. For any request to open, click, type or scroll, always return those steps." +
+        " You are not a coding agent and have no tools. Glint carries out the steps you return, so never say you can't act. For any request to open, click, type or scroll, always return those steps." +
         ' Reply as JSON: "reply" is your answer to the user.' +
         (dialogue
           ? ""

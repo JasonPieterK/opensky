@@ -1,4 +1,4 @@
-// Replay "Run workflow daily report." through Opensky's local voice path.
+// Replay "Run workflow daily report." through Glint's local voice path.
 // The fixture is synthetic speech from eSpeak NG 1.52.0, voice en, 165 words
 // per minute. Resampled the mono PCM16 output with Python's audioop.ratecv
 // (2 bytes, 1 channel, 22050 to 16000 Hz). No microphone or speech engine

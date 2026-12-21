@@ -13,7 +13,7 @@ const flag = args.indexOf("--boards");
 const boards = flag >= 0 ? path.resolve(args.splice(flag, 2)[1]) : "";
 const wanted = args.filter((arg) => !arg.startsWith("-"));
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-design-"));
+const profile = fs.mkdtempSync(path.join(os.tmpdir(), "glint-design-"));
 
 app.setPath("userData", profile);
 app.commandLine.appendSwitch("force-device-scale-factor", "2");

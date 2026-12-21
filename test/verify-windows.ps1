@@ -49,7 +49,7 @@ function Test-Launch([string]$Scenario, [string]$Failure) {
     $mock = [pscustomobject]@{
       HasExited = $false
       MainWindowHandle = [IntPtr]1
-      MainWindowTitle = if ($Scenario -eq 'NoWindow') { '' } else { 'Opensky' }
+      MainWindowTitle = if ($Scenario -eq 'NoWindow') { '' } else { 'Glint' }
       Modules = @([pscustomobject]@{ FileName = if ($Scenario -eq 'WrongModule') { 'other' } else { $koffi } })
     }
     $mock | Add-Member ScriptMethod Refresh {}
@@ -87,7 +87,7 @@ try {
   [IO.Directory]::CreateDirectory((Split-Path $koffi)) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture (Split-Path $speech))) | Out-Null
   [IO.Directory]::CreateDirectory((Join-Path $fixture 'resources\llama')) | Out-Null
-  foreach ($name in 'Opensky.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'Opensky_wer.dll',
+  foreach ($name in 'Glint.exe', 'dxcompiler.dll', 'ffmpeg.dll', 'Glint_wer.dll',
                      'vk_swiftshader.dll', 'vulkan-1.dll', $speech,
                      'resources\whisper\whisper-server-compat.exe',
                      'resources\llama\llama-server.exe', $native) {
@@ -95,7 +95,7 @@ try {
   }
   Set-Content -LiteralPath (Join-Path $fixture 'd3dcompiler_47.dll') -Value 'Vendor'
   & $verify -Path $fixture
-  & $verify -Path (Join-Path $fixture 'Opensky.exe')
+  & $verify -Path (Join-Path $fixture 'Glint.exe')
   Test-Launch 'Ready'
   if ($IsWindows) {
     Test-Launch 'BriefLock'

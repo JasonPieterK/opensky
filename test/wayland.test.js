@@ -4,7 +4,7 @@ const { linux } = require("../app/linux");
 const { local } = require("../app/commands");
 
 const niri = {
-  OPENSKY_WAYLAND_LOCAL: "1",
+  GLINT_WAYLAND_LOCAL: "1",
   WAYLAND_DISPLAY: "wayland-test",
   XDG_CURRENT_DESKTOP: "niri",
   NIRI_SOCKET: "test",
@@ -77,7 +77,7 @@ function session(env = niri) {
 
 test("the local adapter requires an explicit, unambiguous Wayland session", () => {
   for (const env of [
-    { ...niri, OPENSKY_WAYLAND_LOCAL: undefined },
+    { ...niri, GLINT_WAYLAND_LOCAL: undefined },
     { ...niri, WAYLAND_DISPLAY: undefined },
     { ...niri, HYPRLAND_INSTANCE_SIGNATURE: "existing" },
     { ...niri, XDG_CURRENT_DESKTOP: "GNOME" },

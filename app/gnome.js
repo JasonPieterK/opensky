@@ -103,7 +103,7 @@ class Portal {
     // Replaced by the app so a later launch can skip the GNOME dialog.
     this.token = { load: () => null, save: () => {}, clear: () => {} };
     this.skipRestore = false;
-    // Called if sharing ends without Opensky asking for it.
+    // Called if sharing ends without Glint asking for it.
     this.ended = () => {};
   }
   open() {
@@ -255,7 +255,7 @@ class Portal {
     this.bounds = monitor;
     this.rest();
   }
-  // Stop sharing when Opensky has nothing to do. A voice session that is still
+  // Stop sharing when Glint has nothing to do. A voice session that is still
   // listening can resume with its next request.
   rest() {
     clearTimeout(this.timer);
@@ -319,7 +319,7 @@ function gnome(options) {
     // out of the taskbar, but only the bar needs to be movable.
     windowTypes: { bar: "utility", overlay: "toolbar" },
     portal,
-    // Updated by cursor(), which Opensky reads right before this.
+    // Updated by cursor(), which Glint reads right before this.
     typing: () => portal.touched,
     open: () => portal.open(),
     ready: () => Boolean(portal.bounds),

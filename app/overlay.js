@@ -1,4 +1,4 @@
-// Corner shapes follow the system, as in Opensky's other windows.
+// Corner shapes follow the system, as in Glint's other windows.
 if (!/Mac/.test(navigator.platform))
   document.documentElement.classList.add("win");
 if (navigator.platform.startsWith("Win"))
@@ -40,7 +40,7 @@ function drawLine(el, x, y, w, h) {
   svg.innerHTML = '<line x2="100%" y2="100%"/>';
   el.append(svg);
 }
-// Opensky's own pointer, the peak of its logo. The tip is the exact place. It
+// Glint's own pointer, the peak of its logo. The tip is the exact place. It
 // glides there from where it last was, and dips as it presses.
 let peak;
 function movePointer(step, pixel) {

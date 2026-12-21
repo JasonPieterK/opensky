@@ -34,7 +34,7 @@ function observer() {
     "RUNNER_ENVIRONMENT",
     "RUNNER_OS",
     "GITHUB_REPOSITORY",
-    "OPENSKY_ARROW_SOURCE",
+    "GLINT_ARROW_SOURCE",
     "GITHUB_EVENT_NAME",
     "GITHUB_REF",
     "GITHUB_BASE_REF",

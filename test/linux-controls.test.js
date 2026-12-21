@@ -6,7 +6,7 @@ const { createAdapter } = require("../app/controls/linux");
 const env = {
   DISPLAY: ":test",
   DBUS_SESSION_BUS_ADDRESS: "unix:path=/fake",
-  OPENSKY_CUSTOM_API_KEY: "private",
+  GLINT_CUSTOM_API_KEY: "private",
 };
 const platform = "linux";
 
@@ -71,7 +71,7 @@ test("Linux isolates the helper, passes labels through stdin and bounds the proc
   assert.equal(call.file, "/usr/bin/python3");
   assert.deepEqual(call.args.slice(0, -1), ["-I", "-B", "-c"]);
   assert.ok(!call.args.join(" ").includes(control.name));
-  assert.equal(call.options.env.OPENSKY_CUSTOM_API_KEY, undefined);
+  assert.equal(call.options.env.GLINT_CUSTOM_API_KEY, undefined);
   assert.equal(call.options.signal, controller.signal);
   assert.equal(call.options.killSignal, "SIGKILL");
   assert.ok(call.options.timeout <= 1000);
@@ -157,7 +157,7 @@ def invoke(owner, path, interface, method, signature, args, timeout):
         if args[1] == 'NActions': return 2 if scene == 'multiple' else 1
         assert args[1] == 'Name'
         if path.startswith('/cell'): return 'Save' if path in ('/cell0', '/cell64') else 'Other'
-        return {'/app':'Opensky' if scene == 'self' else 'Demo', '/link':'Help',
+        return {'/app':'Glint' if scene == 'self' else 'Demo', '/link':'Help',
                 '/sensitive':'sk-private', '/button':'Send' if scene == 'renamed' else 'Save'}[path]
     if method == 'GetAccessibleAtPoint':
         if path == '/win': return ref('/panel')
