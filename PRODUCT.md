@@ -381,6 +381,7 @@ Press <kbd>Ctrl</kbd> + <kbd>Space</kbd> (<kbd>⌃</kbd> <kbd>Space</kbd> on a M
 | **BAR-6** | If something goes wrong, your request is kept, so you don’t have to say it again. |
 | **BAR-7** | Everything in it works with the keyboard and has a name for screen readers. Holding Enter to send a typed request submits it once. Only a fresh press can start or stop listening. |
 | **BAR-8** | The bar, the pointer and questions stay above other windows, also above a full-screen one and the taskbar. |
+| **BAR-9** | With Claude, the bar stays on screen while the AI thinks and while its steps run, and says in a few words what it is doing, such as “Going to the Settings tab”. It leaves for every picture of your screen and before any click that would land on it. It never takes the keyboard, and taking it over still pauses the request. |
 
 ### Screens
 

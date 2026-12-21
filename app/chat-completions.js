@@ -164,6 +164,8 @@ class ChatCompletions {
           messages.push({ role: "user", content });
         }
         this.status("Thinking…");
+        // Show the bar while the model works, and keep it while steps run.
+        const beforeAction = this.showStop?.(true);
         const requestSignal = AbortSignal.any([
           turn.signal,
           AbortSignal.timeout(90000),
@@ -255,6 +257,10 @@ class ChatCompletions {
           continue;
         }
         box = next.box;
+        if (typeof message.note === "string" && message.note)
+          this.status(message.note);
+        await beforeAction?.();
+        if (turn.signal.aborted) return;
         const result = box
           ? "Read only. No input sent."
           : await view.act(next.steps);

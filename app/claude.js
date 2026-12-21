@@ -76,7 +76,11 @@ function schema(client) {
   const steps = desktopTool(client).parameters.properties.steps;
   return JSON.stringify({
     type: "object",
-    properties: { reply: { type: "string" }, steps },
+    properties: {
+      reply: { type: "string" },
+      note: { type: "string", maxLength: 60 },
+      steps,
+    },
     required: ["reply"],
   });
 }
@@ -236,7 +240,7 @@ class ClaudeCode extends WhisperGateway {
         ' Reply as JSON: "reply" is your answer to the user.' +
         (dialogue
           ? ""
-          : ' Put actions in "steps"; leave it out when none are needed.'),
+          : ' Put actions in "steps"; leave it out when none are needed. With steps, also set "note": under seven words, present tense, what you are doing, like "Going to the Settings tab".'),
       ...(this.model ? ["--model", this.model] : []),
     ];
     const result = await run(
@@ -254,6 +258,9 @@ class ClaudeCode extends WhisperGateway {
       message: steps?.length
         ? {
             role: "assistant",
+            ...(typeof out.note === "string" && {
+              note: out.note.slice(0, 60),
+            }),
             content: null,
             tool_calls: [
               {

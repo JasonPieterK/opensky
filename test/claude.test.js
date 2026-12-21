@@ -148,6 +148,7 @@ test("a second round keeps the first answer in the history", async () => {
     {
       structured_output: {
         reply: "ok",
+        note: "Opening Chrome",
         steps: [{ action: "open", text: "chrome", effect: "none" }],
       },
     },
@@ -155,6 +156,8 @@ test("a second round keeps the first answer in the history", async () => {
   ];
   let n = 0;
   const answers = [];
+  const shown = [];
+  const stays = [];
   const c = new ClaudeCode("", {
     model: "sonnet",
     program: "/bin/claude",
@@ -162,7 +165,11 @@ test("a second round keeps the first answer in the history", async () => {
     launch: fake(outs[0]) && ((...args) => fake(outs[n++])(...args)),
     arm() {},
     cancel() {},
-    status() {},
+    status: (t) => shown.push(t),
+    showStop: (stay) => {
+      stays.push(stay);
+      return async () => {};
+    },
     frame: async () => "data:image/jpeg;base64,AA==",
     act: async () => "Opened",
     error: assert.fail,
@@ -170,4 +177,7 @@ test("a second round keeps the first answer in the history", async () => {
   });
   await c.ask("open Chrome");
   assert.deepStrictEqual(answers, ["Chrome is open."]);
+  // The bar shows what is happening, and stays while the steps run.
+  assert.ok(shown.includes("Opening Chrome"));
+  assert.deepStrictEqual(stays, [true, true]);
 });

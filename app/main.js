@@ -2574,7 +2574,7 @@ function connect() {
     // A local model can take up to two minutes per picture. Bring back only
     // the bar we hid, without taking focus. Before acting or getting a close-up,
     // move it aside again without replacing the picture the model saw.
-    showStop: () => {
+    showStop: (stay) => {
       if (!visibility?.parked || reviewing()) return;
       const token = epoch;
       const version = barFocusVersion;
@@ -2587,6 +2587,9 @@ function connect() {
             throw Error("Paused · You took control");
         };
         check();
+        // The bar may stay while steps run. Each click that would land on it
+        // still moves it aside first, and every picture is taken without it.
+        if (stay) return;
         prepare();
         await settled;
         check();
