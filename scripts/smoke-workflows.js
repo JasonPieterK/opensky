@@ -127,7 +127,7 @@ module.exports = async function testReplay({ bar, driver, send, check }) {
     );
     assert.equal(fs.readFileSync(file, "utf8"), before);
     await send(draft.replace("demo", "edited"));
-    await check('said === "Saved edited" && !input.value && $("stop").hidden');
+    await check('said === "Saved edited" && !input.value && !$("stop").hidden');
     assert.deepEqual(JSON.parse(fs.readFileSync(file)).edited, [
       "scroll up 600",
     ]);
