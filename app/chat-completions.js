@@ -168,7 +168,7 @@ class ChatCompletions {
           turn.signal,
           AbortSignal.timeout(90000),
         ]);
-        const res = await this.request(endpoint, {
+        const res = await this.complete(endpoint, {
           method: "POST",
           redirect: "error",
           signal: requestSignal,
@@ -288,6 +288,10 @@ class ChatCompletions {
         : [{ type: "function", function: { name, description, parameters } }],
       ...this.options?.(),
     };
+  }
+  // A connection that doesn't use HTTP replaces this.
+  complete(...args) {
+    return this.request(...args);
   }
   read(...args) {
     return readMessage(...args);

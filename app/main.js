@@ -47,6 +47,7 @@ const LocalVision = require("./local-vision");
 const MiniCPM = require("./minicpm");
 const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
 const { DeepSeek, deepseekModels } = require("./deepseek");
+const { ClaudeCode } = require("./claude");
 const {
   ready,
   discover,
@@ -2433,6 +2434,7 @@ function connect() {
     throw Error("Check your " + serviceName(mode) + " API key.");
   const Client = {
     chatgpt: Subscription,
+    claude: ClaudeCode,
     openai: OpenAI,
     google: Google,
     api: Live,
