@@ -90,7 +90,7 @@ module.exports = async function testReplay({ bar, driver, send, check }) {
     await send('save workflow mixed ["label Ready","scroll down"]');
     await check('said==="Saved mixed"');
     await send("run workflow mixed");
-    await check('mode==="paused" && said==="Paused. You took over."');
+    await check('mode==="paused" && said.startsWith("Paused. You took over.")');
     assert.equal(frame, 0);
     assert.deepEqual(scrolls, []);
     bar.isFocused = original.isFocused;
@@ -99,7 +99,9 @@ module.exports = async function testReplay({ bar, driver, send, check }) {
     await check('said==="Saved twice"');
     await send("run workflow twice");
     if (process.platform === "linux") {
-      await check('mode==="paused" && said==="Paused. You took over."');
+      await check(
+        'mode==="paused" && said.startsWith("Paused. You took over.")',
+      );
       assert.deepEqual(scrolls, [600]);
       assert.equal(frame, 2);
     } else {

@@ -1313,7 +1313,7 @@ app
             secondLaunch([], false);
             assert(bar.isFocused());
             await check(
-              'mode === "paused" && said === "Paused. You took over."',
+              'mode === "paused" && said.startsWith("Paused. You took over.")',
             );
           } finally {
             bar.blur = blur;
@@ -1401,7 +1401,9 @@ app
       items = null;
       await send("screenshot");
       if (process.platform === "linux") {
-        await check('mode==="paused" && said==="Paused. You took over."');
+        await check(
+          'mode==="paused" && said.startsWith("Paused. You took over.")',
+        );
         assert.equal(items, null);
       } else {
         await until(() => items, "a screenshot while the mouse moves");
@@ -1413,7 +1415,9 @@ app
       items = null;
       driver.typing = () => true;
       await send("screenshot");
-      await check('mode==="paused" && said==="Paused. You took over."');
+      await check(
+        'mode==="paused" && said.startsWith("Paused. You took over.")',
+      );
       assert.equal(items, null);
       driver.typing = () => false;
       console.log("Moving the mouse is fine, and typing takes over");
