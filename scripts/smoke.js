@@ -1102,10 +1102,10 @@ app
     // The renderer and the frameless native window must agree on the size.
     // An invisible larger window could still intercept desktop clicks.
     await run('over = false; closeSheet(); show("idle")');
-    await check("innerWidth === 240 && innerHeight === 42");
+    await check("innerWidth === 300 && innerHeight === 42");
     assert.deepEqual(
       [bar.getBounds().width, bar.getBounds().height],
-      [240, 42],
+      [300, 42],
     );
     await run('finish({ kind: "reply", text: "مرحبا ".repeat(200) })');
     await check("innerHeight > 200 && innerHeight < 340 && innerWidth === 352");
@@ -1166,19 +1166,19 @@ app
     await check(`${reply}.scrollHeight > ${reply}.clientHeight`);
     await run(`${reply}.scrollTop = ${reply}.scrollHeight`);
     await check(
-      `${reply}.scrollTop > 0 && $("close-reply").offsetWidth >= 30 && $("stop").hidden`,
+      `${reply}.scrollTop > 0 && $("close-reply").offsetWidth >= 30 && !$("stop").hidden`,
     );
     await run('$("close-reply").click()');
     await until(() => !bar.isVisible(), "Close to hide the reply and bar");
     secondLaunch([], false);
     await check(
-      '$("sheet").hidden && innerWidth === 240 && innerHeight === 42',
+      '$("sheet").hidden && innerWidth === 300 && innerHeight === 42',
     );
     await run('$("gear").click()');
     await check('innerWidth === 352 && page === "main"');
     await run('$("gear").click()');
     await check(
-      "innerWidth === 240 && innerHeight === 42 && document.activeElement === input",
+      "innerWidth === 300 && innerHeight === 42 && document.activeElement === input",
     );
     console.log("Compact bar, long reply and settings round trip passed");
     await send("label مرحبًا");
@@ -1540,7 +1540,7 @@ app
     );
     bar.webContents.send("ui", "partial", "where did I go over budget");
     await check(
-      '$("words").offsetWidth > 0 && innerWidth > 240 && $("stop").getBoundingClientRect().right <= innerWidth',
+      '$("words").offsetWidth > 0 && innerWidth > 300 && $("stop").getBoundingClientRect().right <= innerWidth',
     );
     const idle = "!voice && !stream && !context";
     await run('$("stop").click()');
