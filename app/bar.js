@@ -8,6 +8,14 @@ const wave = new Wave($("wave"));
 closeReply.append(draw("close"));
 $("go").append(draw("mic"));
 $("stop").append(draw("stop"));
+// Muted keeps the task and the connection. Only the sound stops going out.
+let muted = false;
+$("mute").append(draw("mic"));
+$("mute").onclick = () => {
+  muted = !muted;
+  if (muted) wave.set(0);
+  refresh();
+};
 
 let prefs,
   lesson,
@@ -119,6 +127,11 @@ function refresh() {
   $("mark").hidden = !["working", "done"].includes(mode);
   $("mark").className = "st " + (mode === "done" ? "ok" : "go");
   $("stop").hidden = !(running || recording || lesson);
+  $("mute").hidden = !voice || !audioReady;
+  $("mute").replaceChildren(draw(muted ? "micOff" : "mic"));
+  $("mute").title = tr(muted ? "Unmute microphone" : "Mute microphone");
+  $("mute").setAttribute("aria-label", $("mute").title);
+  $("mute").setAttribute("aria-pressed", String(muted));
   // Typing works without a microphone. The button then sends what's written.
   const voiceOff =
     !!lesson || prefs?.oneWindow || prefs?.wayland || prefs?.voice === false;
@@ -351,7 +364,7 @@ function reset() {
   context = null;
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
-  voice = audioReady = busy = waiting = false;
+  voice = audioReady = busy = waiting = muted = false;
   if (!["idle", "done", "paused"].includes(mode)) show("idle");
   refresh();
 }
@@ -398,6 +411,8 @@ async function startVoice(automatic, trialId) {
     if (!voice || v !== version) return;
     if (data?.byteLength !== rate / 25) return audioFailed();
     lastBlock = performance.now();
+    // Keep the deadline fresh, but send nothing while muted.
+    if (muted) return;
     if (!audioReady) {
       audioReady = true;
       refresh();

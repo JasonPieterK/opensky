@@ -225,11 +225,14 @@ class ClaudeCode extends WhisperGateway {
       "--disable-slash-commands",
       "--no-session-persistence",
       "--setting-sources",
-      "user",
+      "local",
+      "--permission-mode",
+      "default",
       "--json-schema",
       schema(this),
       "--system-prompt",
       (system || instructions) +
+        " You are not a coding agent and have no tools. Opensky carries out the steps you return, so never say you can't act. For any request to open, click, type or scroll, always return those steps." +
         ' Reply as JSON: "reply" is your answer to the user.' +
         (dialogue
           ? ""
