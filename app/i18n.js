@@ -97,6 +97,9 @@ const korean = {
   "Install it from claude.com/code if it’s missing":
     "없으면 claude.com/code에서 설치하세요",
   "Connecting Claude": "Claude 연결 중",
+  "Balanced speed and skill.": "균형 잡힌 속도와 성능.",
+  "Fastest. Uses the least of your plan.":
+    "가장 빠릅니다. 요금제를 가장 적게 사용합니다.",
   Found: "찾았습니다",
   "Claude is connected": "Claude가 연결되었습니다",
   "Opensky uses Claude Sonnet. You can change it in Settings.":
@@ -992,6 +995,8 @@ const simplifiedChinese = {
   "Install it from claude.com/code if it’s missing":
     "如果没有，请从 claude.com/code 安装",
   "Connecting Claude": "正在连接 Claude",
+  "Balanced speed and skill.": "速度与能力均衡。",
+  "Fastest. Uses the least of your plan.": "最快。最少占用你的套餐。",
   Found: "已找到",
   "Claude is connected": "Claude 已连接",
   "Opensky uses Claude Sonnet. You can change it in Settings.":
@@ -1910,6 +1915,8 @@ const traditionalChinese = {
   "Install it from claude.com/code if it’s missing":
     "如果沒有，請從 claude.com/code 安裝",
   "Connecting Claude": "正在連接 Claude",
+  "Balanced speed and skill.": "速度與能力均衡。",
+  "Fastest. Uses the least of your plan.": "最快。最少佔用你的方案。",
   Found: "已找到",
   "Claude is connected": "Claude 已連接",
   "Opensky uses Claude Sonnet. You can change it in Settings.":

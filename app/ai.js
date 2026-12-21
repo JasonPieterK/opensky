@@ -159,6 +159,21 @@ const chatModels = [
   },
 ];
 
+// Short names that Claude Code accepts. Each follows its newest model.
+const claudeModels = [
+  { id: "sonnet", name: "Claude Sonnet", detail: "Balanced speed and skill." },
+  {
+    id: "opus",
+    name: "Claude Opus",
+    detail: "The most capable. Uses the most of your plan.",
+  },
+  {
+    id: "haiku",
+    name: "Claude Haiku",
+    detail: "Fastest. Uses the least of your plan.",
+  },
+];
+
 // Happens on this computer. A key that two services share needs an answer.
 function recognize(value) {
   const key = value.trim();
@@ -184,6 +199,7 @@ const serviceName = (connection) =>
 const known = [
   ...services.flatMap((s) => s.models),
   ...chatModels,
+  ...claudeModels,
   { id: "qwen3-vl-2b", name: "Qwen3-VL 2B" },
 ];
 const modelName = (id) => known.find((m) => m.id === id)?.name || id || "";
@@ -201,6 +217,7 @@ if (typeof module !== "undefined")
     services,
     browsable,
     chatModels,
+    claudeModels,
     recognize,
     serviceFor,
     serviceName,
