@@ -109,14 +109,18 @@ Opensky’s surfaces have a 1 px light edge and one soft shadow below. Nothing i
 
 | Token | Time | Used for |
 | --- | --- | --- |
-| `quick` | 200 ms | Hover, press, a menu opening |
-| `move` | 400 ms | The bar changing width, a switch |
-| `arrive` | 700 ms | A setup screen arriving, 70 ms between parts |
+| `quick` | 200 ms | Hover, a press letting go of the finger, a menu opening |
+| `move` | 550 ms | The bar changing width, a switch |
+| `spring` | 650 ms | Controls and panels popping in, a press releasing |
+| `bounce` | 900 ms | The mute icon, a status tick, a card lifting |
+| `arrive` | 900 ms | A setup screen arriving, 70 ms between parts |
 | `climb` | 1400 ms | The altimeter and the sky between steps |
 
-Everything uses `ease-out`: it starts fast and settles. Nothing bounces, spins for decoration or delays a click. Motion always explains something: where the bar went, how far you’ve climbed, what Opensky pressed.
+Anything that arrives or is pressed uses `--ease-spring`, one soft overshoot, or `--ease-bounce`, a livelier one for small marks. Anything that changes size uses `--ease-out` and never overshoots: the window around the bar is exactly as wide as the bar, so an overshoot would be cut off. Nothing spins for decoration or delays a click. Motion always explains something: where the bar went, what just appeared, what Opensky pressed.
 
-With Reduce Motion on, things appear in place, the sky doesn’t move, and the voice shape shows level without travelling.
+The recording dot pulses while the microphone is on. Opening the bar with the shortcut, typing and live words never animate, because they happen too often.
+
+With Reduce Motion on, things appear in place, the sky doesn’t move, and the voice shape shows level without travelling. Nothing springs or pulses.
 
 ### Icons
 

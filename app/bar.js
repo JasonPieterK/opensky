@@ -14,6 +14,8 @@ $("mute").append(draw("mic"));
 $("mute").onclick = () => {
   muted = !muted;
   if (muted) wave.set(0);
+  $("mute").classList.add("bump");
+  setTimeout(() => $("mute").classList.remove("bump"), 900);
   refresh();
 };
 
@@ -75,7 +77,8 @@ function fit() {
   if (!height) return;
   resize(Math.max(width, size.width), Math.max(height, size.height));
   clearTimeout(shrink);
-  shrink = setTimeout(() => resize(width, panel.offsetHeight || height), 430);
+  // A little longer than the width transition (--motion-move, 550 ms).
+  shrink = setTimeout(() => resize(width, panel.offsetHeight || height), 600);
 }
 new ResizeObserver(fit).observe(panel);
 // Moving to a shorter display can leave the panel itself unchanged. Fit

@@ -82,6 +82,47 @@
   white-space: nowrap;
 }
 
+/* Springs. Anything that changes size uses ease-out instead, because the
+   window around the bar is exactly as large as the bar and would clip an
+   overshoot. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+  }
+}
+@keyframes bump {
+  from {
+    transform: scale(0.5) rotate(-24deg);
+  }
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.5);
+  }
+}
+/* Not the field or the live words, which change as you type and talk. */
+#command > :not([hidden], #prompt, #words, #gear) {
+  animation: pop var(--motion-spring) var(--ease-spring) backwards;
+}
+#sheet:not([hidden]),
+#settings:not([hidden]) {
+  animation: drop var(--motion-spring) var(--ease-spring) backwards;
+  transform-origin: top center;
+}
+#rec {
+  animation: beat 1.4s var(--ease-out) infinite;
+}
+#mute.bump svg {
+  animation: bump var(--motion-bounce) var(--ease-bounce);
+}
+
 #sheet,
 #settings {
   max-height: calc(var(--room) - var(--command-height));
