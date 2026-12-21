@@ -52,15 +52,15 @@ function wantedWidth() {
   if (!$("sheet").hidden || !$("settings").hidden) return 352;
   if (mode === "idle" && (!hint || input.value))
     return over || input.value ? 340 : 300;
-  if (mode === "listening" && !said) return 250;
+  if (mode === "listening" && !said) return 300;
   const style = getComputedStyle(input);
   measure.font = style.font || style.fontSize + " sans-serif";
-  const extra = { listening: 215, paused: 125 + $("carry").offsetWidth };
+  const extra = { listening: 250, paused: 150 + $("carry").offsetWidth };
   return Math.min(
     400,
     Math.max(
       220,
-      Math.ceil(measure.measureText(said || hint).width) + (extra[mode] || 155),
+      Math.ceil(measure.measureText(said || hint).width) + (extra[mode] || 170),
     ),
   );
 }

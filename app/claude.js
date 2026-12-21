@@ -253,6 +253,7 @@ class ClaudeCode extends WhisperGateway {
       ok: true,
       message: steps?.length
         ? {
+            role: "assistant",
             content: null,
             tool_calls: [
               {
@@ -265,7 +266,10 @@ class ClaudeCode extends WhisperGateway {
               },
             ],
           }
-        : { content: typeof out.reply === "string" ? out.reply : "" },
+        : {
+            role: "assistant",
+            content: typeof out.reply === "string" ? out.reply : "",
+          },
     };
   }
   read(res) {

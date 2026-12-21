@@ -142,3 +142,32 @@ test("account check asks the program; sign-in only when asked", async () => {
     "auth status",
   ]);
 });
+
+test("a second round keeps the first answer in the history", async () => {
+  const outs = [
+    {
+      structured_output: {
+        reply: "ok",
+        steps: [{ action: "open", text: "chrome", effect: "none" }],
+      },
+    },
+    { structured_output: { reply: "Chrome is open." } },
+  ];
+  let n = 0;
+  const answers = [];
+  const c = new ClaudeCode("", {
+    model: "sonnet",
+    program: "/bin/claude",
+    preferences: "",
+    launch: fake(outs[0]) && ((...args) => fake(outs[n++])(...args)),
+    arm() {},
+    cancel() {},
+    status() {},
+    frame: async () => "data:image/jpeg;base64,AA==",
+    act: async () => "Opened",
+    error: assert.fail,
+    done: (a) => answers.push(a),
+  });
+  await c.ask("open Chrome");
+  assert.deepStrictEqual(answers, ["Chrome is open."]);
+});
