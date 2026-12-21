@@ -156,6 +156,51 @@ function run(file, args, input, env, signal, launch = spawn) {
   });
 }
 
+// Asks the program itself who is signed in. Never reads its files.
+function ask(args, { env, launch = spawn, timeout = 15000, exists } = {}) {
+  const file = findClaude(env, exists);
+  if (!file)
+    return Promise.reject(Error("Install Claude Code, then try again."));
+  return new Promise((resolve) => {
+    const child = launch(file, args, {
+      cwd: tmpdir(),
+      env: cleanEnv(env),
+      shell: false,
+      windowsHide: true,
+      stdio: ["ignore", "pipe", "ignore"],
+      timeout,
+    });
+    let out = "";
+    child.stdout.on("data", (d) => (out += d));
+    child.on("error", () => resolve(""));
+    child.on("close", () => resolve(out));
+  });
+}
+async function claudeAccount(login, options) {
+  const status = async () => {
+    try {
+      return (
+        JSON.parse(await ask(["auth", "status"], options)).loggedIn === true
+      );
+    } catch (e) {
+      if (/Install/.test(e.message)) throw e;
+      return false;
+    }
+  };
+  if (await status()) return true;
+  if (!login) return false;
+  // The program opens its own sign-in page in the browser.
+  await ask(["auth", "login"], { ...options, timeout: 180000 });
+  return status();
+}
+
+// Short names the program accepts. They follow its newest model of each kind.
+const claudeModels = [
+  { id: "sonnet", name: "Claude Sonnet" },
+  { id: "opus", name: "Claude Opus" },
+  { id: "haiku", name: "Claude Haiku" },
+];
+
 class ClaudeCode extends WhisperGateway {
   static label = "Claude";
   // The base class sends its payload through this. Hand the messages over.
@@ -227,4 +272,11 @@ class ClaudeCode extends WhisperGateway {
     return error.message;
   }
 }
-module.exports = { ClaudeCode, findClaude, cleanEnv, flatten };
+module.exports = {
+  ClaudeCode,
+  claudeAccount,
+  claudeModels,
+  findClaude,
+  cleanEnv,
+  flatten,
+};

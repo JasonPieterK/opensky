@@ -32,6 +32,7 @@ const heights = {
   voice: 0.12,
   ai: 0.24,
   chatgpt: 0.24,
+  claude: 0.24,
   local: 0.24,
   key: 0.24,
   server: 0.24,
@@ -52,6 +53,7 @@ const path = () => [
 const place = {
   voice: "mic",
   chatgpt: "ai",
+  claude: "ai",
   local: "ai",
   key: "ai",
   server: "ai",
@@ -327,6 +329,13 @@ const screens = {
         ),
         way(
           "",
+          "chat",
+          tr("Use Claude"),
+          tr("Sign in with Claude Code. Requests count toward your plan."),
+          "claude",
+        ),
+        way(
+          "",
           "here",
           tr("Keep it on {computer}", { computer: here() }),
           tr("Private and free. One 1.9 GB download."),
@@ -440,6 +449,64 @@ const screens = {
       next.focus();
     } catch (error) {
       if (current()) go("chatgpt", reason(error));
+    }
+  },
+  async claude() {
+    if (trouble) {
+      show(
+        copy(
+          tr("Claude isn’t connected yet"),
+          tr("Nothing has changed. You can try again or choose another way."),
+          true,
+        ),
+        h(".card.in.d2", null, line("no", tr("Sign in"), tr(trouble))),
+        foot(
+          link(tr("Choose another way"), () => go("ai")),
+          primary(tr("Try again"), () => go("claude")),
+        ),
+      );
+      return;
+    }
+    const find = line(
+      "go",
+      tr("Find Claude Code"),
+      tr("Install it from claude.com/code if it’s missing"),
+    );
+    const sign = line("", tr("Sign in"), tr("Opens in your browser"));
+    const next = primary(tr("Continue"), after, { disabled: true });
+    show(
+      copy(
+        tr("Connecting Claude"),
+        tr("Opensky handles each of these for you."),
+        true,
+      ),
+      h(".card.in.d2", null, find, sign),
+      foot(next),
+    );
+    const mine = token;
+    const current = () => mine === token;
+    try {
+      const signedIn = await sky.invoke("claude", false);
+      if (!current()) return;
+      find.state("ok", tr("Found"));
+      sign.state("go", tr("Waiting for you"));
+      if (!signedIn && !(await sky.invoke("claude", true)))
+        throw Error("Claude wasn’t signed in. Try again.");
+      if (!current()) return;
+      sign.state("ok", tr("Signed in"));
+      prefs = await sky.invoke("connect", {
+        connection: "claude",
+        model: "sonnet",
+      });
+      if (!current()) return;
+      view.querySelector("h1").textContent = tr("Claude is connected");
+      $("sub").textContent = tr(
+        "Opensky uses Claude Sonnet. You can change it in Settings.",
+      );
+      next.disabled = false;
+      next.focus();
+    } catch (error) {
+      if (current()) go("claude", reason(error));
     }
   },
   async local() {

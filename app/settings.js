@@ -99,7 +99,7 @@ function aiLine() {
 }
 function aiStatus() {
   const id = prefs.provider;
-  if (id === "chatgpt") return tr("Signed in");
+  if (id === "chatgpt" || id === "claude") return tr("Signed in");
   if (["here", "ollama", "studio", "minicpm"].includes(id))
     return tr("On {computer}", { computer: here() });
   const saved = prefs.credentials[id];
@@ -373,6 +373,11 @@ const pages = {
       );
     return [
       opens("ChatGPT", tr("Uses the plan you already have"), setup("chatgpt")),
+      opens(
+        "Claude",
+        tr("Uses your Claude plan through Claude Code"),
+        setup("claude"),
+      ),
       opens(
         tr("On {computer}", { computer: here() }),
         tr("Private and free. One 1.9 GB download."),

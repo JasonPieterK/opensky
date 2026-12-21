@@ -86,6 +86,22 @@ const korean = {
   "Needs to see the screen and answer quickly":
     "화면을 보고 빠르게 답할 수 있어야 합니다",
   "Connecting ChatGPT": "ChatGPT 연결 중",
+  "Sign in to Claude Code first.": "먼저 Claude Code에 로그인하세요.",
+  "Uses your Claude plan through Claude Code":
+    "Claude Code를 통해 내 Claude 요금제를 사용합니다",
+  "Use Claude": "Claude 사용",
+  "Sign in with Claude Code. Requests count toward your plan.":
+    "Claude Code로 로그인하세요. 요청은 요금제 사용량에 포함됩니다.",
+  "Claude isn’t connected yet": "Claude가 아직 연결되지 않았습니다",
+  "Find Claude Code": "Claude Code 찾기",
+  "Install it from claude.com/code if it’s missing":
+    "없으면 claude.com/code에서 설치하세요",
+  "Connecting Claude": "Claude 연결 중",
+  Found: "찾았습니다",
+  "Claude is connected": "Claude가 연결되었습니다",
+  "Opensky uses Claude Sonnet. You can change it in Settings.":
+    "Opensky가 Claude Sonnet을 사용합니다. 설정에서 바꿀 수 있습니다.",
+  "Claude needs you to sign in": "Claude에 로그인해야 합니다",
   "Opensky handles each of these for you.": "Opensky가 모두 알아서 처리합니다.",
   "{done} of {total} MB": "{done} / {total}MB",
   "{done} of {total} GB": "{done} / {total}GB",
@@ -965,6 +981,22 @@ const simplifiedChinese = {
   "Pick the best model on your plan": "选择你套餐中最合适的模型",
   "Needs to see the screen and answer quickly": "需要能看屏幕并快速回答",
   "Connecting ChatGPT": "正在连接 ChatGPT",
+  "Sign in to Claude Code first.": "请先登录 Claude Code。",
+  "Uses your Claude plan through Claude Code":
+    "通过 Claude Code 使用你的 Claude 套餐",
+  "Use Claude": "使用 Claude",
+  "Sign in with Claude Code. Requests count toward your plan.":
+    "用 Claude Code 登录。请求会计入你的套餐。",
+  "Claude isn’t connected yet": "Claude 尚未连接",
+  "Find Claude Code": "查找 Claude Code",
+  "Install it from claude.com/code if it’s missing":
+    "如果没有，请从 claude.com/code 安装",
+  "Connecting Claude": "正在连接 Claude",
+  Found: "已找到",
+  "Claude is connected": "Claude 已连接",
+  "Opensky uses Claude Sonnet. You can change it in Settings.":
+    "Opensky 使用 Claude Sonnet。你可以在设置中更改。",
+  "Claude needs you to sign in": "Claude 需要你登录",
   "Opensky handles each of these for you.": "Opensky 会替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",
@@ -1867,6 +1899,22 @@ const traditionalChinese = {
   "Pick the best model on your plan": "選擇你方案中最合適的模型",
   "Needs to see the screen and answer quickly": "需要能看螢幕並快速回答",
   "Connecting ChatGPT": "正在連接 ChatGPT",
+  "Sign in to Claude Code first.": "請先登入 Claude Code。",
+  "Uses your Claude plan through Claude Code":
+    "透過 Claude Code 使用你的 Claude 方案",
+  "Use Claude": "使用 Claude",
+  "Sign in with Claude Code. Requests count toward your plan.":
+    "用 Claude Code 登入。請求會計入你的方案。",
+  "Claude isn’t connected yet": "Claude 尚未連接",
+  "Find Claude Code": "尋找 Claude Code",
+  "Install it from claude.com/code if it’s missing":
+    "如果沒有，請從 claude.com/code 安裝",
+  "Connecting Claude": "正在連接 Claude",
+  Found: "已找到",
+  "Claude is connected": "Claude 已連接",
+  "Opensky uses Claude Sonnet. You can change it in Settings.":
+    "Opensky 使用 Claude Sonnet。你可以在設定中更改。",
+  "Claude needs you to sign in": "Claude 需要你登入",
   "Opensky handles each of these for you.": "Opensky 會替你完成每一步。",
   "{done} of {total} MB": "{done} / {total} MB",
   "{done} of {total} GB": "{done} / {total} GB",

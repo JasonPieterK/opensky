@@ -111,3 +111,34 @@ test("finds the program on PATH; env keeps no keys", () => {
     PATH: "x",
   });
 });
+
+test("account check asks the program; sign-in only when asked", async () => {
+  const { claudeAccount } = require("../app/claude");
+  const calls = [];
+  let signed = false;
+  const launch = (file, args) => {
+    calls.push(args.join(" "));
+    if (args[1] === "login") signed = true;
+    const child = new EventEmitter();
+    child.stdout = new PassThrough();
+    setImmediate(() => {
+      child.stdout.end(JSON.stringify({ loggedIn: signed }));
+      child.emit("close");
+    });
+    return child;
+  };
+  const env = { PATH: "/b" };
+  if (process.platform === "win32") return;
+  const exists = (p) => p === "/b/claude";
+  assert.strictEqual(
+    await claudeAccount(false, { env, launch, exists }),
+    false,
+  );
+  assert.deepStrictEqual(calls, ["auth status"]);
+  assert.strictEqual(await claudeAccount(true, { env, launch, exists }), true);
+  assert.deepStrictEqual(calls.slice(1), [
+    "auth status",
+    "auth login",
+    "auth status",
+  ]);
+});

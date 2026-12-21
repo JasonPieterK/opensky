@@ -22,6 +22,10 @@ function kind(message, connection) {
   if (/microphone/i.test(message)) return "microphone";
   if (/Accessibility in Settings/.test(message)) return "access";
   if (/Windows blocked input/.test(message)) return "protected";
+  if (connection === "claude") {
+    if (/Sign in to Claude Code|Install Claude Code/.test(message))
+      return "claudeSignedOut";
+  }
   if (connection === "chatgpt") {
     if (message.startsWith("This ChatGPT model can’t hear you."))
       return "voiceModel";
@@ -108,6 +112,12 @@ function trouble(message, { connection, platform, tr, original = message }) {
       text: "Sign in to carry on. Your settings are still here.",
       left: dismiss("Not now"),
       right: { label: "Sign in", act: "setup:chatgpt" },
+    },
+    claudeSignedOut: {
+      title: "Claude needs you to sign in",
+      text: "Sign in to carry on. Your settings are still here.",
+      left: dismiss("Not now"),
+      right: { label: "Sign in", act: "setup:claude" },
     },
     limit: {
       title: "You’ve reached your {service} limit",

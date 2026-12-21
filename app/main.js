@@ -47,7 +47,7 @@ const LocalVision = require("./local-vision");
 const MiniCPM = require("./minicpm");
 const { Vercel, CustomGateway, gatewayModels } = require("./vercel");
 const { DeepSeek, deepseekModels } = require("./deepseek");
-const { ClaudeCode } = require("./claude");
+const { ClaudeCode, claudeAccount, claudeModels } = require("./claude");
 const {
   ready,
   discover,
@@ -811,6 +811,11 @@ setupHandler("set", (event, name, value) => {
   return change(name, value);
 });
 handle("account", (login) => account(login === true));
+handle("claude", (login) =>
+  claudeAccount(login === true).catch((e) => {
+    throw Error(tr(e.message));
+  }),
+);
 handle("checkUpdates", checkForUpdates);
 handle("startAtLogin", (enabled) => {
   if (typeof enabled !== "boolean") throw Error("Choose on or off.");
@@ -942,6 +947,8 @@ handle("connect", async (choice) => {
   // Setup chooses from the signed-in catalog. A ChatGPT shortcut in
   // Settings can name a model this account doesn't offer.
   const checkModel = same && connection === "chatgpt";
+  if (connection === "claude" && !(await claudeAccount(false).catch(() => false)))
+    throw Error(tr("Sign in to Claude Code first."));
   // Setup tests the selection before sending the address. More models in
   // Settings reuses the saved address and has only fetched the catalogue.
   const checkLocal =
@@ -1041,6 +1048,7 @@ handle("models", async () => {
     deepseek: async () =>
       deepseekModels(readKey("deepseek", config, safeStorage, providerEnv)),
     chatgpt: () => account(false),
+    claude: async () => claudeModels,
     ollama: async () =>
       (await discover("ollama", fetch, false)).models.map((id) => ({ id })),
     custom: async () =>
