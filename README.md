@@ -2,6 +2,14 @@
   <a href="https://saadkamal.github.io/opensky/"><img src="docs/social.png" width="600" alt="Glint — Your computer, by voice. Open source. Use your ChatGPT plan, your own key or local AI."></a>
 </p>
 
+<h1 align="center">Glint</h1>
+
+<p align="center">
+  <img src="https://shieldcn.dev/badge/stack-Electron-0a0a0a.svg" alt="stack: Electron">
+  <img src="https://shieldcn.dev/badge/license-MIT-7c3aed.svg" alt="license: MIT">
+  <img src="https://shieldcn.dev/github/stars/JasonPieterK/opensky.svg" alt="GitHub stars">
+</p>
+
 # The best open-source alternative to OpenAI Skydive
 
 **Glint is a free AI desktop agent for macOS, Windows and Linux.** Tell it what to do by voice or text. It can open apps, point to buttons, click, scroll and type across windows. Sign in with ChatGPT, use your own API key, or [keep everything on your computer](docs/local.md). Voice works as soon as you install it on Mac and Windows.
