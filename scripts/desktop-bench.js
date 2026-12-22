@@ -235,7 +235,7 @@ async function trial(directory, task, app) {
 }
 
 async function benchmark(create = fixture) {
-  const directory = mkdtempSync(join(tmpdir(), "opensky-desktop-"));
+  const directory = mkdtempSync(join(tmpdir(), "glint-desktop-"));
   const results = [];
   try {
     for (const task of cases)

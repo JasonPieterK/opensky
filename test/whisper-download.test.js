@@ -26,7 +26,7 @@ const busy = (after) =>
   });
 
 function build(t, replies, cached) {
-  const output = fs.mkdtempSync(join(tmpdir(), "opensky-speech-"));
+  const output = fs.mkdtempSync(join(tmpdir(), "glint-speech-"));
   t.after(() => fs.rmSync(output, { recursive: true, force: true }));
   const file = join(output, model);
   if (cached) fs.writeFileSync(file, cached);

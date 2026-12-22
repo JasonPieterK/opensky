@@ -97,7 +97,7 @@
   /* Centered with margins, so arriving can still scale it. */
   margin: -13.5px 0 0 -13.5px;
 }
-/* Opensky's own pointer. It points up and to the left, like the one people
+/* Glint's own pointer. It points up and to the left, like the one people
    know. The margins put its tip on the exact coordinate. Leave transform
    to movePointer so the first fade cannot move it to the window origin. */
 .pointer {

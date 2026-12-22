@@ -6,7 +6,7 @@ const MiniCPM = require("../app/minicpm");
 
 const ok = (data) => ({ ok: true, json: async () => data });
 const liveHealth = () =>
-  ok({ status: "ok", engine: "comni", opensky_local: true });
+  ok({ status: "ok", engine: "comni", glint_local: true });
 
 class Socket extends EventEmitter {
   sent = [];

@@ -25,7 +25,7 @@ function css(tokens) {
   }
   return `/* Generated from design/tokens.json by \`npm run design\`. Do not edit. */
 :root {
-${base.join("\n")}
+${base.flatMap((line) => wrap(line, "")).join("\n")}
 }
 .win {
 ${windows.join("\n")}
@@ -33,13 +33,26 @@ ${windows.join("\n")}
 `;
 }
 
+// Prettier breaks a function call that is too long, one argument per line.
+function wrap(line, indent) {
+  const call = line.match(/^(\s*[^(]+\()(.+)\);$/);
+  if (!call || indent.length + line.length <= 80) return [indent + line];
+  const [, head, args] = call;
+  const lead = indent + head.match(/^\s*/)[0];
+  const list = args.split(", ");
+  return [
+    indent + head,
+    ...list.map((a, i) => lead + "  " + a + (i < list.length - 1 ? "," : "")),
+    lead + ");",
+  ];
+}
 function inject(html, text) {
   const pattern = /( *)\/\* tokens:start \*\/[\s\S]*?\/\* tokens:end \*\//;
   if (!pattern.test(html)) throw Error("The prototype lost its token markers.");
   return html.replace(pattern, (_, indent) =>
     `/* tokens:start */\n${text}/* tokens:end */`
       .split("\n")
-      .map((line) => indent + line)
+      .flatMap((line) => wrap(line, indent))
       .join("\n"),
   );
 }

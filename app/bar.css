@@ -5,7 +5,7 @@
   margin: 0 auto;
   overflow: hidden;
   transition: width var(--motion-move) var(--ease-out);
-  width: 240px;
+  width: 300px;
 }
 #command {
   align-items: center;
@@ -61,25 +61,92 @@
   margin: 0 2px;
   width: 9px;
 }
-/* Always in the Tab order, but it takes no room until it’s needed. */
-#gear {
-  margin-left: -9px;
-  opacity: 0;
-  overflow: hidden;
-  transition:
-    margin var(--motion-quick) var(--ease-out),
-    opacity var(--motion-quick),
-    width var(--motion-quick) var(--ease-out);
-  width: 0;
-}
-.wide #gear,
-#gear:focus-visible {
-  margin-left: 0;
-  opacity: 1;
-  width: 30px;
-}
 #carry {
   white-space: nowrap;
+}
+
+/* Springs. Anything that changes size uses ease-out instead, because the
+   window around the bar is exactly as large as the bar and would clip an
+   overshoot. */
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+  }
+}
+@keyframes bump {
+  from {
+    transform: scale(0.5) rotate(-24deg);
+  }
+}
+@keyframes beat {
+  50% {
+    transform: scale(1.5);
+  }
+}
+/* Not the field or the live words, which change as you type and talk. */
+#command > :not([hidden], #prompt, #words, #gear) {
+  animation: pop var(--motion-spring) var(--ease-spring) backwards;
+}
+#sheet:not([hidden]),
+#settings:not([hidden]) {
+  animation: drop var(--motion-spring) var(--ease-spring) backwards;
+  transform-origin: top center;
+}
+/* Each Settings page slides in, one row after another. */
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dx, 28px));
+  }
+}
+#settings.turn > * {
+  animation: slide var(--motion-spring) var(--ease-spring) backwards;
+}
+#settings.turn > :nth-child(1) {
+  animation-delay: 0ms;
+}
+#settings.turn > :nth-child(2) {
+  animation-delay: 45ms;
+}
+#settings.turn > :nth-child(3) {
+  animation-delay: 90ms;
+}
+#settings.turn > :nth-child(4) {
+  animation-delay: 135ms;
+}
+#settings.turn > :nth-child(5) {
+  animation-delay: 180ms;
+}
+#settings.turn > :nth-child(6) {
+  animation-delay: 225ms;
+}
+#settings.turn > :nth-child(7) {
+  animation-delay: 270ms;
+}
+#settings.turn > :nth-child(8) {
+  animation-delay: 315ms;
+}
+#settings.turn > :nth-child(9) {
+  animation-delay: 360ms;
+}
+#settings.turn > :nth-child(10) {
+  animation-delay: 405ms;
+}
+#settings.turn > :nth-child(n + 11) {
+  animation-delay: 450ms;
+}
+#rec {
+  animation: beat 1.4s var(--ease-out) infinite;
+}
+#mute.bump svg {
+  animation: bump var(--motion-bounce) var(--ease-bounce);
 }
 
 #sheet,

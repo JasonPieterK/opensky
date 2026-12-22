@@ -164,11 +164,13 @@ class ChatCompletions {
           messages.push({ role: "user", content });
         }
         this.status("Thinking…");
+        // Show the bar while the model works, and keep it while steps run.
+        const beforeAction = this.showStop?.(true);
         const requestSignal = AbortSignal.any([
           turn.signal,
           AbortSignal.timeout(90000),
         ]);
-        const res = await this.request(endpoint, {
+        const res = await this.complete(endpoint, {
           method: "POST",
           redirect: "error",
           signal: requestSignal,
@@ -255,6 +257,10 @@ class ChatCompletions {
           continue;
         }
         box = next.box;
+        if (typeof message.note === "string" && message.note)
+          this.status(message.note);
+        await beforeAction?.();
+        if (turn.signal.aborted) return;
         const result = box
           ? "Read only. No input sent."
           : await view.act(next.steps);
@@ -288,6 +294,10 @@ class ChatCompletions {
         : [{ type: "function", function: { name, description, parameters } }],
       ...this.options?.(),
     };
+  }
+  // A connection that doesn't use HTTP replaces this.
+  complete(...args) {
+    return this.request(...args);
   }
   read(...args) {
     return readMessage(...args);

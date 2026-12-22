@@ -1,7 +1,7 @@
 const { navigation, spoken } = require("./commands");
 const { numberCommand } = require("./controls/numbers");
 
-// Are these words a whole built-in command, so Opensky can act after a short
+// Are these words a whole built-in command, so Glint can act after a short
 // pause? This only decides how long to wait. It never runs anything.
 // “Click” can go on with “the second tab”, and typed words or a pressed key
 // may be only the start. Those wait, and so does anything for the AI.

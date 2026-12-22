@@ -1,50 +1,50 @@
 [← Minɔkɔ](README.md) · Lingála · [English](../../README.md)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Opensky"></a>
+  <a href="https://saadkamal.github.io/opensky/"><img src="../social.png" width="600" alt="Glint"></a>
 </p>
 
-# Opensky — Programɛ ya malamu koleka oyo ekoki kozwa esika ya OpenAI Skydive mpe oyo code na yango ezali polele
+# Glint — Programɛ ya malamu koleka oyo ekoki kozwa esika ya OpenAI Skydive mpe oyo code na yango ezali polele
 
-**Opensky ezali mosungi ya AI ya ofele mpo na macOS, Windows mpe Linux.** Na mongongo to na makomi, sɛngá yango efungola baprogramɛ, efinya babutɔ to ekoma na maninisa ndenge na ndenge. Salelá [ChatGPT](#connections) na nzela ya Codex to poná [Gemini Live](#connections). Soki ozali na internet te, salelá [Ollama](#local) mpe [Whisper](#local).
+**Glint ezali mosungi ya AI ya ofele mpo na macOS, Windows mpe Linux.** Na mongongo to na makomi, sɛngá yango efungola baprogramɛ, efinya babutɔ to ekoma na maninisa ndenge na ndenge. Salelá [ChatGPT](#connections) na nzela ya Codex to poná [Gemini Live](#connections). Soki ozali na internet te, salelá [Ollama](#local) mpe [Whisper](#local).
 
-**[Kozwa Opensky](#download)** · [Kosomba na mongongo · 33 s](https://saadkamal.github.io/opensky/#demo) · [Kobanda kosalela](#quick-start) · [Bokeseni kati na Opensky mpe OpenAI Skydive](#compare)
+**[Kozwa Glint](#download)** · [Kosomba na mongongo · 33 s](https://saadkamal.github.io/opensky/#demo) · [Kobanda kosalela](#quick-start) · [Bokeseni kati na Glint mpe OpenAI Skydive](#compare)
 
 <p align="center">
-  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/opensky.gif" width="640" alt="Kosomba na mongongo · 33 s"></a>
+  <a href="https://saadkamal.github.io/opensky/#demo"><img src="../demo/glint.gif" width="640" alt="Kosomba na mongongo · 33 s"></a>
 </p>
 
-**“Okoki kolakisa ngai makanisi ya basombi?”** Opensky emoni ete likanisi kaka moko oyo ezali na lokasa ya kamera ya langi ya rose elobeli kamera ya mpɛmbɛ.
+**“Okoki kolakisa ngai makanisi ya basombi?”** Glint emoni ete likanisi kaka moko oyo ezali na lokasa ya kamera ya langi ya rose elobeli kamera ya mpɛmbɛ.
 
 [Mitindo ya ordinatɛrɛ](#commands) · [Poná boyokani](#connections) · [Bamodelɛ ya ordinatɛrɛ](#local) · [Noki ya eyano](#latency) · [Ntalo](#costs) · [Kotonga na code](#build-from-source)
 
 <a id="download"></a>
 
-## Kozwa Opensky
+## Kozwa Glint
 
-[Opensky 0.9.9](https://github.com/saadkamal/opensky/releases/tag/v0.9.9) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.9/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Glint 0.9.11](https://github.com/saadkamal/opensky/releases/tag/v0.9.11) · [SHA-256](https://github.com/saadkamal/opensky/releases/download/v0.9.11/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
-| Sistɛmɛ | Kozwa Opensky | Kokɔtisa |
+| Sistɛmɛ | Kozwa Glint | Kokɔtisa |
 | --- | --- | --- |
-| macOS · Apple Silicon · 0.9.9 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-mac-arm64.zip) | Fungolá DMG, bendá Opensky na **Applications**. |
-| Windows · x64 · 0.9.9 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-win-x64.zip) | Bandisá `Setup.exe`. Mpo na ZIP, bimisé dosye mobimba, fungolá `Opensky.exe`. |
-| Linux · x64 · 0.9.9 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.9/Opensky-0.9.9-linux-x64.tar.gz) | Tyá [bisaleli ya biro](../linux.md), bimisé bafichye mpe bandisá `./opensky`. Mpo na kobandisa AppImage (`chmod +x Opensky-0.9.9-linux-x64.AppImage && ./Opensky-0.9.9-linux-x64.AppImage`). |
+| macOS · Apple Silicon · 0.9.11 | [**DMG**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.dmg) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-mac-arm64.zip) | Fungolá DMG, bendá Glint na **Applications**. |
+| Windows · x64 · 0.9.11 | [**EXE**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64-Setup.exe) · [ZIP](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-win-x64.zip) | Bandisá `Setup.exe`. Mpo na ZIP, bimisé dosye mobimba, fungolá `Glint.exe`. |
+| Linux · x64 · 0.9.11 | [**AppImage**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.AppImage) · [**tar.gz**](https://github.com/saadkamal/opensky/releases/download/v0.9.11/Glint-0.9.11-linux-x64.tar.gz) | Tyá [bisaleli ya biro](../linux.md), bimisé bafichye mpe bandisá `./glint`. Mpo na kobandisa AppImage (`chmod +x Glint-0.9.11-linux-x64.AppImage && ./Glint-0.9.11-linux-x64.AppImage`). |
 
 Bapakɛ ya Mac mpe Windows ezali na sinyatire. Apple endimi aplikasyo ya Mac na elilingi ya disiki. X11 esalelaka `xdotool`. Na Omarchy landá buku ya Hyprland mpo barre etikalaka likoló mpe mpo na banzela ya mokuse. Hyprland esɛngi ekran moko oyo ezali kosala.
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 
-Luka mbongwana na tray to na **Settings → More → Updates**. Opensky ezwaka baversion ya sika na GitHub mbala moko na mokolo, mpe etyaka yango ntango okangi yango. Yo moko obongisa `tar.gz`.
+Luka mbongwana na tray to na **Settings → More → Updates**. Glint ezwaka baversion ya sika na GitHub mbala moko na mokolo, mpe etyaka yango ntango okangi yango. Yo moko obongisa `tar.gz`.
 
 <a id="quick-start"></a>
 
 ## Kobanda kosalela
 
-1. Fungola Opensky mpe landa bobongisi. Emekaka mikro na yo, esalisaka yo opona AI, mpe esengaka ndingisa oyo ezali na ntina.
+1. Fungola Glint mpe landa bobongisi. Emekaka mikro na yo, esalisaka yo opona AI, mpe esengaka ndingisa oyo ezali na ntina.
 2. Ozali na kɔnti te? Pona **Decide later** mpe silisa bobongisi. Na nsima koma `label Mbote` na bar mpe fina <kbd>Enter</kbd>. Etiketi ekomonana mwa moke. [`open downloads`](../commands.md) efungolaka dosie ya Downloads.
-3. Opensky etunaka liboso ya kotinda, kosomba, kolongola, kolongola esika to kokanga eloko. Fina to loba **Allow**. Mpo na kofuta to kolongola, osengeli kofina na souris to na bafungola.
+3. Glint etunaka liboso ya kotinda, kosomba, kolongola, kolongola esika to kokanga eloko. Fina to loba **Allow**. Mpo na kofuta to kolongola, osengeli kofina na souris to na bafungola.
 
-<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Opensky**
+<kbd>Ctrl</kbd> + <kbd>Space</kbd> · **Ask Glint**
 
 Mongongo ezali na kati na Mac mpe Windows. Kuna, maloba na yo ekomaka makomi na ordinatere na yo moko soki obongoli eloko te. Na lisolo ya mbala moko, mongongo na yo ekendaka epai ya AI wana. ChatGPT mpe eyokaka yo mbala moko soki **Turn speech into text on this computer** ekangami, ndenge ezalaka na ebandeli na Linux. Tala **Settings → Voice** liboso ya koloba. Soki mikro ekangami, fungola **Settings → Access**.
 
@@ -71,11 +71,11 @@ Fungolá **Settings → Voice → Language**. Tiká **Automatic** mpo na kobongo
 
 [**`open downloads` · `next tab` · `zoom in` · `a little more`**](../commands.md)
 
-Finá **Stop** na barre to esika ya bilembo mpo na kokata bokaboli liboso ya kokoma. <kbd>Esc</kbd> etɛlɛmisaka mosala soki nzela ya mokuse esalaka. Kofina yango lisusu na segɔnde moko ebombaka barre. Na Hyprland tyá [Super + Alt + Esc](../../packaging/omarchy/opensky.lua) to bandisá `opensky --stop`. Misala oyo esalemi esili.
+Finá **Stop** na barre to esika ya bilembo mpo na kokata bokaboli liboso ya kokoma. <kbd>Esc</kbd> etɛlɛmisaka mosala soki nzela ya mokuse esalaka. Kofina yango lisusu na segɔnde moko ebombaka barre. Na Hyprland tyá [Super + Alt + Esc](../../packaging/omarchy/glint.lua) to bandisá `glint --stop`. Misala oyo esalemi esili.
 
 ## Kosomba na mongongo
 
-Na video Opensky ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungolaki makanisi ya basombi, etyaki kamera na kitunga ntango basɛngaki. Komeka na Linux na GPT-6.3 Astra mpe **Fast** ezwaki segɔnde 73. Bakati bisika ya kozela, babakisi mongongo mpe miziki.
+Na video Glint ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungolaki makanisi ya basombi, etyaki kamera na kitunga ntango basɛngaki. Komeka na Linux na GPT-6.3 Astra mpe **Fast** ezwaki segɔnde 73. Bakati bisika ya kozela, babakisi mongongo mpe miziki.
 
 [![Kosomba na mongongo · 33 s](../demo/shopping-preview.jpg)](https://saadkamal.github.io/opensky/#demo)
 
@@ -85,11 +85,11 @@ Na video Opensky ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungolaki 
 
 [**3:40 · 2048 → LibreOffice → Excalidraw → elilingi ya sika ya nsima ya biro**](https://saadkamal.github.io/opensky/#stargazing)
 
-### Maninisa ya Opensky
+### Maninisa ya Glint
 
-| **Ask Opensky** | **Settings** |
+| **Ask Glint** | **Settings** |
 | --- | --- |
-| ![Ask Opensky](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
+| ![Ask Glint](../screenshots/bar-reply.png) | ![Settings](../screenshots/settings-main.png) |
 | **Your AI** | **Access** |
 | ![Your AI](../screenshots/setup-ai.png) | ![Access](../screenshots/setup-access.png) |
 
@@ -97,11 +97,11 @@ Na video Opensky ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungolaki 
 
 <a id="compare"></a>
 
-## Bokeseni kati na Opensky mpe OpenAI Skydive
+## Bokeseni kati na Glint mpe OpenAI Skydive
 
-| | Opensky | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
+| | Glint | [OpenAI Skydive](https://openai.com/index/meet-skydive/) |
 | --- | --- | --- |
-| Kozwa Opensky | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
+| Kozwa Glint | [macOS · Windows · Linux](#download) | [ChatGPT · macOS 26+](https://learn.chatgpt.com/docs/features/skydive) |
 | Poná boyokani | [ChatGPT · Gemini Live · OpenRouter](#connections) · [Ollama · Whisper](#local) | OpenAI · ChatGPT |
 | [Ntalo](#costs) | $0 · [MIT](../../LICENSE) | [ChatGPT Pro · Business Premium](https://learn.chatgpt.com/docs/features/skydive) |
 
@@ -109,9 +109,9 @@ Na video Opensky ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungolaki 
 
 **Nakoki kopesa mitindo na mongongo soki internet ezali te?** Ɛɛ. **Keep it on this Mac** / **this PC** — Ya sekele mpe ofele nsima ya kozwa 1.9 GB mbala moko. [Bamodelɛ ya ordinatɛrɛ](#local)
 
-**Nakoki kosɛnga Opensky nini?** “Lakisá ngai butɔ ya kokanga mikro.”
+**Nakoki kosɛnga Glint nini?** “Lakisá ngai butɔ ya kokanga mikro.”
 
-[Opensky vs. OpenAI Skydive (English)](../../README.md#opensky-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
+[Glint vs. OpenAI Skydive (English)](../../README.md#glint-vs-openai-skydive) · [FAQ (English)](../../README.md#frequently-asked-questions)
 
 <a id="connections"></a>
 
@@ -147,15 +147,15 @@ Na video Opensky ezwaki Instax Mini 13 ya langi ya roze na JB Hi-Fi, efungolaki 
 ```sh
 git clone https://github.com/saadkamal/monstarx-studio.git
 cd monstarx-studio
-npm run setup:opensky -- whisper
-npm run opensky -- whisper
+npm run setup:glint -- whisper
+npm run glint -- whisper
 ```
 
 [Ollama](../local.md#ollama) · [MonstarX Studio](../local.md#monstarx-studio) · [Whisper](../local.md#add-voice-with-whisper)
 
 ## Makambo ya moto ye moko
 
-Gemini Live mpe MiniCPM Live ekabolaka mikrofɔne mpe ekran ya liboso ata ozali kimya. MiniCPM esalaka na ordinatɛrɛ mpe ekoki kotika bafichye ya ntango mokuse soki ekatani. **Start listening when Opensky opens** ebandaka kokabola ntango ofungoli. Kangá maninisa ya makambo ya yo moko, landá mosala nyonso. Modelɛ ekoki kopona butɔ ya mabe to kozwa makomi ya lokasa lokola etinda.
+Gemini Live mpe MiniCPM Live ekabolaka mikrofɔne mpe ekran ya liboso ata ozali kimya. MiniCPM esalaka na ordinatɛrɛ mpe ekoki kotika bafichye ya ntango mokuse soki ekatani. **Start listening when Glint opens** ebandaka kokabola ntango ofungoli. Kangá maninisa ya makambo ya yo moko, landá mosala nyonso. Modelɛ ekoki kopona butɔ ya mabe to kozwa makomi ya lokasa lokola etinda.
 
 [SECURITY.md](../../SECURITY.md) · [Linux / Omarchy](../linux.md)
 
@@ -175,13 +175,13 @@ Na M3 Max ya 48 GB, Whisper oyo ebongaki esɛngaki kotambwisa lokasa nsima ya 36
 | Qwen3-VL 4B · Ollama | 2.33 s | 7/7 |
 | Qwen3-VL 8B · Ollama | 4.94 s | 7/7 |
 
-[Opensky](https://saadkamal.github.io/opensky/inside-opensky/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
+[Glint](https://saadkamal.github.io/opensky/inside-glint/) · [Gemini Live](../latency.md) · [Whisper](../benchmarks/whisper.md) · [CSV / JSON](../benchmarks/)
 
 <a id="costs"></a>
 
 ## Ntalo
 
-Opensky ezali ofele. Mitindo mpe bamodelɛ na ordinatɛrɛ efutaka API te. ChatGPT esalelaka ndelo ya Codex. Motángo ya USD ekanisi mitindo 30 ya segɔnde motoba na ngonga, mosala moko mpe bolandi na etinda moko, mpe eteni ya sika na mitindo misato. Milɔngɔ ya Gemini Live ekeseni na ntango ya kokabola.
+Glint ezali ofele. Mitindo mpe bamodelɛ na ordinatɛrɛ efutaka API te. ChatGPT esalelaka ndelo ya Codex. Motángo ya USD ekanisi mitindo 30 ya segɔnde motoba na ngonga, mosala moko mpe bolandi na etinda moko, mpe eteni ya sika na mitindo misato. Milɔngɔ ya Gemini Live ekeseni na ntango ya kokabola.
 
 | Boyokani | 1 h | 5 h | 8 h |
 | --- | --- | --- | --- |
@@ -208,7 +208,7 @@ Salelá Node.js 24 mpe npm. Na Linux tyá naino [bisaleli ya biro](../linux.md).
 
 ```sh
 git clone https://github.com/saadkamal/opensky.git
-cd opensky
+cd glint
 npm ci
 npm start
 ```
@@ -219,4 +219,4 @@ Bandisá `npm run check` mpo na kotala code mpe komeka kozanga internet, `npm ru
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) · [`app/commands.js`](../../app/commands.js) · [`app/main.js`](../../app/main.js) · [GitHub Issues](https://github.com/saadkamal/opensky/issues/new?template=bug.yml) · [MIT](../../LICENSE) · [Demo](../../demo/README.md#credits)
 
-Opensky ezali mosala ya komitambwisa na ndingisa MIT. Okoki kosalela yango, kobongola mpe kosala kopi na yo. Konti ya Opensky to serveur ya moto ye moko esengami te. Misala mpe bamodelɛ ya bato mosusu ezali na mibeko na yango. Droit ya mokomi 2026 Saad Kamal mpe bato oyo basungi Opensky.
+Glint ezali mosala ya komitambwisa na ndingisa MIT. Okoki kosalela yango, kobongola mpe kosala kopi na yo. Konti ya Glint to serveur ya moto ye moko esengami te. Misala mpe bamodelɛ ya bato mosusu ezali na mibeko na yango. Droit ya mokomi 2026 Saad Kamal mpe bato oyo basungi Glint.

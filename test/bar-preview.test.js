@@ -169,7 +169,7 @@ test("one click dismisses a completed reply and leaves the next question usable"
   const close = get("close-reply");
   assert.equal(close.hidden, false);
   assert.equal(close.getAttribute("aria-label"), "Close");
-  assert.equal(get("stop").hidden, true);
+  assert.equal(get("stop").hidden, false);
   close.onclick();
   assert.equal(get("sheet").hidden, true);
   assert.equal(text("sheet"), "");
@@ -273,7 +273,7 @@ test("workflow review stays editable until the user submits or discards", async 
   await ui("lesson", null);
   assert.equal(prompt.value, "");
   assert.equal(get("sheet").hidden, true);
-  assert.equal(get("stop").hidden, true);
+  assert.equal(get("stop").hidden, false);
   assert.equal(get("go").title, "Start listening");
   assert.equal(processors.length, 0);
 });
@@ -523,7 +523,7 @@ test("a reply is shown as text, with only bold, lists and web addresses formatte
 test("download progress doesn't cover a reply or come back after it is closed", async () => {
   const { get, ui, text } = loadBar();
   const update = (percent) =>
-    ui("update", { title: "Getting Opensky 0.10", text: "", percent });
+    ui("update", { title: "Getting Glint 0.10", text: "", percent });
   await update(0);
   await update(40);
   assert.equal(get("sheet").querySelector(".prog i").style.width, "40%");
@@ -807,8 +807,8 @@ test("late playback cannot use or close a replacement screen", async () => {
 
 test("a Windows capture failure suggests a setting without retrying or showing driver details", async () => {
   const guidance =
-    "Opensky couldn’t see the screen. Check screen capture in Windows Settings.";
-  const generic = "Opensky couldn’t see the screen.";
+    "Glint couldn’t see the screen. Check screen capture in Windows Settings.";
+  const generic = "Glint couldn’t see the screen.";
   for (const [platform, name, message] of [
     ["win32", "NotReadableError", guidance],
     ["win32", "NotAllowedError", generic],
@@ -849,7 +849,7 @@ test("failed opens and playback release their own tracks before a retry", async 
   assert.equal(failed.track.stops, 1);
   await ui("media", { id: 3, kind: "frame" });
   assert.deepEqual(sent, [
-    ["result", 1, null, "Opensky couldn’t see the screen."],
+    ["result", 1, null, "Glint couldn’t see the screen."],
     ["result", 2, null, "Playback failed"],
     ["result", 3, "next"],
   ]);
@@ -982,7 +982,7 @@ test("the bar takes a new request after someone took over", async () => {
   assert.equal(typed.get("prompt").value, "h");
   assert.deepEqual(typed.sent, []);
   // With the microphone still on, typing turns it off, as it does while
-  // Opensky listens.
+  // Glint listens.
   const heard = loadBar();
   await heard.submit();
   await heard.ui("end", { kind: "paused", text: "Paused. You took over." });

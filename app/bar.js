@@ -8,6 +8,16 @@ const wave = new Wave($("wave"));
 closeReply.append(draw("close"));
 $("go").append(draw("mic"));
 $("stop").append(draw("stop"));
+// Muted keeps the task and the connection. Only the sound stops going out.
+let muted = false;
+$("mute").append(draw("mic"));
+$("mute").onclick = () => {
+  muted = !muted;
+  if (muted) wave.set(0);
+  $("mute").classList.add("bump");
+  setTimeout(() => $("mute").classList.remove("bump"), 900);
+  refresh();
+};
 
 let prefs,
   lesson,
@@ -35,22 +45,22 @@ video.muted = true;
 
 // The window is transparent, so it must never be larger than what is drawn.
 // Grow it before the bar grows and shrink it after, or the edges are cut off.
-let size = { width: 240, height: 42 },
+let size = { width: 300, height: 42 },
   shrink;
 const measure = document.createElement("canvas").getContext("2d");
 function wantedWidth() {
   if (!$("sheet").hidden || !$("settings").hidden) return 352;
   if (mode === "idle" && (!hint || input.value))
-    return over || input.value ? 320 : 240;
-  if (mode === "listening" && !said) return 190;
+    return over || input.value ? 340 : 300;
+  if (mode === "listening" && !said) return 300;
   const style = getComputedStyle(input);
   measure.font = style.font || style.fontSize + " sans-serif";
-  const extra = { listening: 180, paused: 88 + $("carry").offsetWidth };
+  const extra = { listening: 250, paused: 150 + $("carry").offsetWidth };
   return Math.min(
     400,
     Math.max(
       220,
-      Math.ceil(measure.measureText(said || hint).width) + (extra[mode] || 118),
+      Math.ceil(measure.measureText(said || hint).width) + (extra[mode] || 170),
     ),
   );
 }
@@ -67,7 +77,8 @@ function fit() {
   if (!height) return;
   resize(Math.max(width, size.width), Math.max(height, size.height));
   clearTimeout(shrink);
-  shrink = setTimeout(() => resize(width, panel.offsetHeight || height), 430);
+  // A little longer than the width transition (--motion-move, 550 ms).
+  shrink = setTimeout(() => resize(width, panel.offsetHeight || height), 600);
 }
 new ResizeObserver(fit).observe(panel);
 // Moving to a shorter display can leave the panel itself unchanged. Fit
@@ -102,7 +113,7 @@ function refresh() {
       : tr("Learning · {count}/8", { count: lesson.count })
     : hasReply
       ? tr("Ask a follow-up…")
-      : hint || (prefs?.oneWindow ? tr("One window only") : tr("Ask Opensky…"));
+      : hint || (prefs?.oneWindow ? tr("One window only") : tr("Ask Glint…"));
   closeReply.hidden = !!lesson || !hasReply || !idle || running;
   closeReply.title = tr("Close");
   closeReply.setAttribute("aria-label", closeReply.title);
@@ -110,7 +121,7 @@ function refresh() {
   $("words").textContent = said;
   $("rec").hidden = !recording;
   $("wave").hidden = mode !== "listening";
-  $("gear").hidden = !idle || !!prefs?.wayland;
+  $("gear").hidden = !!prefs?.wayland;
   const open = !$("settings").hidden;
   $("gear").replaceChildren(draw(open ? "close" : "gear"));
   $("gear").title = tr(open ? "Close" : "Settings");
@@ -118,7 +129,13 @@ function refresh() {
   $("carry").hidden = mode !== "paused";
   $("mark").hidden = !["working", "done"].includes(mode);
   $("mark").className = "st " + (mode === "done" ? "ok" : "go");
-  $("stop").hidden = !(running || recording || lesson);
+  // Stop is always in reach. When nothing runs it simply clears the bar.
+  $("stop").hidden = false;
+  $("mute").hidden = !voice || !audioReady;
+  $("mute").replaceChildren(draw(muted ? "micOff" : "mic"));
+  $("mute").title = tr(muted ? "Unmute microphone" : "Mute microphone");
+  $("mute").setAttribute("aria-label", $("mute").title);
+  $("mute").setAttribute("aria-pressed", String(muted));
   // Typing works without a microphone. The button then sends what's written.
   const voiceOff =
     !!lesson || prefs?.oneWindow || prefs?.wayland || prefs?.voice === false;
@@ -351,7 +368,7 @@ function reset() {
   context = null;
   stream?.getTracks().forEach((t) => t.stop());
   stream = null;
-  voice = audioReady = busy = waiting = false;
+  voice = audioReady = busy = waiting = muted = false;
   if (!["idle", "done", "paused"].includes(mode)) show("idle");
   refresh();
 }
@@ -398,6 +415,8 @@ async function startVoice(automatic, trialId) {
     if (!voice || v !== version) return;
     if (data?.byteLength !== rate / 25) return audioFailed();
     lastBlock = performance.now();
+    // Keep the deadline fresh, but send nothing while muted.
+    if (muted) return;
     if (!audioReady) {
       audioReady = true;
       refresh();
@@ -557,8 +576,8 @@ function capture() {
         // The source can fail even when Windows already allows sharing.
         throw Error(
           prefs?.platform === "win32" && cause?.name === "NotReadableError"
-            ? "Opensky couldn’t see the screen. Check screen capture in Windows Settings."
-            : "Opensky couldn’t see the screen.",
+            ? "Glint couldn’t see the screen. Check screen capture in Windows Settings."
+            : "Glint couldn’t see the screen.",
           { cause },
         );
       });

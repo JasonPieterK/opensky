@@ -18,6 +18,7 @@ const steps = [
   "voice",
   "ai",
   "chatgpt",
+  "claude",
   "local",
   "key",
   "server",
@@ -104,7 +105,7 @@ class Setup {
       fullscreenable: false,
       hasShadow: mac,
       show: false,
-      title: "Opensky",
+      title: "Glint",
       webPreferences: {
         preload: path.join(__dirname, "setup-preload.js"),
         sandbox: true,
@@ -246,7 +247,7 @@ class Setup {
     this.stopListening();
   }
 
-  /* Dragging Opensky into a list in System Settings. macOS decides. Opensky
+  /* Dragging Glint into a list in System Settings. macOS decides. Glint
      only watches whether the permission changed. */
   bundle() {
     const program = app.getPath("exe");

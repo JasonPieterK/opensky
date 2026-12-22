@@ -24,7 +24,7 @@ const assert = require("node:assert/strict");
 const { translate } = require("../app/i18n");
 const fs = require("node:fs");
 const dir = fs.mkdtempSync(
-  require("node:path").join(require("node:os").tmpdir(), "opensky-test-"),
+  require("node:path").join(require("node:os").tmpdir(), "glint-test-"),
 );
 app.setPath("userData", dir);
 // Keep a login entry out of the real desktop config while the smoke test runs.
@@ -34,8 +34,8 @@ app.getPreferredSystemLanguages = () => ["en-US"];
 delete process.env.OPENAI_API_KEY;
 delete process.env.AI_GATEWAY_API_KEY;
 delete process.env.DEEPSEEK_API_KEY;
-process.env.OPENSKY_CUSTOM_API_KEY = "synthetic-gateway-key";
-process.env.OPENSKY_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
+process.env.GLINT_CUSTOM_API_KEY = "synthetic-gateway-key";
+process.env.GLINT_CUSTOM_BASE_URL = "https://gateway.example.com/team/v1/";
 delete process.env.OPENROUTER_API_KEY;
 delete process.env.TRUSTEDROUTER_API_KEY;
 delete process.env.GEMINI_API_KEY;
@@ -56,7 +56,7 @@ if (process.platform === "darwin") {
 }
 // The screen is simulated here. Don’t ask GNOME to share the real one.
 delete process.env.WAYLAND_DISPLAY;
-delete process.env.OPENSKY_WAYLAND_LOCAL;
+delete process.env.GLINT_WAYLAND_LOCAL;
 // Linux test machines have no system key store. Simulate one that starts locked
 // so setup can show that no key is saved until it opens.
 const store = { locked: process.platform === "linux" };
@@ -72,7 +72,7 @@ if (process.platform === "linux")
         .toString(),
   });
 // Speech servers are simulated here. npm run test:whisper runs the real one.
-process.env.OPENSKY_WHISPER_PORT = "8178";
+process.env.GLINT_WHISPER_PORT = "8178";
 if (process.platform === "linux") {
   const probe = require("node:path").join(__dirname, "smoke-wayland.js");
   for (const scenario of ["stale-hyprland", "no-display", "niri"]) {
@@ -83,7 +83,7 @@ if (process.platform === "linux") {
     );
     assert.equal(status, scenario === "niri" ? 0 : 1, scenario + "\n" + stderr);
     if (scenario === "niri") assert.match(stdout, /Local commands only/);
-    else assert.match(stderr, /OPENSKY_WAYLAND_LOCAL requires/);
+    else assert.match(stderr, /GLINT_WAYLAND_LOCAL requires/);
   }
   console.log("Wayland local-only startup passed");
 }
@@ -149,7 +149,7 @@ app.whenReady().then(() => {
   };
 });
 require("../app/main");
-assert.equal(process.env.OPENSKY_CUSTOM_API_KEY, undefined);
+assert.equal(process.env.GLINT_CUSTOM_API_KEY, undefined);
 app
   .whenReady()
   .then(async () => {
@@ -208,7 +208,7 @@ app
     // session hidden. An explicit second launch in the same mode reveals it.
     bar.hide();
     const secondLaunch = (args, waylandOnly) =>
-      app.emit("second-instance", {}, ["opensky", ...args], dir, {
+      app.emit("second-instance", {}, ["glint", ...args], dir, {
         waylandOnly,
       });
     secondLaunch(["--login"], false);
@@ -237,7 +237,7 @@ app
       assert.equal(art.getSize().width, 1024);
       assert(
         dockImage?.toBitmap().equals(art.toBitmap()),
-        "Expected Opensky's app artwork in the Dock",
+        "Expected Glint's app artwork in the Dock",
       );
       await run('sky.invoke("set", "show", "bar")');
       await until(() => !app.dock.isVisible(), "menu bar only");
@@ -560,7 +560,7 @@ app
       const entry = require("node:path").join(
         xdg,
         "autostart",
-        "opensky.desktop",
+        "glint.desktop",
       );
       await run(row("Open at login") + ".click()");
       await check("prefs.startAtLogin === true");
@@ -817,7 +817,7 @@ app
       check(
         `$("sheet").dataset.kind === "notice" && $("sheet").innerText.includes(${JSON.stringify(text)})`,
       );
-    // Opensky says that it updates itself before it asks GitHub anything. The
+    // Glint says that it updates itself before it asks GitHub anything. The
     // message never covers Settings or what someone is typing.
     {
       const shown = `!$("sheet").hidden && $("sheet").dataset.kind === "offer"`;
@@ -885,13 +885,13 @@ app
       // process promise too. A second check can then finish normally.
       updates.latest = async () => null;
       const first = updates.check();
-      await notice("Opensky is up to date");
+      await notice("Glint is up to date");
       await run("openSettings()");
       await until(() => !updates.checking, "closing the update notice");
       await first;
       await run("closeSettings()");
       const second = updates.check();
-      await notice("Opensky is up to date");
+      await notice("Glint is up to date");
       await run('$("sheet").querySelector(".pri").click()');
       await until(() => !updates.checking, "answering the update notice");
       await second;
@@ -1016,7 +1016,7 @@ app
         Math.hypot(...offset) < 74,
         "Pointer started too far from its target: " + offset,
       );
-    // Opensky's own pointer: one at a time, with its tip on the exact place.
+    // Glint's own pointer: one at a time, with its tip on the exact place.
     overlay.webContents.send("mark", { action: "pointer", x: 100, y: 100 });
     overlay.webContents.send("mark", { action: "pointer", x: 500, y: 400 });
     overlay.webContents.send("mark", { action: "tap" });
@@ -1067,7 +1067,7 @@ app
       await waitForLabel("Test" + i);
       times.push(performance.now() - begin);
     }
-    if (process.env.OPENSKY_SAMPLE_TIMES)
+    if (process.env.GLINT_SAMPLE_TIMES)
       logTiming(
         JSON.stringify({ labelMs: times.map((t) => Number(t.toFixed(3))) }),
       );
@@ -1102,10 +1102,10 @@ app
     // The renderer and the frameless native window must agree on the size.
     // An invisible larger window could still intercept desktop clicks.
     await run('over = false; closeSheet(); show("idle")');
-    await check("innerWidth === 240 && innerHeight === 42");
+    await check("innerWidth === 300 && innerHeight === 42");
     assert.deepEqual(
       [bar.getBounds().width, bar.getBounds().height],
-      [240, 42],
+      [300, 42],
     );
     await run('finish({ kind: "reply", text: "مرحبا ".repeat(200) })');
     await check("innerHeight > 200 && innerHeight < 340 && innerWidth === 352");
@@ -1166,19 +1166,19 @@ app
     await check(`${reply}.scrollHeight > ${reply}.clientHeight`);
     await run(`${reply}.scrollTop = ${reply}.scrollHeight`);
     await check(
-      `${reply}.scrollTop > 0 && $("close-reply").offsetWidth >= 30 && $("stop").hidden`,
+      `${reply}.scrollTop > 0 && $("close-reply").offsetWidth >= 30 && !$("stop").hidden`,
     );
     await run('$("close-reply").click()');
     await until(() => !bar.isVisible(), "Close to hide the reply and bar");
     secondLaunch([], false);
     await check(
-      '$("sheet").hidden && innerWidth === 240 && innerHeight === 42',
+      '$("sheet").hidden && innerWidth === 300 && innerHeight === 42',
     );
     await run('$("gear").click()');
     await check('innerWidth === 352 && page === "main"');
     await run('$("gear").click()');
     await check(
-      "innerWidth === 240 && innerHeight === 42 && document.activeElement === input",
+      "innerWidth === 300 && innerHeight === 42 && document.activeElement === input",
     );
     console.log("Compact bar, long reply and settings round trip passed");
     await send("label مرحبًا");
@@ -1313,7 +1313,7 @@ app
             secondLaunch([], false);
             assert(bar.isFocused());
             await check(
-              'mode === "paused" && said === "Paused. You took over."',
+              'mode === "paused" && said.startsWith("Paused. You took over.")',
             );
           } finally {
             bar.blur = blur;
@@ -1401,7 +1401,9 @@ app
       items = null;
       await send("screenshot");
       if (process.platform === "linux") {
-        await check('mode==="paused" && said==="Paused. You took over."');
+        await check(
+          'mode==="paused" && said.startsWith("Paused. You took over.")',
+        );
         assert.equal(items, null);
       } else {
         await until(() => items, "a screenshot while the mouse moves");
@@ -1413,7 +1415,9 @@ app
       items = null;
       driver.typing = () => true;
       await send("screenshot");
-      await check('mode==="paused" && said==="Paused. You took over."');
+      await check(
+        'mode==="paused" && said.startsWith("Paused. You took over.")',
+      );
       assert.equal(items, null);
       driver.typing = () => false;
       console.log("Moving the mouse is fine, and typing takes over");
@@ -1540,7 +1544,7 @@ app
     );
     bar.webContents.send("ui", "partial", "where did I go over budget");
     await check(
-      '$("words").offsetWidth > 0 && innerWidth > 240 && $("stop").getBoundingClientRect().right <= innerWidth',
+      '$("words").offsetWidth > 0 && innerWidth > 300 && $("stop").getBoundingClientRect().right <= innerWidth',
     );
     const idle = "!voice && !stream && !context";
     await run('$("stop").click()');
@@ -1610,7 +1614,7 @@ app
         await until(() => displayAnswers.length === 3, "a refusal");
         assert.equal(displayAnswers[2], null);
         await check(
-          'window.shareError === "Opensky couldn’t see the screen." && !opening',
+          'window.shareError === "Glint couldn’t see the screen." && !opening',
         );
       } finally {
         desktopCapturer.getSources = getSources;
@@ -1698,9 +1702,9 @@ app
     }
     // The bar and its settings follow the language of the computer.
     for (const [locale, ask, language] of [
-      ["ko-KR", "Opensky에 요청하세요…", "ko"],
-      ["zh-Hans", translate("zh-Hans", "Ask Opensky…"), "zh-Hans"],
-      ["zh-Hant", translate("zh-Hant", "Ask Opensky…"), "zh-Hant"],
+      ["ko-KR", "Glint에 요청하세요…", "ko"],
+      ["zh-Hans", translate("zh-Hans", "Ask Glint…"), "zh-Hans"],
+      ["zh-Hant", translate("zh-Hant", "Ask Glint…"), "zh-Hant"],
     ]) {
       await run(
         `setUiLanguage("${locale}"); prefs.locale = "${locale}"; applyPrefs(prefs)`,
@@ -1727,7 +1731,7 @@ app
       entries({ tr: (text) => text, keys: [], settings: true }).at(-1).id,
       "quit",
     );
-    // Every window has to close first. One that refuses keeps Opensky running.
+    // Every window has to close first. One that refuses keeps Glint running.
     const quitting = new Promise((resolve) =>
       app.once("will-quit", (event) => {
         event.preventDefault();

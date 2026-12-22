@@ -90,7 +90,7 @@ function quartz() {
     pressing: () => [0, 1, 2].some((button) => held(1, button)),
     // How often a mouse button has gone down. Only the difference means something.
     clicks: () => [1, 3, 25].reduce((sum, type) => sum + counter(1, type), 0),
-    // The same for keys. What Opensky types isn't in here.
+    // The same for keys. What Glint types isn't in here.
     strokes: () => counter(1, 10),
     move: (p) => emit(mouse(null, 5, p, 0)),
     click(p, button, count) {

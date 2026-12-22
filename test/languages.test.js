@@ -223,7 +223,7 @@ test("README animations and play previews link to their own players", () => {
     const page = readFileSync(join(root, file), "utf8");
     assert.match(
       page,
-      /href="https:\/\/saadkamal\.github\.io\/opensky\/#demo"><img src="(?:docs|\.\.)\/demo\/opensky\.gif"/,
+      /href="https:\/\/saadkamal\.github\.io\/opensky\/#demo"><img src="(?:docs|\.\.)\/demo\/glint\.gif"/,
       file,
     );
     for (const [demo, anchor] of [
@@ -279,7 +279,7 @@ test("translated READMEs keep installation, provider and support details current
       "Settings → Preferences",
       "Skip for now",
       "Check for Updates",
-      "Show Opensky",
+      "Show Glint",
       "**Refresh**",
       "Listen automatically",
     ])

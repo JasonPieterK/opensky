@@ -26,7 +26,7 @@ const studio = (vision = true) =>
     ],
   });
 const liveHealth = () =>
-  ok({ status: "ok", engine: "comni", opensky_local: true });
+  ok({ status: "ok", engine: "comni", glint_local: true });
 const frame = "data:image/jpeg;base64,YWJj";
 
 test("Whisper health checks distinguish connection, timeout and readiness failures", async () => {
@@ -167,12 +167,12 @@ function callbacks(events) {
 }
 test("local endpoints are restricted to IPv4 loopback and valid ports", () => {
   assert.equal(
-    endpoint("studio", { OPENSKY_STUDIO_PORT: "8181" }),
+    endpoint("studio", { GLINT_STUDIO_PORT: "8181" }),
     "http://127.0.0.1:8181",
   );
   for (const port of ["0", "65536", "080", "8080@host", "8443/path"]) {
     assert.throws(
-      () => endpoint("studio", { OPENSKY_STUDIO_PORT: port }),
+      () => endpoint("studio", { GLINT_STUDIO_PORT: port }),
       /Invalid local port/,
     );
   }

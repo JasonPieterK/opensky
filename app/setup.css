@@ -109,11 +109,11 @@
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(40px) scale(0.96);
   }
 }
 .in {
-  animation: arrive var(--motion-arrive) var(--ease-out) both;
+  animation: arrive var(--motion-arrive) var(--ease-spring) both;
 }
 .d1 {
   animation-delay: 70ms;
@@ -353,7 +353,11 @@ h1 {
   text-align: left;
   transition:
     box-shadow var(--motion-quick),
-    transform var(--motion-quick) var(--ease-out);
+    transform var(--motion-bounce) var(--ease-bounce);
+}
+.way:active {
+  transform: scale(0.97);
+  transition-duration: var(--motion-quick);
 }
 .way:hover {
   box-shadow:

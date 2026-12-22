@@ -19,7 +19,7 @@ for (const [platform, key] of [
     llama: [program(platform), "LICENSE"],
   };
   test(`${key} packages only the expected speech and model files`, (t) => {
-    const root = fs.mkdtempSync(join(tmpdir(), "opensky-programs-"));
+    const root = fs.mkdtempSync(join(tmpdir(), "glint-programs-"));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     const check = () => verifyPrograms(root, platform, digest);
     for (const [name, expected] of Object.entries(folders)) {

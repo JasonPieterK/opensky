@@ -23,7 +23,7 @@ function caption(file, symbol, text, width) {
   fs.writeFileSync(file, image.render().asPng());
 }
 
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-gif-"));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "glint-gif-"));
 try {
   const ask = path.join(tmp, "ask.png");
   const answer = path.join(tmp, "answer.png");
@@ -59,7 +59,7 @@ try {
     "0",
     "-map_metadata",
     "-1",
-    path.join(docs, "demo/opensky.gif"),
+    path.join(docs, "demo/glint.gif"),
   ]);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });

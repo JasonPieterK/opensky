@@ -74,7 +74,7 @@ const steps = [
 ];
 
 // A deterministic response for each screen, using only the control hints
-// Opensky sent with the picture. No model or network service is involved.
+// Glint sent with the picture. No model or network service is involved.
 async function modelTask(guard, run) {
   const names = [
     "Include totals",

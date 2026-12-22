@@ -1,4 +1,4 @@
-/* Parts shared by every Opensky window. See design/COMPONENTS.md. */
+/* Parts shared by every Glint window. See design/COMPONENTS.md. */
 :root {
   color-scheme: dark;
   --ui:
@@ -77,10 +77,11 @@ svg.i {
   padding: 7px 12px;
   transition:
     background var(--motion-quick),
-    transform var(--motion-quick) var(--ease-out);
+    transform var(--motion-spring) var(--ease-spring);
 }
 .btn:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: scale(0.92);
+  transition-duration: var(--motion-quick);
 }
 .btn.pri {
   background: var(--color-primary);
@@ -129,11 +130,22 @@ svg.i {
   flex: none;
   height: 30px;
   place-items: center;
-  transition: background var(--motion-quick);
+  transition:
+    background var(--motion-quick),
+    transform var(--motion-spring) var(--ease-spring);
   width: 30px;
 }
 .rnd:hover {
   background: var(--color-fill-hover);
+}
+@media (hover: hover) {
+  .rnd:hover {
+    transform: scale(1.12);
+  }
+}
+.rnd:active {
+  transform: scale(0.84);
+  transition-duration: var(--motion-quick);
 }
 .rnd svg {
   width: 16px;

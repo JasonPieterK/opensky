@@ -41,7 +41,7 @@ function verifyResources(root, electronPlatformName, cpu, projectDir) {
     join(root, "app.asar"),
     projectDir,
     electronPlatformName === "linux"
-      ? ["assets/icon.png", "packaging/omarchy/opensky.lua"]
+      ? ["assets/icon.png", "packaging/omarchy/glint.lua"]
       : [],
   );
   const extra = entries.find(

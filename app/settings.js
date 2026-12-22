@@ -99,7 +99,7 @@ function aiLine() {
 }
 function aiStatus() {
   const id = prefs.provider;
-  if (id === "chatgpt") return tr("Signed in");
+  if (id === "chatgpt" || id === "claude") return tr("Signed in");
   if (["here", "ollama", "studio", "minicpm"].includes(id))
     return tr("On {computer}", { computer: here() });
   const saved = prefs.credentials[id];
@@ -209,10 +209,10 @@ const pages = {
       ),
       prefs.platform !== "linux" &&
         row(
-          tr("Show Opensky in"),
+          tr("Show Glint in"),
           "",
           segments(
-            tr("Show Opensky in"),
+            tr("Show Glint in"),
             [
               ["bar", tr(places[0])],
               ["dock", tr(places[1])],
@@ -239,7 +239,11 @@ const pages = {
     const chat = prefs.provider === "chatgpt";
     const list = chat
       ? chatModels.map((m) => ({ ...m, connection: "chatgpt" }))
-      : (service?.models || []).filter((m) => !m.live || m.id === prefs.model);
+      : prefs.provider === "claude"
+        ? claudeModels.map((m) => ({ ...m, connection: "claude" }))
+        : (service?.models || []).filter(
+            (m) => !m.live || m.id === prefs.model,
+          );
     const current = prefs.provider + " " + prefs.model;
     const key = (m) => m.connection + " " + m.id;
     if (prefs.model && !list.some((m) => key(m) === current))
@@ -374,6 +378,11 @@ const pages = {
     return [
       opens("ChatGPT", tr("Uses the plan you already have"), setup("chatgpt")),
       opens(
+        "Claude",
+        tr("Uses your Claude plan through Claude Code"),
+        setup("claude"),
+      ),
+      opens(
         tr("On {computer}", { computer: here() }),
         tr("Private and free. One 1.9 GB download."),
         setup("local"),
@@ -403,7 +412,7 @@ const pages = {
       section("language", tr("Language"), languageName(prefs.language)),
       prefs.voice &&
         toggles(
-          tr("Start listening when Opensky opens"),
+          tr("Start listening when Glint opens"),
           prefs.hears === "ai" &&
             tr(
               "Your voice and screen go to {service} until you stop. This can cost money.",
@@ -485,7 +494,7 @@ const pages = {
           {
             value: "never",
             title: tr("Never"),
-            detail: tr("Opensky acts without checking with you."),
+            detail: tr("Glint acts without checking with you."),
           },
         ],
         prefs.reviewMode,
@@ -533,14 +542,14 @@ const pages = {
       return [
         tip(
           tr(
-            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Opensky.",
+            "Your desktop doesn’t let apps set this. Add a shortcut in its keyboard settings that opens Glint.",
           ),
         ),
       ];
     return [
       caps(prefs.shortcutKeys),
       prefs.shortcutKeys.length
-        ? tip(tr("Opens and hides Opensky from any app."))
+        ? tip(tr("Opens and hides Glint from any app."))
         : tip(tr("Not set"), "warn"),
       two(btn("sec", tr("Change"), () => recordShortcut())),
     ];
@@ -555,7 +564,7 @@ const pages = {
       section(
         "instructions",
         tr("Instructions"),
-        tr("How Opensky should work with you"),
+        tr("How Glint should work with you"),
       ),
       prefs.screens?.length > 0 &&
         h(".lab", null, tr("Screen to share until you quit")),
@@ -673,7 +682,7 @@ const pages = {
   },
   updates() {
     return [
-      row("Opensky " + prefs.version, prefs.updateProgress, ""),
+      row("Glint " + prefs.version, prefs.updateProgress, ""),
       prefs.packaged &&
         toggles(
           tr(prefs.updatesItself ? "Update automatically" : "Check every day"),
@@ -833,6 +842,7 @@ function draw1(title, back, ...nodes) {
   );
 }
 const positions = new Map();
+let turned;
 function go(next) {
   navigation++;
   checkError = false;
@@ -843,6 +853,13 @@ function go(next) {
   if (back === from) positions.set(from, settings.scrollTop);
   page = next;
   draw1(title, back, pages[next]());
+  // Going deeper slides in from the right, going back from the left.
+  settings.style.setProperty("--dx", back === from ? "28px" : "-28px");
+  settings.classList.remove("turn");
+  void settings.offsetWidth;
+  settings.classList.add("turn");
+  clearTimeout(turned);
+  turned = setTimeout(() => settings.classList.remove("turn"), 1000);
   // Fit the page with or without the command bar before scrollTop is clamped.
   refresh();
   const opener = settings.querySelector(`[data-page="${from}"]`);

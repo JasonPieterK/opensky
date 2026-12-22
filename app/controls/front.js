@@ -1,4 +1,4 @@
-// Names the app that will receive a key or click. Opensky uses this to tell a
+// Names the app that will receive a key or click. Glint uses this to tell a
 // search field from a terminal or a chat. It stays on this computer.
 const { setTimeout: wait } = require("node:timers/promises");
 let read;
@@ -65,7 +65,7 @@ function windows() {
     }
   };
 }
-// Which Mac window gets the keys. People can now move and click while Opensky
+// Which Mac window gets the keys. People can now move and click while Glint
 // works, so typing has to stop when another window takes over. The answer only
 // says whether it's still the same one. It holds no title.
 function macWindow() {
@@ -139,9 +139,9 @@ function frontApp(platform = process.platform) {
     return null;
   }
 }
-// macOS brings Opensky forward when somebody clicks in one of its windows, even
+// macOS brings Glint forward when somebody clicks in one of its windows, even
 // in one that can't take the keyboard. After “Allow”, the keys would then go to
-// the bar. Give them back to the app the person was in. Opensky still checks
+// the bar. Give them back to the app the person was in. Glint still checks
 // that it's the app from the question before it does anything.
 function bringForward(pid) {
   const ffi = require("koffi");
@@ -179,7 +179,7 @@ function keepFront({
     stop,
     async restore(signal) {
       stop();
-      // The click arrives a moment before macOS brings Opensky forward, so
+      // The click arrives a moment before macOS brings Glint forward, so
       // wait until it hasn't happened for a while.
       for (let i = 0, calm = 0; i < 40 && calm < 8; i++) {
         if (signal.aborted) return;

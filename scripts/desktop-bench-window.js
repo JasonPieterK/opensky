@@ -68,7 +68,7 @@ async function main() {
   try {
     const html = `<!doctype html><meta charset="utf-8">
       <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-      <title>Opensky desktop benchmark</title><body></body>`;
+      <title>Glint desktop benchmark</title><body></body>`;
     await win.loadURL("data:text/html," + encodeURIComponent(html));
     const run = (source) => win.webContents.executeJavaScript(source);
     await report(async (name) => {

@@ -15,7 +15,7 @@ const { trouble, unanswered } = require("../app/trouble");
 const { setOption } = require("../app/options");
 
 const folder = (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-setup-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "glint-setup-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
 };
@@ -55,7 +55,7 @@ test("a shortcut needs a key that ordinary typing doesn't use", () => {
   assert.deepEqual(labels("Control+Space", "win32"), ["Ctrl", "Space"]);
 });
 
-test("typing a capital F never opens Opensky, but Shift with a function key can", async () => {
+test("typing a capital F never opens Glint, but Shift with a function key can", async () => {
   for (const platform of ["win32", "darwin", "linux"]) {
     assert.equal(parse("Shift+F", platform), null);
     assert.ok(parse("Control+Shift+F", platform));
@@ -184,15 +184,19 @@ async function shortcutPage(platform = "win32", save) {
     replaceChildren() {},
     focus() {},
     scrollTop: 0,
+    offsetWidth: 0,
+    style: { setProperty() {} },
     getBoundingClientRect: () => ({ top: 0, bottom: 42 }),
     querySelector: () => node,
-    classList: { toggle() {}, remove() {} },
+    classList: { toggle() {}, remove() {}, add() {} },
   };
   const page = {
     window: {
       addEventListener: (name, fn) => listeners.set(name, fn),
       removeEventListener: (name) => listeners.delete(name),
     },
+    setTimeout,
+    clearTimeout,
     prefs: { platform, shortcutKeys: labels(hotkey.current, platform) },
     panel: node,
     input: node,
@@ -609,7 +613,7 @@ test("cancelling verification preserves unverified bytes only as a part file", a
   assert.deepEqual(fs.readFileSync(file), body);
 });
 
-test("the model server is private to Opensky and never goes online", () => {
+test("the model server is private to Glint and never goes online", () => {
   const args = new ModelServer("programs", "models").args(9, "/secret");
   const after = (name) => args[args.indexOf(name) + 1];
   assert.equal(after("--host"), "127.0.0.1");

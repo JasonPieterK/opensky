@@ -126,7 +126,7 @@ const press = { action: "press", text: "enter" };
 
 // Only run in the new virtual display created by the Linux workflow.
 // Count what the two windows received, independently of the driver.
-if (process.env.OPENSKY_TEST_XVFB === "1")
+if (process.env.GLINT_TEST_XVFB === "1")
   test(
     "X11 delivers text and Tab only to the approved window",
     { timeout: 20000 },
@@ -847,7 +847,7 @@ test("Stop and pointer takeover during a pending focus lookup prevent dispatch",
   }
 });
 
-// Opensky has its own pointer on a Mac and on Windows.
+// Glint has its own pointer on a Mac and on Windows.
 for (const platform of ["win32", "darwin"])
   test(platform + " keeps working while people move their mouse", async () => {
     const desk = desktop(platform);

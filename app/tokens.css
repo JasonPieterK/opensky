@@ -1,32 +1,32 @@
 /* Generated from design/tokens.json by `npm run design`. Do not edit. */
 :root {
   --color-text: #ffffff;
-  --color-text-2: #d3e3fad9;
-  --color-text-3: #c9dcf8b8;
-  --color-on-light: #0a2350;
-  --color-surface-top: #22365ff7;
-  --color-surface-bottom: #101c3afa;
-  --color-surface-solid: #1a2a4d;
-  --color-well: #04102c99;
+  --color-text-2: #f6ead0d9;
+  --color-text-3: #efe0bab8;
+  --color-on-light: #3a2600;
+  --color-surface-top: #3b2f12f7;
+  --color-surface-bottom: #1d1606fa;
+  --color-surface-solid: #2c2209;
+  --color-well: #140e0299;
   --color-line: #ffffff1f;
   --color-fill: #ffffff1c;
   --color-fill-hover: #ffffff30;
   --color-primary: #ffffff;
-  --color-accent: #1763e6;
-  --color-sky: #268bff;
-  --color-ice: #66d7ff;
-  --color-indigo: #3844df;
+  --color-accent: #9a5200;
+  --color-sky: #ffc21a;
+  --color-ice: #ffe066;
+  --color-indigo: #ff8a00;
   --color-ok: #4fe0b0;
   --color-warn: #ffc861;
   --color-stop: #ff8d85;
-  --color-shadow: #020715a6;
-  --color-glow: #7cc4ff80;
+  --color-shadow: #0f0a00a6;
+  --color-glow: #ffd24d80;
   --color-outline: #ffffff80;
-  --color-off: #59637a;
-  --color-key-face: #d7e7fa;
-  --color-key-side: #7f9fc6;
-  --color-daylight: #eef6ff;
-  --color-on-light-2: #2b4a76;
+  --color-off: #7a6a4a;
+  --color-key-face: #fbeec6;
+  --color-key-side: #c9a24a;
+  --color-daylight: #fff8e1;
+  --color-on-light-2: #6a4a00;
   --size-display: 36px;
   --size-title: 26px;
   --size-heading: 17px;
@@ -50,10 +50,98 @@
   --radius-small: 6px;
   --radius-pill: 999px;
   --motion-quick: 200ms;
-  --motion-move: 400ms;
-  --motion-arrive: 700ms;
+  --motion-move: 550ms;
+  --motion-arrive: 900ms;
+  --motion-spring: 650ms;
+  --motion-bounce: 900ms;
   --motion-climb: 1400ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: linear(
+    0,
+    0.024,
+    0.09,
+    0.184,
+    0.298,
+    0.421,
+    0.547,
+    0.667,
+    0.779,
+    0.878,
+    0.963,
+    1.031,
+    1.085,
+    1.123,
+    1.148,
+    1.16,
+    1.163,
+    1.157,
+    1.145,
+    1.129,
+    1.11,
+    1.09,
+    1.069,
+    1.05,
+    1.032,
+    1.017,
+    1.003,
+    0.993,
+    0.985,
+    0.979,
+    0.975,
+    0.974,
+    0.974,
+    0.975,
+    0.977,
+    0.98,
+    0.983,
+    0.986,
+    0.989,
+    0.993,
+    1
+  );
+  --ease-bounce: linear(
+    0,
+    0.067,
+    0.241,
+    0.477,
+    0.732,
+    0.97,
+    1.163,
+    1.295,
+    1.362,
+    1.368,
+    1.326,
+    1.25,
+    1.158,
+    1.064,
+    0.981,
+    0.917,
+    0.878,
+    0.862,
+    0.867,
+    0.889,
+    0.92,
+    0.955,
+    0.989,
+    1.017,
+    1.038,
+    1.049,
+    1.052,
+    1.047,
+    1.037,
+    1.025,
+    1.012,
+    1,
+    0.99,
+    0.984,
+    0.981,
+    0.981,
+    0.984,
+    0.988,
+    0.993,
+    0.997,
+    1
+  );
 }
 .win {
   --radius-window: 8px;

@@ -91,7 +91,7 @@ function loadMenu(electron, platform) {
   )(
     (name) => (name === "electron" ? electron : load(name)),
     module,
-    { platform, execPath: "Opensky.exe" },
+    { platform, execPath: "Glint.exe" },
     path.dirname(file),
   );
   return module.exports;
@@ -314,7 +314,7 @@ test("a Mac started as an accessory gets the full app icon and a working Dock me
   assert.ok(presence.tray);
 });
 
-test("the hidden window behind the Windows taskbar button lets Opensky quit", () => {
+test("the hidden window behind the Windows taskbar button lets Glint quit", () => {
   const app = new EventEmitter();
   const windows = [];
   const electron = {

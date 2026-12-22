@@ -162,7 +162,7 @@ test("a ChatGPT model change requires a current, available vision model", async 
 });
 
 test("a partial settings write or failed replacement preserves the saved preferences", async (t) => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "opensky-preferences-"));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "glint-preferences-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const file = path.join(dir, "preferences.json");
   const initial = { shortcut: "Control+Space", reviewMode: "all" };

@@ -318,12 +318,10 @@ test("with no free shortcut, setup names the menu bar on a Mac", () => {
     context.go("shortcut");
     assert.equal(context.heading, "Open it from the " + place, platform);
     context.go("ready");
-    assert.equal(context.heading, "Opensky is ready", platform);
+    assert.equal(context.heading, "Glint is ready", platform);
     assert(
       live.textContent.startsWith(
-        "Opensky is ready. Open it from the " +
-          place +
-          " whenever you need it.",
+        "Glint is ready. Open it from the " + place + " whenever you need it.",
       ),
       platform + ": " + live.textContent,
     );

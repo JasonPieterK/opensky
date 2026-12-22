@@ -5,7 +5,7 @@ const path = require("node:path");
 const { setTimeout: wait } = require("node:timers/promises");
 const assert = require("node:assert/strict");
 const dir = fs.mkdtempSync(
-  path.join(require("node:os").tmpdir(), "opensky-live-"),
+  path.join(require("node:os").tmpdir(), "glint-live-"),
 );
 app.setPath("userData", dir);
 delete process.env.OPENAI_API_KEY;
@@ -37,7 +37,7 @@ app
     );
     const run = (code) => bar.webContents.executeJavaScript(code);
     const models = await run('sky.invoke("models")');
-    assert(models.length, "Sign in to ChatGPT in Opensky or Codex first");
+    assert(models.length, "Sign in to ChatGPT in Glint or Codex first");
     const { id } = models.find((m) => m.id === "gpt-6.1-terra") || models[0];
     await run(
       `sky.invoke("connect", { connection: "chatgpt", model: ${JSON.stringify(id)} })`,
